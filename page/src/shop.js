@@ -69,12 +69,17 @@ export class Shop {
         this.screen.element.hidden = true;
         lobby.screen.element.append(this.screen.element);
 
-        for (const name of ["ts_shop_banner", "ts_myitem_banner"]) {
-            const poster = this.screen.get(name);
+        for (const name of ["shop", "myitem"]) {
+            const poster = this.screen.get(`ts_${name}_banner`);
             poster.style.setProperty("--pack-poster", poster.style.backgroundImage || "none");
             poster.style.removeProperty("background-image");
             poster.style.pointerEvents = "auto";
-            poster.onclick = () => this.buyPopup("PM0HT10001");
+            // By the game's BannerAction.ini, as the original does it (0x52a3f0).
+            const [action, value] = pack.posters?.[name] ?? [3, "PM0HT10001"];
+            poster.onclick = () => {
+                if (action === 3) this.buyPopup(value);
+                else if (action) window.open(value, "_blank", "noopener");
+            };
         }
 
         this.purchase = new Screen(pack, pack.screens.purchase);

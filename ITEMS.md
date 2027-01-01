@@ -1,7 +1,7 @@
 # Games with items
 
-Read in the decompiled client (`Tet4.exe` 1.3.4); addresses are given to look things up. No code for it is
-written yet. Lines and combos send garbage exactly as in the mode without items.
+As read in `Tet4.exe` 1.3.4; the addresses are to look things up. `page/src/items.js` does it. Lines and combos send
+garbage exactly as in the mode without items.
 
 ## Getting items
 
