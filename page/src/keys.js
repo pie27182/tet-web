@@ -63,7 +63,7 @@ export class Keys {
         this.held = [];                     // [key, action], the last pressed at the end
         this.repeats = new Map();           // by action: milliseconds until the next time
         this.repeating = new Set();         // actions that have passed DAS
-        this.suppressed = new Set();        // held keys whose auto-repeat waits for a new press
+        this.suppressed = new Set();        // held down keys whose auto-repeat waits for a new press
         this.downTimer = 0;
         this.downRepeating = false;
     }
@@ -144,11 +144,12 @@ export class Keys {
         this.downRepeating = false;
     }
 
-    /** The matrix calls 0x4c99d0 when no polyomino is active: every held key stops
-     *  auto-repeating until it is released and pressed again. The held state itself
+    /** The matrix calls 0x4c99d0 when no polyomino is active: the keys of the list at +0x1614 stop
+     *  auto-repeating until they are released and pressed again. Only down is in it (0x4d0a3e); left and
+     *  right are in the one at +0x15fc (0x4d09e8), and go on with the next piece. The held state itself
      *  remains, so SDF gravity still sees the down key (0x6593a6). */
     suppressRepeats() {
-        for (const [key] of this.held) this.suppressed.add(key);
+        for (const [key, action] of this.held) if (action === "down") this.suppressed.add(key);
     }
 
     sidewaysEntry() {
@@ -177,7 +178,7 @@ export class Keys {
             }
         }
         const side = this.sidewaysEntry();
-        if (!side || this.suppressed.has(side[0])) return;
+        if (!side) return;
         const action = side[1];
         const [das, interval] = this.times();
         let left = (this.repeats.get(action) ?? das) - time;

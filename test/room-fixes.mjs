@@ -100,7 +100,7 @@ test("local ten tons reports and crushes matrix anchor coordinates (left+1, top+
     assert.deepEqual(Array.from(field.cells), Array.from(expected.cells));
 });
 
-test("Dispel clears seven timers but leaves dark and mirror (0x4e3c43 case 0x14)", () => {
+test("Dispel ends all effects but the mirror, and opens the shutter of Dark (0x4e3c43 case 0x14)", () => {
     const member = {
         speed: 100, slow: 200, shield: 300, reverse: 400, triple: 500,
         amplify: 600, blind: 6, dark: 1234, darkAmp: true, mirror: 500,
@@ -118,9 +118,49 @@ test("Dispel clears seven timers but leaves dark and mirror (0x4e3c43 case 0x14)
     assert.equal(member.triple, 0);
     assert.equal(member.amplify, 0);
     assert.equal(member.blind, 0);
-    assert.equal(member.dark, 1234);
-    assert.equal(member.darkAmp, true);
+    assert.equal(member.dark, 0);
     assert.equal(member.mirror, 500);
+});
+
+test("Dark closes the shutter before the field (0x4153b0), Blind only the next boxes (0x582150)", () => {
+    const seen = [], shutter = (name) => ({ animation: { play: () => seen.push(name), stop() {} } });
+    const board = {}, member = { state: 1, shield: 0, board };
+    const room = own(Object.create(Room.prototype), {
+        members: [member], me: null, boards: [board], isPlayingMember: () => true, updateItemVisuals() {},
+        itemUI: [{ shutters: [shutter(3600), shutter(5400)] }],
+    });
+    room.applyItemTo(member, 9, false);
+    assert.deepEqual([seen, member.blind], [[], 6]);
+    room.applyItemTo(member, 4, false);
+    room.applyItemTo(member, 4, true);
+    assert.deepEqual([seen, member.dark], [[3600, 5400], 5400]);
+});
+
+test("in practice items and bombs act on the field that one plays on, and it is drawn", () => {
+    const round = new Field(), map = new Uint8Array(200);
+    map.fill(5, 180, 199);                  // the lowest two rows, but for one cell
+    let drawn = null;
+    const board = { setTarget() {}, draw(field) { drawn = field; }, items: { random: { element: {} } } };
+    const me = { seat: 0, state: 2, team: 0, items: [], turns: 0, field: round, board };
+    const room = own(Object.create(Room.prototype), {
+        me, members: [me], play: null, watch: { own: false }, practising: false, inGame: true, modeLetter: "Y",
+        withItems: true, screen: { items: {}, show() {} }, pickMap: () => "map", cellsOf: () => map,
+        begin(field) { this.play = { field, piece: null, tally: {} }; },
+        hideResult() {}, say() {}, drawButtons() {}, settleHappyGroup() {}, drawPiece() {}, warn() {},
+        updateItemVisuals() {}, stopPlay() {}, report() {}, wait() {},
+    });
+    room.practise();
+    const { field } = room.play;
+    room.applyItemTo(me, 6, false);                                     // twist
+    assert.equal(drawn, field);
+    assert.deepEqual([field.at(8, 19), field.at(9, 19), field.at(0, 19)], [5, 5, 0]);
+    field.set(0, 10, 0x2e);
+    room.bombClock = 0;
+    room.tickMatrixClock(1000);
+    assert.equal(field.at(0, 10), 0x2d);
+    Room.prototype.finish.call(room);
+    assert.equal(me.field, round);                                      // as it was in the round of the others
+    assert.equal(drawn, round);
 });
 
 test("Single Marathon gravity and shown/scoring level use lines/10; music changes at raw lines", () => {
@@ -613,7 +653,7 @@ test("starting practice hides the loser's rank tile and stopping restores it", (
     const endRoom = own(Object.create(Room.prototype), {
         screen,
         play: { tally: { lines: 0, sent: 0, tetrises: 0, spins: 0, combo: 0 } },
-        modeLetter: "N", practising: true, inGame: true, frozen: false, time: 1000, me,
+        modeLetter: "N", practising: true, inGame: true, frozen: false, time: 1000, me, fieldBefore: field,
         stopPlay() {}, report() {}, say() {}, clear() {}, wait() {}, screen,
     });
     Room.prototype.finish.call(endRoom);
@@ -638,7 +678,7 @@ test("under the field: what the first item does, the item keys, or nothing (0x41
     const me = { state: 1, items: [4], landedOnce: false, _itemUI: {} };
     const room = own(Object.create(Room.prototype), {
         me, members: [me], boards: [], rules: "YNNNNNN", modeLetter: "Y", inGame: true, practising: false,
-        itemUI: [{ at: 0, key, overlay: {}, icons: {}, gauges: {}, slots: [], fieldAnims: {} }],
+        itemUI: [{ at: 0, key, shutters: [], icons: {}, gauges: {}, slots: [], fieldAnims: {} }],
         screen: { items: { my_item_decr: {} }, show(name, on) { shown[name] = on; },
                   tile(name, tile) { tiles[name] = tile; } },
     });

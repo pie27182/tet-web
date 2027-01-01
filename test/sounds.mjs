@@ -94,7 +94,7 @@ test("item apply sounds match 0x4e3c43", () => {
         members: [me, target], me, seat: 0, withItems: true, practising: false, play: null,
         isPlayingMember: () => true, settleHappyGroup() {}, fixPieceAfterEffect() {},
         warn() {}, updateItemVisuals() {}, drawNext() {}, playFieldAnim() {},
-        playBlindAnim() {}, itemUI: null,
+        itemUI: null,
     });
     let seen = capture(() => Room.prototype.applyItemTo.call(room, target, 7, false));
     assert.deepEqual(seen, ["item_switch"]);            // ItemApply observer
@@ -277,7 +277,7 @@ test("a lock stops held-key repeats until the key is pressed again (0x580bd0 / 0
     actions.length = 0;
     const softBefore = soft;
     keys.update(1000);
-    assert.deepEqual(actions, []);
+    assert.deepEqual(actions, ["left"]);     // not in the list of 0x4c99d0
     assert.equal(soft, softBefore);
     assert.equal(keys.softDrop(), 33);
     keys.release({ code: "ArrowDown" });
