@@ -37,6 +37,7 @@ straight in the lobby. Without it the page is at `/` and has a sign-in of its ow
 | `src/lobby.js`, `src/dialogs.js`, `src/social.js`, `src/shop.js` | the lobby and its windows, friends, the shop |
 | `src/room.js`, `src/single.js`, `src/watch.js` | rooms, Single Mode, watching |
 | `src/play.js`, `src/rules.js`, `src/items.js`, `src/modes.js` | the player's own game |
+| `src/keys.js`, `src/keys-window.js`, `src/settings-window.js` | what each key does, and the window to change it |
 | `src/screen.js`, `src/controls.js`, `src/animation.js`, `src/board.js` | the original's layouts, animations and fields |
 | `src/english.js`, `src/words.js`, `src/draw.js`, `look/` | English, and the pictures that are drawn for it |
 

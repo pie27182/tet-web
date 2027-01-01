@@ -246,8 +246,7 @@ export class Single extends Room {
         if (event.defaultPrevented || target.closest("dialog, .room-range")) return;
         const enter = code === "Enter" || code === "NumpadEnter";
         if (this.play) {
-            if (this.keys.press(event)) event.preventDefault();
-            else if (code === "KeyG" && !event.repeat) this.choose({ ghost: !options.ghost });
+            if (this.keys.press(event) || this.ghostKey(event)) event.preventDefault();
             return;
         }
         if (this.ending) return;

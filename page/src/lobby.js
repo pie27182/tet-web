@@ -5,7 +5,7 @@ import { Dialogs, PLAYABLE, quickJoin } from "./dialogs.js";
 import { GRADES } from "./grades.js";
 import { levelupPopupView, pcRoomActive, roomCreationAllowed } from "./day-logic.js";
 import { HappyCubeDialog } from "./happycube.js";
-import { relabel } from "./language.js";
+import { relabel, write } from "./language.js";
 import { RANDOM_NAMES, randomPlaces } from "./maps.js";
 import { choose, options } from "./options.js";
 import {
@@ -877,6 +877,7 @@ export class Lobby {
         const available = nicknameChangeAvailable(this.inventoryData ?? {}, Date.now());
         if ("ch_MainFrame_NickChange" in this.screen.items) {
             this.screen.show("ch_MainFrame_NickChange", available);
+            this.settingsButton?.classList.toggle("moved", available);      // it has the other's place
         }
         this.shop?.refreshHeader();
     }
@@ -998,6 +999,14 @@ export class Lobby {
         addEventListener("keydown", this.hotkeys = (event) => {
             if (event.key === "F2") { event.preventDefault(); this.openSettings(); }
         });
+        const settings = this.settingsButton = document.createElement("button");
+        settings.className = "top-button";
+        settings.title = "F2";
+        const word = document.createElement("span");
+        write(word, "설정");
+        settings.append(document.querySelector(".entry-settings svg").cloneNode(true), word);
+        settings.onclick = () => { lobbyClick(); this.openSettings(); };
+        screen.get("ch_group_MainFrame").append(settings);
         let turn = 0;
         screen.click("ch_ChannelSortRoomNumberBtn", () => { lobbyClick(); this.sortRooms(() => 0); });
         screen.click("ch_ChannelSortEmptyRoomBtn", () => { lobbyClick(); this.sortRooms(
@@ -1082,8 +1091,9 @@ export class Lobby {
         if (choice === "leave") this.leave();
     }
 
-    /** Opens the shared settings window; the original has it on its 옵션 buttons. */
-    openSettings(room = null) {
+    /** The settings of the browser client, which the desktop has in its launcher. */
+    openSettings() {
+        const { room } = this;
         room?.keys.releaseAll();
         openSettings(() => {
             setVolumes();

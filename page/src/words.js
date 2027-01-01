@@ -10,7 +10,7 @@ export const WORDS = {
     btnshop: [["", 45, 7, "piece", 33, 33], ["상 점", 89, 18, "strong"]],
     btnsinglemode: [["", 5, 4, "piece", 33, 33], ["싱글모드", 41, 15, "strong"]],
     btnmyitem: [["", 5, 8, "piece", 33, 33], ["내 아이템", 42, 18, "strong"]],
-    btnoption: [["", 10, 5, "piece", 24, 24], ["옵 션", 34, 12, "strong"]],
+    btnoption: [["", 10, 5, "piece", 24, 24], ["게임모드", 34, 12, "strong"]],
     btnenterroom: [["", 23, 15, "piece", 33, 33], ["바로입장", 16, 56, "strong"]],
     btngoout: [["게임종료", 23, 19, "big"]],
     btnviewtimeservice: [["타임서비스", 14, 14, "small"], ["보기", 29, 29, "small"]],

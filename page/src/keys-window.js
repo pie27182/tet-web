@@ -1,22 +1,30 @@
-// The window for the player's own keys and speeds, as in the desktop launcher.
+// The player's own keys and speeds, as in the desktop launcher: a part of the settings.
 
-import { SPEEDS, ownKeys } from "./keys.js";
-import { choose, options } from "./options.js";
+import { MOVES, SPEEDS, actionOf, bindings } from "./keys.js";
+import { options } from "./options.js";
 
-const ACTIONS = {
-    left: ["왼쪽 이동", "Move left"], right: ["오른쪽 이동", "Move right"], down: ["소프트 드랍", "Soft drop"],
-    drop: ["하드 드랍", "Hard drop"], clockwise: ["시계방향 회전", "Rotate right"],
-    counterclockwise: ["반 시계방향 회전", "Rotate left"], hold: ["홀드", "Hold"],
+/** The rows: a box for each key, or for each of several targets. */
+const MOVING = {
+    left: "Move left", right: "Move right", down: "Soft drop", drop: "Hard drop",
+    clockwise: "Rotate right", counterclockwise: "Rotate left", hold: "Hold", ghost: "Ghost on / off",
 };
+const ITEMS = { auto: "Use on anyone", self: "Use on self", order: "Next item first", discard: "Throw away" };
+const TARGETS = {
+    "Use on player": { seat1: "Player 1", seat2: "Player 2", seat3: "Player 3", seat4: "Player 4", seat5: "Player 5", seat6: "Player 6" },
+    "Use on field": { place1: "Upper left field", place2: "Upper right field", place3: "Lower left field",
+                      place4: "Lower middle field", place5: "Lower right field" },
+};
+const NAMES = { ...MOVING, ...ITEMS, ...Object.assign({}, ...Object.values(TARGETS)) };
 const LIMITS = {
-    das: ["DAS", 1000, ["ms  키를 누른 뒤 반복될 때까지", "ms  until a held key repeats"]],
-    arr: ["ARR", 500, ["ms  이동 간격, 0: 벽까지 바로", "ms  between moves, 0: to the wall"]],
-    sdf: ["SDF", 500, ["ms  낙하 간격, 0: 바닥까지 바로", "ms  between rows, 0: to the ground"]],
+    das: ["DAS", 1000, "ms  until a held key repeats"],
+    arr: ["ARR", 500, "ms  between moves, 0: to the wall"],
+    sdf: ["SDF", 500, "ms  between rows, 0: to the ground"],
 };
 const PLACES = 3;                           // keys for an action
-const TAKEN = ["Escape", "Enter", "Tab"];   // the page needs them
-const SHORT = { ArrowLeft: "←", ArrowRight: "→", ArrowUp: "↑", ArrowDown: "↓", Control: "Ctrl",
+const FIXED = { Enter: "writes in the chat", F1: "ends Painting", F2: "opens these settings" };
+const SHORT = { ArrowLeft: "←", ArrowRight: "→", ArrowUp: "↑", ArrowDown: "↓", Control: "Ctrl", Backquote: "~",
                 Numpad: "Num ", Key: "", Digit: "", Left: "L", Right: "R" };
+const HINT = "Click a box and press a key. Esc or a right click empties it. The number pad: in a room, under Keys.";
 
 /** KeyX: X, ShiftLeft: L Shift. */
 function nameOf(code) {
@@ -32,21 +40,30 @@ const make = (tag, values = {}, ...inside) => {
     return element;
 };
 
-/** The key and speed controls, reusable inside the lobby dialog and the entry settings sheet. */
-export function keysEditor({ english = options.english } = {}) {
-    const say = (words) => words[Number(english)];
+/** What the boxes say, as the options keep it: null for the original's keys. Or what is missing. */
+export function chosen(keys) {
+    const empty = MOVES.find((action) => !keys[action].length);
+    if (empty) return `Set a key for: ${NAMES[empty]}`;
+    const own = bindings();
+    return Object.keys(own).every((action) => own[action].join() === keys[action].join()) ? null : keys;
+}
+
+export function keysEditor() {
     const boxes = {}, speeds = {};
+    const note = make("output", { className: "keys-note" });
     let waiting;                            // the box that the next key goes into
 
-    const fill = (box, code = undefined) => {
+    const fill = (box, code) => {
         box.code = code;
         box.textContent = code ? nameOf(code) : "—";
         box.classList.remove("waiting");
     };
     const show = (keys, times) => {
         waiting = null;
-        for (const [action, row] of Object.entries(boxes)) row.forEach((box, at) => fill(box, keys?.[action]?.[at]
-            ?? (keys ? undefined : ownKeys(action)[at])));
+        note.textContent = HINT;
+        for (const [action, codes] of Object.entries(bindings(keys))) {
+            boxes[action].forEach((box, at) => fill(box, codes[at]));
+        }
         for (const name in LIMITS) speeds[name].value = times?.[name] ?? SPEEDS[name];
     };
     const stop = () => {
@@ -56,93 +73,63 @@ export function keysEditor({ english = options.english } = {}) {
     const wait = (box) => {
         stop();
         waiting = box;
-        box.textContent = say(["키 입력", "Press a key"]);
+        box.textContent = "key?";
         box.classList.add("waiting");
     };
-    const rows = Object.entries(ACTIONS).map(([action, words]) => {
-        boxes[action] = Array.from({ length: PLACES }, () => {
-            const box = make("button", { type: "button", className: "key" });
-            box.onclick = () => wait(box);
-            box.oncontextmenu = (event) => { event.preventDefault(); stop(); fill(box); };
-            return box;
-        });
-        return make("div", { className: "key-row" }, make("span", { textContent: say(words) }), ...boxes[action]);
-    });
+    const box = (action, title = "") => {
+        const element = make("button", { type: "button", className: "key", title, ariaDescription: NAMES[action] });
+        element.action = action;
+        element.onclick = () => wait(element);
+        element.oncontextmenu = (event) => { event.preventDefault(); stop(); fill(element); };
+        (boxes[action] ??= []).push(element);
+        return element;
+    };
+    const row = (words, ...inside) => make("div", { className: "key-row" }, make("span", {}, words), make("div", {}, ...inside));
+    const rows = (names) => Object.entries(names).map(
+        ([action, words]) => row(words, ...Array.from({ length: PLACES }, () => box(action))));
+    const targets = Object.entries(TARGETS).map(
+        ([words, names]) => row(words, ...Object.entries(names).map(([action, title]) => box(action, title))));
     const times = Object.entries(LIMITS).map(([name, [words, most, about]]) => {
         speeds[name] = make("input", { type: "number", min: 0, max: most, required: true });
-        return make("label", { className: "speed-row" }, words, speeds[name], make("small", {}, say(about)));
+        return make("label", { className: "speed-row" }, words, speeds[name], make("small", {}, about));
     });
-    const part = (words, ...inside) => make("fieldset", {}, make("legend", {}, say(words)), ...inside);
+    const part = (words, ...inside) => make("fieldset", { className: "settings-group" }, make("legend", {}, words), ...inside);
     const element = make("div", { className: "keys-editor" },
-        part(["조작 키", "Keys"], ...rows, make("small", { className: "keys-note" }, say(
-            ["칸을 클릭하고 키를 누르세요. Esc 또는 오른쪽 클릭: 지우기", "Click a box and press a key. Esc or a right click empties it."]))),
-        part(["속도", "Speed"], ...times));
+        part("Keys", ...rows(MOVING)), part("Items", ...rows(ITEMS), ...targets), note, part("Speed", ...times));
 
-    function read() {
-        const keys = Object.fromEntries(Object.entries(boxes).map(
-            ([action, row]) => [action, row.map(({ code }) => code).filter(Boolean)]));
-        const empty = Object.keys(keys).find((action) => !keys[action].length);
-        if (empty) return say(["키를 지정하세요: ", "Set a key for: "]) + say(ACTIONS[empty]);
-        const same = Object.entries(keys).every(
-            ([action, row]) => row.join() === ownKeys(action).slice(0, PLACES).join());
-        return { keys: same ? null : keys,
-                 speeds: Object.fromEntries(Object.keys(LIMITS).map((name) => [name, Number(speeds[name].value)])) };
+    /** A key does one thing: who gives it another sees what it did until then. */
+    function give(box, code) {
+        const all = Object.values(boxes).flat();
+        const before = all.find((other) => other.code === code) ?? { action: actionOf(code, { keys: {}, numpad: options.numpad }) };
+        const pad = code.startsWith("Numpad");
+        const was = before.code || pad ? before.action : undefined;
+        if (before.code) fill(before);
+        fill(box, code);
+        note.textContent = was && was !== box.action
+            ? `${nameOf(code)} is now “${NAMES[box.action]}”, no longer “${NAMES[was]}”.` : HINT;
     }
 
     element.addEventListener("keydown", (event) => {
         if (!waiting) return;
-        event.stopPropagation();            // do not close the sheet while choosing a key
+        event.stopPropagation();            // do not close the window while choosing a key
         event.preventDefault();
         const { code } = event, box = waiting;
-        if (code !== "Escape" && TAKEN.includes(code) || !code) return;
+        if (!code) return;
+        if (code in FIXED) return note.textContent = `${nameOf(code)} always ${FIXED[code]}. Press another key.`;
         stop();
-        if (code === "Escape") return fill(box);
-        for (const other of Object.values(boxes).flat()) if (other.code === code) fill(other);  // one key, one action
-        fill(box, code);
+        if (code === "Escape") fill(box);
+        else give(box, code);
     });
     show(options.keys, options.speeds);
-    return { element, read, reset: () => show(null, null) };
-}
-
-/** The lobby's own keys and speed dialog. */
-export function createKeysForm({ english = options.english, titleId = "", onClose = () => {} } = {}) {
-    const say = (words) => words[Number(english)];
-    const editor = keysEditor({ english });
-    const button = (words, onclick) => make("button", { type: "button", className: "window-button", onclick }, words);
-    const output = make("output", {});
-    const form = make("form", { className: "window keys-window", method: "dialog" },
-        make("h1", titleId ? { id: titleId } : {}, say(["키 / 속도 설정", "Keys and speed"])),
-        make("div", { className: "keys-body" }, editor.element),
-        output,
-        make("footer", {}, make("button", { className: "window-button" }, say(["저장", "Save"])),
-             button(say(["기본값", "Original"]), editor.reset),
-             button(say(["취소", "Cancel"]), onClose)));
-    form.onsubmit = (event) => {
-        event.preventDefault();
-        const changes = editor.read();
-        if (typeof changes === "string") {
-            output.textContent = changes;
-            return;
-        }
-        choose(changes);
-        onClose();
+    return {
+        element, reset: () => show(null, null),
+        /** The options to keep, or what is missing. */
+        read() {
+            const keys = chosen(Object.fromEntries(Object.entries(boxes).map(
+                ([action, row]) => [action, row.map(({ code }) => code).filter(Boolean)])));
+            return typeof keys === "string" ? keys : {
+                keys, speeds: Object.fromEntries(Object.keys(LIMITS).map((name) => [name, Number(speeds[name].value)])),
+            };
+        },
     };
-    form.addEventListener("keydown", (event) => {
-        event.stopPropagation();            // the game behind the window does not hear it
-        if (event.key === "Escape") {
-            event.preventDefault();
-            onClose();
-        }
-    });
-    return form;
-}
-
-/** In the language of the game. */
-export function openKeys({ english = options.english } = {}) {
-    const dialog = make("dialog", {});
-    dialog.setAttribute("aria-labelledby", "keys-title");
-    dialog.append(createKeysForm({ english, titleId: "keys-title", onClose: () => dialog.close() }));
-    dialog.onclose = () => dialog.remove();
-    document.body.append(dialog);
-    dialog.showModal();
 }

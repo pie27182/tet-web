@@ -6,8 +6,7 @@ import { todayTpView } from "./day-logic.js";
 import { canvasOf, drawBlock } from "./blocks.js";
 import { Board, GREY } from "./board.js";
 import { capture } from "./capture.js";
-import { Keys } from "./keys.js";
-import { openKeys } from "./keys-window.js";
+import { Keys, hasItsKey } from "./keys.js";
 import { format, write } from "./language.js";
 import { MapList, RANDOM_NAMES, randomPlaces } from "./maps.js";
 import {
@@ -671,7 +670,7 @@ export class Room {
         const own = document.createElement("button");
         own.className = "window-button own-keys";
         write(own, "내 키 설정");
-        own.onclick = () => { this.keys.releaseAll(); openKeys(); };
+        own.onclick = () => this.lobby.openSettings();
         screen.get("group_keysetting").append(own);
         screen.click("button_keysetting_x", () => screen.show("pop_keysetting", false));
         screen.checks(Object.keys(BOXES), (name, on) => this.choose({ [BOXES[name]]: on }));
@@ -866,8 +865,8 @@ export class Room {
         if (event.defaultPrevented || target.closest("dialog")) return;
         if (document.querySelector("#game .modal:not([hidden])")) return;
         if (ctrlKey && !shiftKey && !altKey && !metaKey && code === "KeyS") {
-            this.askToStart();
-            return event.preventDefault();
+            event.preventDefault();
+            if (!this.play) return this.askToStart();       // in a game Ctrl may turn a piece, and S do something, too
         }
         if (target.matches("input")) return;
         if (code === "Enter") return this.screen.get("chat_edit").focus();
@@ -881,12 +880,13 @@ export class Room {
                 return event.preventDefault();
             }
         }
-        // A player's own bound movement keys take priority over fixed item shortcuts.
-        if (this.keys.action(code)) {
-            if (this.keys.press(event)) event.preventDefault();
-        } else if (this.withItems && this.play && this.itemAction(code, event)) {
-            return event.preventDefault();
-        } else if (code === "KeyG" && !event.repeat) this.choose({ ghost: !options.ghost });
+        if (this.keys.press(event) || this.ghostKey(event) || this.itemKey(event)) event.preventDefault();
+    }
+
+    ghostKey({ code, repeat }) {
+        if (this.keys.action(code) !== "ghost") return false;
+        if (!repeat) this.choose({ ghost: !options.ghost });
+        return true;
     }
 
     // ---- Before a game
@@ -3284,8 +3284,10 @@ export class Room {
             this.screen.show("my_item_decr", show);
             this.screen.tile("my_item_decr", member.items?.[0] ?? NO_ITEM);
         }
-        // The own key goes with the first landing (0x580190), the others' stay (0x5822a0).
-        if (ui.key) ui.key.element.hidden = !(show && !this.practising && !member.landedOnce);
+        // The own key goes with the first landing (0x580190), the others' stay (0x5822a0). It is a picture of the
+        // original's key, so there is none for another.
+        if (ui.key) ui.key.element.hidden = !(show && !this.practising && !member.landedOnce
+            && hasItsKey(at ? `place${at}` : "self", options.keys));
         if (ui.shield) ui.shield.element.hidden = !(show && member.shield > 0);
         if (ui.mirror) ui.mirror.element.hidden = !(show && member.mirror > 0);
         ui.overlay.hidden = !(show && member.dark > 0);
@@ -3452,46 +3454,30 @@ export class Room {
         return itemSlots(new Set(emblem ? [emblem] : []));
     }
 
-    itemAction(code, event) {
-        if (event.ctrlKey || event.metaKey || event.altKey) return false;
-        if (!this.play || this.countdown > 0 || !this.isPlayingMember(this.me)) return false;
-        let action = null, match;
-        if ((match = /^Digit([1-6])$/.exec(code))) {
-            action = { type: "seat", seat: Number(match[1]) - 1 };
-        } else if (options.numpad === 2 && (match = /^Numpad([1-6])$/.exec(code))) {
-            action = { type: "seat", seat: Number(match[1]) - 1 };
-        } else switch (code) {
-        case "KeyQ": action = { type: "place", place: 1 }; break;
-        case "KeyW": action = { type: "place", place: 2 }; break;
-        case "KeyA": action = { type: "place", place: 3 }; break;
-        case "KeyS": action = { type: "place", place: 4 }; break;
-        case "KeyD": action = { type: "place", place: 5 }; break;
-        case "KeyE": action = { type: "self" }; break;
-        case "Backquote": case "KeyV": action = { type: "auto" }; break;
-        case "KeyT": case "KeyR": action = { type: "discard" }; break;
-        case "Tab": action = { type: "order" }; break;
-        default: return false;
-        }
-        if (!event.repeat) this.itemKey(action);
+    /** True if the key is one for items, which there are only in a game with items. */
+    itemKey({ code, repeat, ctrlKey, metaKey, altKey }) {
+        if (!this.withItems || !this.play || this.countdown > 0 || !this.isPlayingMember(this.me)) return false;
+        if ((ctrlKey || metaKey || altKey) && !/^(Control|Meta|Alt)/.test(code)) return false;      // the browser's own
+        const [, action, number] = this.keys.action(code)?.match(/^(auto|order|discard|self|place|seat)(\d?)$/) ?? [];
+        if (!action) return false;
+        if (!repeat) this.useKey(action, Number(number));
         return true;
     }
 
-    itemKey(action) {
-        if (!this.play || !this.withItems) return;
-        if (action.type === "order") return this.rotateFirstItem();
-        if (action.type === "discard") return this.discardFirstItem();
+    useKey(action, number) {
+        if (action === "order") return this.rotateFirstItem();
+        if (action === "discard") return this.discardFirstItem();
         let target = null;
-        if (action.type === "self") target = this.seat;
-        else if (action.type === "seat") target = action.seat;
-        else if (action.type === "place") {
-            const member = this.members.find((one) => one && one.board === this.boards[action.place]);
+        if (action === "self") target = this.seat;
+        else if (action === "seat") target = number - 1;
+        else if (action === "place") {
+            const member = this.members.find((one) => one && one.board === this.boards[number]);
             target = member?.seat ?? null;
-        } else if (action.type === "auto") {
+        } else {
             const item = this.me.items?.[0];
             if (item === undefined) return;
             const view = this.itemMemberView();
             target = chooseTarget(item, view[this.seat], view, { practice: this.practising });
-            if (target === null) return;
         }
         if (target === null || target === undefined) return;
         this.useFirstItem(target);
