@@ -77,7 +77,6 @@ export class Watch {
     }
 }
 
-/** A player's state and field, for the one in the seat `to`. */
 const plain = (cells) => {
     if (!cells.some((cell) => cell === HAPPY_CELL || cell === HAPPY_FACE)) return cells;
     const copy = Uint8Array.from(cells);
@@ -87,6 +86,7 @@ const plain = (cells) => {
     return copy;
 };
 
+/** A player's state and field, for the one in the seat `to`. */
 export function snapshot(member, to, playing, leaving) {
     const { field, team, rank = 255, lines, combo = 0, items = [], turns = 0 } = member;
     const slots = new Uint8Array(12);
@@ -95,13 +95,11 @@ export function snapshot(member, to, playing, leaving) {
     const list = rotateItems(Array.from((items ?? [])).slice(0, 12), -turns);
     slots.set(list);
     return {
-        // Wire BasicData fields: the server's names `_5` and `to` are misleading;
-        // desktop vf0c puts destination in `_5` and combo (+0x92c) in the last byte.
         _1: Number(playing), _2: Number(leaving), _3: team, _4: list.length,
-        _5: to,
+        to,
         _6: slots,                          // the twelve item slots
         _7: playing ? plain(field.cells.subarray(200)) : new Uint8Array(200),
         _8: playing ? plain(field.cells.subarray(0, 200)) : new Uint8Array(200),
-        _11: rank, _12: lines, to: combo,
+        _11: rank, _12: lines, combo,
     };
 }
