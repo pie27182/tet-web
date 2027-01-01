@@ -8,6 +8,7 @@ import { GRADES } from "./grades.js";
 import { relabel, t, write } from "./language.js";
 import { Screen } from "./screen.js";
 import { ask } from "./net.js";
+import { remember } from "./servers.js";
 import { cleanDecorationName, itemName } from "./shop-logic.js";
 import { gameroomChange, lobbyClick, play as sound, waitingClick } from "./sound.js";
 import {
@@ -213,6 +214,7 @@ export class Social {
                     socket.close();
                     return;
                 }
+                remember(event.servers);
                 if ("event" in event) this.receiveFriendEvent(event);
             }
         };

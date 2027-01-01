@@ -18,6 +18,8 @@
     background: url(/game/logo.webp) center / contain no-repeat;
     clip-path: polygon(0 0, 100% 0, 100% 11%, 94% 11%, 94% 51%, 64% 51%, 64% 100%, 30% 100%, 30% 51%, 0 51%);
 }
+#entry .arriving { position: relative; color: #fff; font: 12px/16px Mona; }
+#entry .arriving:empty { display: none; }
 /* Entry sheets follow the exit window (popupgamecomplete): the same green frame, centred
    title, inset light panel, 45px bottom bar and right-aligned convex buttons. */
 #entry .window {

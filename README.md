@@ -22,14 +22,17 @@ makes `page/game/`, which Git ignores. Then [tet-gate] serves the page, and the 
 The game's files belong to their owners. Whether you may offer them on a public site is for you to settle.
 
 Any server has all players and lets them into the channels of all. So give the name that players open an address
-record for each server, and each server a certificate for this name and for its own. The page learns at the sign-in who
-the others are, and moves to the next one if its own goes.
+record for each server, and each server a certificate for this name and for its own. The page learns who the others
+are, and goes on at the next one if its own goes.
+
+With `--site` the address shows the web site ([tet-site]). One logs in there, and its PLAY opens the page at `/play/`,
+straight in the lobby. Without it the page is at `/` and has a sign-in of its own.
 
 ## The program
 
 | `page/` | |
 |---|---|
-| `index.html`, `src/main.js`, `src/servers.js` | the sign-in, and another server if this one is gone |
+| `index.html`, `src/main.js`, `src/servers.js` | who comes from the web site, a sign-in where there is none, and another server if this one is gone |
 | `src/net.js`, `src/codec.js` | the connection, and the messages as bytes |
 | `src/lobby.js`, `src/dialogs.js`, `src/social.js`, `src/shop.js` | the lobby and its windows, friends, the shop |
 | `src/room.js`, `src/single.js`, `src/watch.js` | rooms, Single Mode, watching |
@@ -50,6 +53,7 @@ Needs Chrome or Edge 109, Firefox 115 or Safari 18.4. Checked in Chromium only. 
 A part of [tet-pcbang](https://github.com/pie27182/tet-pcbang), which has the map and [the rules for changes][rules].
 
 [tet-art]: https://github.com/pie27182/tet-art
+[tet-site]: https://github.com/pie27182/tet-site
 [tet-gate]: https://github.com/pie27182/tet-gate
 [seasons]: https://github.com/pie27182/tet-art/tree/main/seasons
 [rules]: https://github.com/pie27182/tet-pcbang/blob/main/CONTRIBUTING.md

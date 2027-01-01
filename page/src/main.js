@@ -1,11 +1,11 @@
-// From the sign-in to a channel's lobby.
+// From the web site, or from the sign-in of this page where there is none, to a channel's lobby.
 
 import { loadBlocks } from "./blocks.js";
 import { loadMessages, pack, unpack } from "./codec.js";
 import { loadLetters } from "./language.js";
 import { Lobby } from "./lobby.js";
 import { Connection, ask } from "./net.js";
-import { comeBack, remember } from "./servers.js";
+import { arrival, comeBack, goHome, hasSite, remember } from "./servers.js";
 import { loadPack } from "./screen.js";
 import { createEntrySettingsForm } from "./settings-window.js";
 import { setVolumes, startSound } from "./sound.js";
@@ -20,6 +20,7 @@ const ERRORS = {
 
 const game = document.querySelector("#game"), account = document.forms.namedItem("account"), nickname = document.forms.namedItem("nickname");
 const tell = (form, text) => form.querySelector("output").textContent = text;
+const entry = document.querySelector("#entry"), CHANNEL_PORT = 15001;         // of the first channel; each has two
 
 // The entry page and the settings window stay in English; the game itself
 // keeps the language chosen in settings (Korean like the desktop by default).
@@ -111,6 +112,24 @@ account.onsubmit = async (event) => {
     }
 };
 
+/** Who has logged in at the web site goes straight to the lobby. */
+async function arrive() {
+    const player = arrival();
+    account.hidden = hasSite() || !!player;
+    if (!player) return hasSite() && goHome();
+    tell(entry, "Loading the game…");
+    try {
+        const [pack] = await files;
+        await enter(player.name, player.ticket, pack, Number(player.channel));
+    } catch (error) {
+        console.error(error);
+        if (error.message === "no answer") return comeBack();
+        if (error.message.startsWith("login_result")) return goHome();         // the ticket is no longer good
+        tell(entry, "Could not load the game. Check the server and its game files.");
+    }
+}
+arrive();
+
 /** Only an account that has no nickname yet is asked for one. */
 function chooseNickname(channel) {
     account.hidden = true;
@@ -126,7 +145,7 @@ function chooseNickname(channel) {
     });
 }
 
-async function enter(name, ticket, pack) {
+async function enter(name, ticket, pack, number = 0) {
     let current = null;
     const stay = (event) => event.preventDefault();
     addEventListener("beforeunload", stay);         // Ctrl turns pieces, and W closes tabs
@@ -169,7 +188,7 @@ async function enter(name, ticket, pack) {
         });
         if (first) {
             game.append(lobby.screen.element);
-            document.querySelector("#entry").hidden = true;
+            entry.hidden = true;
             game.hidden = false;
             startSound();
         }
@@ -180,7 +199,8 @@ async function enter(name, ticket, pack) {
         }
         return lobby;
     };
-    const selected = choose(await channels());
+    const all = await channels();
+    const selected = all.find(({ port }) => port === CHANNEL_PORT + 2 * (number - 1)) ?? choose(all);
     current = await open(selected, true);
     if (!current) leave();
 }
