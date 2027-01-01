@@ -301,7 +301,7 @@ test("only unmodified Ctrl+S starts; Ctrl+Shift+S is not the shortcut", () => {
     const { room } = fakeRoom("N");
     let starts = 0;
     Object.assign(room, {
-        keys: { action: () => null },
+        keys: { action: () => null, press: () => false },
         askToStart() { starts++; },
     });
     room.screen.get = (name) => name === "chat_edit" ? { focus() {} } : {};

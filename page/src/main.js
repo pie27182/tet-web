@@ -7,7 +7,7 @@ import { Lobby } from "./lobby.js";
 import { Connection, ask } from "./net.js";
 import { arrival, comeBack, goHome, hasSite, remember } from "./servers.js";
 import { loadPack } from "./screen.js";
-import { createEntrySettingsForm } from "./settings-window.js";
+import { createSettingsForm } from "./settings-window.js";
 import { setVolumes, startSound } from "./sound.js";
 
 const [ACCOUNTS, DIRECTORY] = [10455, 15000];       // ports
@@ -39,7 +39,7 @@ function closeEntrySettings() {
 function showEntrySettings() {
     settingsForm?.remove();
     account.hidden = true;
-    settingsForm = createEntrySettingsForm(() => setVolumes(), { onClose: closeEntrySettings });
+    settingsForm = createSettingsForm(() => setVolumes(), { onClose: closeEntrySettings });
     settingsForm.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
             event.preventDefault();

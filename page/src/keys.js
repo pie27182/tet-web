@@ -1,26 +1,49 @@
 // The keys of a game. Those held down act again and again, as in the original: left and right
 // after a while, the one pressed last. Down changes the fall interval while held.
 
+/** What a player can do with a key, and the original's keys for it (0x4e57e0). Each can be changed (keys-window.js).
+ *  The number pad comes after them: it has layouts of its own. */
 const KEYS = {
-    ArrowLeft: "left", ArrowRight: "right", ArrowDown: "down", Space: "drop",
-    ArrowUp: "clockwise", KeyX: "clockwise",
-    KeyZ: "counterclockwise", ControlLeft: "counterclockwise", ControlRight: "counterclockwise",
-    ShiftLeft: "hold", ShiftRight: "hold", KeyC: "hold",
-    Numpad9: "clockwise", Numpad7: "counterclockwise",
+    left: ["ArrowLeft"], right: ["ArrowRight"], down: ["ArrowDown"], drop: ["Space"],
+    clockwise: ["ArrowUp", "KeyX"], counterclockwise: ["KeyZ", "ControlLeft", "ControlRight"],
+    hold: ["ShiftLeft", "ShiftRight", "KeyC"],
+    ghost: ["KeyG"],
+    auto: ["Backquote", "KeyV"], order: ["Tab"], discard: ["KeyT", "KeyR"],
+    self: ["KeyE"], place1: ["KeyQ"], place2: ["KeyW"], place3: ["KeyA"], place4: ["KeyS"], place5: ["KeyD"],
+    seat1: ["Digit1"], seat2: ["Digit2"], seat3: ["Digit3"], seat4: ["Digit4"], seat5: ["Digit5"], seat6: ["Digit6"],
 };
+/** Those that move the piece. No game goes without them. */
+export const MOVES = ["left", "right", "down", "drop", "clockwise", "counterclockwise", "hold"];
+const TURNS = { Numpad7: "counterclockwise", Numpad9: "clockwise" };
 const PAD = {
-    Numpad0: "hold", Numpad1: "clockwise", Numpad2: "down", Numpad3: "counterclockwise",
+    ...TURNS, Numpad0: "hold", Numpad1: "clockwise", Numpad2: "down", Numpad3: "counterclockwise",
     Numpad4: "left", Numpad6: "right",
 };
 const NUMPAD = [
     { ...PAD, Numpad5: "counterclockwise", Numpad8: "clockwise" },
     { ...PAD, Numpad5: "clockwise", Numpad8: "drop" },
-    {},                                     // C reserves 1–6 for items
+    { ...TURNS, Numpad1: "seat1", Numpad2: "seat2", Numpad3: "seat3", Numpad4: "seat4", Numpad5: "seat5", Numpad6: "seat6" },
 ];
 const REVERSED = { clockwise: "counterclockwise", counterclockwise: "clockwise" };
 export const SPEEDS = { das: 145, arr: 33, sdf: 33 };       // desktop launcher defaults, in milliseconds
 
-export const ownKeys = (action) => Object.keys(KEYS).filter((code) => KEYS[code] === action);
+/** The keys of every action: the player's own, and the original's where the player has chosen none and not given the
+ *  key to another action. */
+export function bindings(own) {
+    if (!own) return KEYS;
+    const taken = new Set(Object.values(own).flat());
+    return Object.fromEntries(Object.entries(KEYS).map(
+        ([action, codes]) => [action, own[action] ?? codes.filter((code) => !taken.has(code))]));
+}
+
+/** Whether an action still has the original's key. */
+export const hasItsKey = (action, own) => bindings(own)[action].includes(KEYS[action][0]);
+
+/** What a key does. */
+export function actionOf(code, { keys, numpad = 0 } = {}) {
+    const all = bindings(keys);
+    return Object.keys(all).find((action) => all[action].includes(code)) ?? NUMPAD[numpad][code];
+}
 
 export class Keys {
     act;
@@ -45,13 +68,9 @@ export class Keys {
         this.downRepeating = false;
     }
 
-    /** The player's own keys (keys-window.js) take the place of the original's; the number pad
-     *  keeps its meaning where it has no other. */
     action(code) {
-        const { numpad = 0, reverse, keys } = this.options;
-        const own = keys && Object.keys(keys).find((action) => keys[action].includes(code));
-        const action = own || ((keys && !code.startsWith("Numpad") ? undefined : KEYS[code]) ?? NUMPAD[numpad][code]);
-        return reverse && REVERSED[action] || action;
+        const action = actionOf(code, this.options);
+        return this.options.reverse && REVERSED[action] || action;
     }
 
     /** From the first time to the second, and from each to the next. */
@@ -67,10 +86,11 @@ export class Keys {
         return this.options.speeds?.sdf ?? SPEEDS.sdf;
     }
 
-    /** True if the key belongs to the game. */
+    /** True if the key moves the piece. */
     press({ code, repeat }) {
         const action = this.action(code);
-        if (!action || repeat) return !!action;
+        if (!MOVES.includes(action)) return false;
+        if (repeat) return true;
         this.pressAction(action, code);
         return true;
     }
