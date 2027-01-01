@@ -1195,7 +1195,10 @@ export class Room {
         if (mode === "R" || mode === "H") {
             if (!cells.length) { name = this.maps[0]?.name ?? name; cells = this.cellsOf(name); }
         }
-        const field = new Field();
+        // The original has one matrix for both (Gamer +0x814), and items and bombs act on it. What the field was in
+        // the round of the others is seen again afterwards.
+        this.fieldBefore = me.field;
+        const field = me.field = new Field();
         this.resetMemberItems(me, true);
         this.bombClock = 0;
         if (mode === "H") {
@@ -1414,8 +1417,8 @@ export class Room {
     softDropped(rows = 1) {}                // Single Mode adds one point per row
 
     landed({ board }, piece, { rows, hardRows = rows, hard = false, lines, spin, combo, kind, ton10 }) {
-        // 0x580bd0 with no active polyomino calls 0x4c99d0: held keys stop repeating
-        // (and the soft-drop bubbling stops) until they are pressed again.
+        // 0x580bd0 with no active polyomino calls 0x4c99d0: a held down key stops repeating
+        // (and the soft-drop bubbling stops) until it is pressed again.
         this.keys?.suppressRepeats?.();
         const { field } = this.play, mode = this.modeLetter;
         const me = this.me;
@@ -2565,6 +2568,7 @@ export class Room {
         playMusic(MUSIC.waiting);           // local top-out switches to waiting music (0x4e3b00)
         if (!this.practising) return;
         this.practising = false;
+        this.me.field = this.fieldBefore;
         this.showPractice(false);
         this.say(PRACTICE_OVER);
         if (this.inGame) this.me.board.draw(this.me.field);
@@ -3161,16 +3165,8 @@ export class Room {
             }
             const fieldItem = (prefix) => board.item(prefix);
             const panelItem = (prefix) => screen.find(plateName, prefix);
-            const overlay = document.createElement("div");
-            Object.assign(overlay.style, {
-                position: "absolute", left: "0px", top: "0px",
-                width: `${COLUMNS * board.size}px`, height: `${ROWS * board.size}px`,
-                background: "rgba(0,0,0,0.82)", pointerEvents: "none",
-            });
-            overlay.hidden = true;
-            board.items.blocks.element.append(overlay);
             this.itemUI.push({
-                at, parentGroup, parentDefaultHidden, slotTemplate: template, slotGeo, slots, overlay,
+                at, parentGroup, parentDefaultHidden, slotTemplate: template, slotGeo, slots,
                 slotAnim: at === 0 ? {
                     create: screen.items.hsv_item_create,
                     delete: screen.items.hsv_item_delete,
@@ -3188,8 +3184,7 @@ export class Room {
                     amplifyLight: fieldItem("hsv_itemmode_amplify_light")
                         ?? fieldItem("hsv_itemmode_amplify_lighting"),
                 },
-                blind3600: fieldItem("hsv_blind_3600"),
-                blind5400: fieldItem("hsv_blind_5400"),
+                shutters: [fieldItem("hsv_blind_3600"), fieldItem("hsv_blind_5400")],
                 icons: {
                     speed: panelItem("item_speedup"), slow: panelItem("item_slow"),
                     shield: panelItem("item_shield"), reverse: panelItem("item_reverse"),
@@ -3290,7 +3285,7 @@ export class Room {
             && hasItsKey(at ? `place${at}` : "self", options.keys));
         if (ui.shield) ui.shield.element.hidden = !(show && member.shield > 0);
         if (ui.mirror) ui.mirror.element.hidden = !(show && member.mirror > 0);
-        ui.overlay.hidden = !(show && member.dark > 0);
+        if (!(show && member.dark > 0)) this.openShutter(ui);
         if (ui.blindCloses) {
             const blindOn = show && member === this.me && member.blind > 0;
             const wasBlind = !!member._itemUI?.blind;
@@ -3402,7 +3397,7 @@ export class Room {
             if (ui.key) ui.key.element.hidden = true;
             if (ui.shield) ui.shield.element.hidden = true;
             if (ui.mirror) ui.mirror.element.hidden = true;
-            ui.overlay.hidden = true;
+            this.openShutter(ui);
             for (const item of Object.values(ui.icons)) if (item) item.element.hidden = true;
             for (const item of Object.values(ui.gauges)) item?.animation?.stop();
             if (ui.blindCloses) {
@@ -3607,11 +3602,17 @@ export class Room {
         if (item?.animation) item.animation.play(0, 1);
     }
 
-    playBlindAnim(member, amplified) {
-        const at = this.boards.indexOf(member.board);
-        const ui = this.itemUI?.[at];
-        const item = ui?.[amplified ? "blind5400" : "blind3600"];
-        if (item?.animation) item.animation.play(0, 1);
+    /** Dark is a shutter in front of the whole field, the falling piece too (0x5816d0 -> 0x4153b0). Its pictures are
+     *  called hsv_blind, but Blind (0x582150) closes only the next boxes. */
+    closeShutter(member, amplified) {
+        const ui = this.itemUI?.[this.boards.indexOf(member.board)];
+        if (!ui) return;
+        this.openShutter(ui);
+        ui.shutters[amplified ? 1 : 0]?.animation?.play(0, 1);
+    }
+
+    openShutter(ui) {
+        for (const shutter of ui.shutters) shutter?.animation?.stop();
     }
 
     reflectOrApply(fromSeat, item, amplified) {
@@ -3805,6 +3806,7 @@ export class Room {
         case 4:
             member.dark = amplified ? 5400 : 3600;
             member.darkAmp = !!amplified;
+            this.closeShutter(member, amplified);
             break;
         case 5:
             fieldEffect(5, member.field, amplified);
@@ -3826,7 +3828,6 @@ export class Room {
         case 9:
             member.blind = 6;
             if (isMe) this.drawNext();
-            this.playBlindAnim(member, amplified);
             break;
         case 10:
         case 11:
@@ -3870,10 +3871,10 @@ export class Room {
             member.mirror = 0;
             break;
         case 20:
-            // 0x4e3c43 case 0x14 clears these seven timers only; dark (+0xcc on the
-            // matrix) and mirror (+0x944) are untouched.
+            // 0x4e3c43 case 0x14 clears seven timers, not that of the mirror (+0x944), and opens the shutter
+            // (0x5816d0). Nothing else reads the timer of dark (+0xcc on the matrix), which it leaves.
             member.speed = member.slow = member.shield = member.reverse = 0;
-            member.triple = member.amplify = member.blind = 0;
+            member.triple = member.amplify = member.blind = member.dark = 0;
             if (isMe && play) { play.fast = play.slow = false; this.drawNext(); }
             this.playFieldAnim(member, "dispel");
             break;

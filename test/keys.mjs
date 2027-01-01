@@ -59,3 +59,18 @@ test("in a game items, the ghost and the piece follow the player's keys", () => 
     room.play = null;
     assert.deepEqual(press("Tab"), []);
 });
+
+test("held down and to a side, the next piece goes on down and to that side (0x4d09e8, 0x4d0a3e, 0x4c99d0)", () => {
+    const own = { left: ["KeyA"], right: ["KeyD"], down: ["KeyS"] };
+    for (const order of [["KeyS", "KeyA"], ["KeyA", "KeyS"]]) for (const hard of [false, true]) {
+        const moves = [], keys = new Keys((action) => { moves.push(action); }, { keys: own, speeds: { das: 100, arr: 30, sdf: 30 } });
+        for (const code of order) keys.press({ code });
+        keys.update(100);
+        if (hard) keys.press({ code: "Space" });
+        keys.suppressRepeats();                     // it has landed
+        moves.length = 0;
+        for (let at = 0; at < 3; at++) keys.update(30);
+        assert.deepEqual(moves, ["left", "left", "left"], order.join());
+        assert.equal(keys.softDrop(), 30);
+    }
+});

@@ -68,7 +68,7 @@ The shield stops 0–6, 8 and 9. In brackets: amplified.
 | 0, 1 | 1 (2), 2 (4) rows of garbage with a random hole; only the own client sends `LineUp` |
 | 2 | a cell of the first next piece becomes a bomb, 0x2e (two cells) |
 | 3, 18 | 10000 ms faster, slower: level + max(2, 5 − ⌊l/2⌋), at most 14; level − 3 if above 3, else − 1 (0x4c0790) |
-| 4 | dark for 3600 (5400) ms |
+| 4 | a shutter before the whole field, also the falling piece, for 3600 (5400) ms: `hsv_blind_…` (0x4153b0) |
 | 5 | every second item cell loses its item (twice) |
 | 6 | even rows one column to the left, odd rows to the right, wrapping, hidden rows too |
 | 7 | the visible fields are exchanged, see below |
@@ -82,7 +82,7 @@ The shield stops 0–6, 8 and 9. In brackets: amplified.
 | 16 | the field becomes the picture at 0x646a48 (200 bytes, to be read by `convert.py`) |
 | 17 | empty field |
 | 19 | shield 3000 ms, ends a mirror |
-| 20 | ends all effects but the mirror |
+| 20 | ends all effects but the mirror, and opens the shutter |
 | 21 | amplify, 5000 ms |
 | 22 | triple, 3000 ms |
 
