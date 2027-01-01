@@ -10,7 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: tet-web
+      - uses: actions/checkout@v4
+        with:
+          repository: pie27182/tet-hgwire
+          path: tet-hgwire
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node --test test/*.mjs
+        working-directory: tet-web

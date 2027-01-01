@@ -489,8 +489,8 @@ test("BasicData carries the item count and all twelve slots", () => {
     field.set(2, -1, 6);
     const member = { field, team: 1, rank: 255, lines: 7, combo: 2, items: [3, 10, 22] };
     const data = snapshot(member, 4, true, true);
-    assert.equal(data._5, 4);                    // destination seat (wire _5)
-    assert.equal(data.to, 2);                    // combo in the last byte (wire to)
+    assert.equal(data.to, 4);
+    assert.equal(data.combo, 2);
     assert.equal(data._13, undefined);
     assert.equal(data._4, 3);
     assert.ok(data._6 instanceof Uint8Array);

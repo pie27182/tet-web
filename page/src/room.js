@@ -446,8 +446,8 @@ export class Room {
     }
 
     // _2 is the sender's leave-reservation flag (GameInfo+0x28), not inGame.
-    receive(who, { _1: playing, _3: team, _4: itemCount, _5: destination,
-                   _6: items, _7: visible, _8: hidden, _11: rank, _12: lines, to: combo }) {
+    receive(who, { _1: playing, _3: team, _4: itemCount, to: destination,
+                   _6: items, _7: visible, _8: hidden, _11: rank, _12: lines, combo }) {
         if (destination !== this.seat || visible.length !== 200 || hidden.length !== 200) return;
         this.setTeam(who.seat, team);
         if (!this.inGame) return;
