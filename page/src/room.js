@@ -28,7 +28,7 @@ import { SHARED_BAG, confirmedPieceSeed, gameRandom, offerPieceSeed } from "./ra
 import {
     bonusView, levelGaugeView, levelupRewardView, resultColumnGroups, resultColumns,
 } from "./result-logic.js";
-import { COLUMNS, HAPPY_CELL, HAPPY_FACE, HIDDEN as HIDDEN_ROWS, ROWS, Field, NOTHING, Piece, TON10, cellsOf, holdLimit, levelOf, sent, sentByCombo } from "./rules.js";
+import { COLUMNS, HAPPY_CELL, HIDDEN as HIDDEN_ROWS, ROWS, Field, NOTHING, Piece, TON10, cellsOf, holdLimit, levelOf, sent, sentByCombo } from "./rules.js";
 import { Report } from "./report.js";
 import { Screen } from "./screen.js";
 import { play as sound, playMusic, setVolumes, warn } from "./sound.js";
@@ -85,8 +85,8 @@ const CLEARED_FX = {
     12: "Tspin_FX", 13: "Tsingle_FX", 14: "b2bTsingle_FX",
 };
 const [GARBAGE_TEXT, COMBO_TEXT, BY_COMBO] = [5705, 5101, 0x80];
-const HAPPY_OMINO = 3;                      // the O colour under a Happy Cube's face
-const isHappyMark = (cell) => cell === HAPPY_CELL || cell === HAPPY_FACE;
+const HAPPY_OMINO = 3;                      // the O colour under a Happy Cube
+const isHappyMark = (cell) => cell === HAPPY_CELL;
 const plainCells = (cells) => Array.from(cells,
     (cell) => isHappyMark(cell) ? HAPPY_OMINO : cell);
 
@@ -1640,7 +1640,7 @@ export class Room {
         return changed;
     }
 
-    /** A Happy Cube with a bomb block still has that block beside its three faces. */
+    /** A Happy Cube with a bomb block still has that block beside its three marks. */
     happyBombNear(field) {
         const { cells } = field;
         for (let row = -HIDDEN_ROWS; row < ROWS; row++) for (let column = 0; column < COLUMNS; column++) {
@@ -1671,18 +1671,6 @@ export class Room {
             this.clearHappyField(field);     // m_56f410 clears the tracker after every piece
             this.happyGroup = null;
             return;
-        }
-        // 0x4c85f0 keys the group by the piece's top-right block and marks it with the face.
-        let face = null;
-        for (const [x, y, cell] of cells) {
-            if (cell !== HAPPY_CELL) continue;
-            const column = piece.left + x, row = piece.top + y;
-            if (!face || column > face.column || column === face.column && row < face.row) {
-                face = { column, row };
-            }
-        }
-        if (face && field.at(face.column, face.row) === HAPPY_CELL) {
-            field.set(face.column, face.row, HAPPY_FACE);
         }
         const markers = cells.filter(([, , cell]) => cell === HAPPY_CELL).length;
         this.happyGroup = { active: true, total: cells.length, markers };
@@ -4005,19 +3993,15 @@ export class Room {
                 const [columns, rows] = [0, 1].map((axis) => cells.map((cell) => cell[axis]));
                 const x = Math.min(...columns), y = Math.min(...rows);
                 const across = Math.max(...columns) - x + 1, down = Math.max(...rows) - y + 1;
-                let face = null;
+                const left = Math.trunc((width - size * across) / 2);
+                const top = Math.trunc((height - size * down) / 2);
                 for (const [column, row, cell] of cells) {
-                    const left = Math.trunc((width - size * across) / 2) + size * (column - x);
-                    const top = Math.trunc((height - size * down) / 2) + size * (row - y);
-                    const paint = isHappy && cell !== 0x2e ? HAPPY_OMINO : cell;
-                    drawBlock(context, grey ? GREY : paint, size, left, top);
-                    if (isHappy && !grey && cell !== 0x2e &&
-                        (!face || column > face.column || column === face.column && row < face.row)) {
-                        face = { column, row, left, top };
-                    }
+                    drawBlock(context, grey ? GREY : isHappyMark(cell) ? HAPPY_OMINO : cell, size,
+                              left + size * (column - x), top + size * (row - y));
                 }
-                if (face && happy?.complete && happy.naturalWidth) {
-                    context.drawImage(happy, face.left, face.top, size, size);
+                // 0x414650: one picture, 2 x 2 blocks large, over the whole O.
+                if (isHappy && happy?.complete && happy.naturalWidth) {
+                    context.drawImage(happy, left, top, 2 * size, 2 * size);
                 }
             };
             return preview;

@@ -1,8 +1,8 @@
 // A field on the screen: its blocks, the piece that falls, and what flashes over them.
 
-import { Effects } from "./animation.js";
+import { Animation, Effects } from "./animation.js";
 import { createBoardLayer } from "./board-layer.js";
-import { COLUMNS, HAPPY_CELL, HAPPY_FACE, NOTHING, ROWS, cellsOf } from "./rules.js";
+import { COLUMNS, HAPPY_CELL, HIDDEN, NOTHING, ROWS, cellsOf } from "./rules.js";
 
 const GHOST = 0x37 / 0xFF;                  // how much one sees of it
 const UNPAINTED = 0x43;                     // a cell of Painting's picture still to fill
@@ -13,6 +13,40 @@ const MARGIN = 40;                          // the effects go a little over the 
 const MESSAGES = {                          // which part of an animation belongs to which kind
     2: 0, 3: 1, 4: 5, 5: 2, 6: 3, 7: 4, 8: 6, 9: 7, 10: 8, 11: 9, 12: 9, 13: 2, 14: 6,
 };
+
+/** The Happy Cube: one picture as large as an O, 2 x 2 blocks, which covers the four of them.
+ *  Tet4 hangs it on a block of the O: 0x4193b0 in the field, 0x414950 on the piece, 0x414a50 on
+ *  its ghost. Those put it 2 to the right, and the animation itself is 2 to the left. */
+class HappyCube {
+    element;
+    animation;
+    size;
+    constructor(pack, name, size, alpha = 1) {
+        this.element = document.createElement("div");
+        this.element.style.opacity = String(alpha);
+        this.element.hidden = true;
+        this.size = size;
+        const picture = document.createElement("div");
+        this.element.append(picture);
+        this.animation = new Animation(pack, name, picture);
+    }
+
+    /** With its upper left block there. */
+    show(column, row) {
+        const { style } = this.element;
+        style.left = `${column * this.size + 2}px`;
+        style.top = `${row * this.size}px`;
+        if (!this.element.hidden) return;
+        this.element.hidden = false;
+        this.animation.play(0);
+    }
+
+    hide() {
+        if (this.element.hidden) return;
+        this.element.hidden = true;
+        this.animation.stop();
+    }
+}
 
 export class Board {
     screen;
@@ -26,7 +60,7 @@ export class Board {
     settled;
     falling;
     lastField;
-    happyImage;
+    cubes;
     effects;
     /** In a group of the room's screen; the player's own is the large one. */
     constructor(screen, group, large) {
@@ -53,7 +87,7 @@ export class Board {
         this.settled = this.layer(large);
         this.falling = large && this.layer(false);
         this.lastField = null;
-        this.happyImage = this.loadHappy();
+        this.cubes = large && this.makeCubes();
         const { size } = this;
         this.effects = new Effects(this.items.effects.element, -MARGIN, -MARGIN - 9 * size,
                                    COLUMNS * size + 2 * MARGIN, (ROWS + 9) * size + 2 * MARGIN);
@@ -79,6 +113,7 @@ export class Board {
         for (const name of ["landed", "dropped", "line"]) {
             this.items[name]?.animation?.load().catch(() => {});
         }
+        for (const cube of Object.values(this.cubes || {})) cube.animation.load().catch(() => {});
     }
 
     /** Painting's picture: seen whole before a game, and a place to fill in one. */
@@ -103,25 +138,36 @@ export class Board {
         return astray ? OUTSIDE : cell;
     }
 
-    /** The four blocks of a Happy Cube are drawn from the original's pictures. */
-    loadHappy() {
-        const pack = this.screen.pack, size = this.size;
-        const path = size === 22 ? "tet4/images/happycube/happycubeblock22_ani.hsv/5"
-            : size === 16 ? "tet4/images/happycube/happycubeblock_16.png"
-            : "tet4/images/happycube/happycubeblock_12.png";
-        if (!(path in (pack?.files ?? {}))) return null;
-        const image = new Image();
-        image.onload = () => { if (this.lastField) this.draw(this.lastField); };
-        image.src = pack.address(path);
-        return image;
+    /** Only in the player's own field: to the others it is an O. */
+    makeCubes() {
+        const { size, screen } = this, name = this.item("hsv_happycube")?.animation?.name;
+        if (!name) return null;
+        const owner = document.createElement("div");
+        Object.assign(owner.style, {
+            left: "0px", top: "0px", width: `${COLUMNS * size}px`, height: `${ROWS * size}px`,
+            overflow: "hidden", pointerEvents: "none",
+        });
+        const cubes = {
+            landed: new HappyCube(screen.pack, name, size),
+            ghost: new HappyCube(screen.pack, name, size, GHOST),
+            piece: new HappyCube(screen.pack, name, size),
+        };
+        owner.append(...Object.values(cubes).map((cube) => cube.element));
+        this.items.blocks.element.append(owner);
+        return cubes;
+    }
+
+    /** Over these blocks, [column, row] of each; away if there are none. A bomb in it is covered
+     *  too, as the original draws the cube after all four. */
+    placeCube(which, blocks) {
+        const cube = this.cubes?.[which];
+        if (!blocks.length) cube?.hide();
+        else cube?.show(Math.min(...blocks.map(([column]) => column)),
+                        Math.min(...blocks.map(([, row]) => row)));
     }
 
     paint(layer, cell, column, row) {
         const { size } = this;
-        if (cell === HAPPY_FACE) {
-            this.face(layer, column, row);
-            return;
-        }
         layer.drawCell(cell === HAPPY_CELL ? 3 : cell, size, column * size, row * size);
     }
 
@@ -135,18 +181,12 @@ export class Board {
                 if (cell) this.paint(layer, cell, column, row);
             }
         }
-    }
-
-    /** The animated face of the Happy Cube, over one of its blocks. */
-    face(layer, column, row) {
-        const image = this.happyImage;
-        if (!image?.complete || !image.naturalWidth) {
-            layer.drawCell(3, this.size, column * this.size, row * this.size);
-            return;
+        if (!this.cubes) return;
+        const happy = [];
+        for (let row = -HIDDEN; row < ROWS; row++) for (let column = 0; column < COLUMNS; column++) {
+            if (field.at(column, row) === HAPPY_CELL) happy.push([column, row]);
         }
-        const { size } = this;
-        layer.drawImage(image, column * size + (size - image.naturalWidth) / 2,
-                        row * size + (size - image.naturalHeight) / 2);
+        this.placeCube("landed", happy);
     }
 
     /** The piece, and its ghost in the row where it would land. */
@@ -154,24 +194,19 @@ export class Board {
         const layer = this.falling;
         if (!layer) return;
         layer.clear();
-        if (!piece) return;
-        const cells = [...cellsOf(piece.box)];
+        const cells = piece ? [...cellsOf(piece.box)] : [];
+        const at = (top) => cells.map(([x, y]) => [piece.left + x, top + y]);
+        const cast = landing !== undefined && landing !== piece?.top;
+        this.placeCube("piece", piece?.happy ? at(piece.top) : []);
+        this.placeCube("ghost", piece?.happy && cast ? at(landing) : []);
         layer.alpha = GHOST;
-        if (landing !== undefined && landing !== piece.top) for (const [x, y, cell] of cells) {
+        // 0x414a50 takes the ghost's blocks away where the cube is, and its cross in Painting.
+        if (cast && !piece.happy) for (const [x, y, cell] of cells) {
             const column = piece.left + x, row = landing + y;
             this.paint(layer, this.ghost(cell, column, row), column, row);
         }
         layer.alpha = 1;
-        let face = null;
-        for (const [x, y, cell] of cells) {
-            const column = piece.left + x, row = piece.top + y;
-            this.paint(layer, cell, column, row);
-            if (piece.happy && !face || piece.happy && (column > face.column ||
-                    (column === face.column && row < face.row))) {
-                face = { column, row };
-            }
-        }
-        if (piece.happy && face) this.face(layer, face.column, face.row);
+        for (const [x, y, cell] of cells) this.paint(layer, cell, piece.left + x, piece.top + y);
     }
 
     showLanded({ box, left, top }, hardDrop) {

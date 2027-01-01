@@ -1,6 +1,6 @@
 // The fan patch uses the old speed button for watching. Only the server changes the seats.
 
-import { HAPPY_CELL, HAPPY_FACE } from "./rules.js";
+import { HAPPY_CELL } from "./rules.js";
 import { rotateItems } from "./items.js";
 
 const RETRY = 3000, WAITS = 0;    // WAITS: the state of a member who is not in the game
@@ -78,10 +78,10 @@ export class Watch {
 }
 
 const plain = (cells) => {
-    if (!cells.some((cell) => cell === HAPPY_CELL || cell === HAPPY_FACE)) return cells;
+    if (!cells.includes(HAPPY_CELL)) return cells;
     const copy = Uint8Array.from(cells);
     for (let at = 0; at < copy.length; at++) {
-        if (copy[at] === HAPPY_CELL || copy[at] === HAPPY_FACE) copy[at] = 3;
+        if (copy[at] === HAPPY_CELL) copy[at] = 3;
     }
     return copy;
 };

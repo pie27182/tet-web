@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Field, HAPPY_CELL, HAPPY_FACE, Piece } from "../page/src/rules.js";
+import { Field, HAPPY_CELL, Piece } from "../page/src/rules.js";
 import { FIELD_SIZE, Watched, ownField, seenCells } from "../page/src/watched.js";
 
 const empty = { seat: 0, cells: new Uint8Array(200), next: [], hold: null };
@@ -37,8 +37,8 @@ test("between two pieces the desktop writes none, at 0, 0", () => {
 
 test("only tiles of the desktop are written", () => {
     const cells = new Uint8Array(200);
-    cells.set([HAPPY_CELL, HAPPY_FACE, 0x42, 0x43]);
-    assert.deepEqual([...ownField({ ...empty, cells }).subarray(16, 20)], [3, 3, 0x42, 0]);
+    cells.set([HAPPY_CELL, 0x42, 0x43]);
+    assert.deepEqual([...ownField({ ...empty, cells }).subarray(16, 19)], [3, 0x42, 0]);
 });
 
 test("in Painting a block has the picture's colour, or the crossed tile beside it", () => {

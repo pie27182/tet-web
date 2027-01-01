@@ -2,21 +2,20 @@
 // observer-own.runtime.bin (0x66e527) and the launcher passes it on, so that the desktop's big
 // field can show this player. Here it goes over the friends' connection, in the same 372 bytes.
 
-import { HAPPY_CELL, HAPPY_FACE, HIDDEN, COLUMNS } from "./rules.js";
+import { HAPPY_CELL, HIDDEN, COLUMNS } from "./rules.js";
 
 export const FIELD_SIZE = 372;
 const [MARK, TILES, MOST_ITEMS] = ["HOC2", 0x43, 12];       // 0x66e72a leaves out higher tiles
 const [NUMBER, SEAT, CELLS, PIECE, X, Y, NEXT, HOLD, ITEMS, COUNT, TURNS, END] =
     [8, 12, 16, 216, 232, 236, 240, 336, 352, 364, 365, 368];
-const HAPPY_TILE = 3;                       // the face lies over the blocks of an O
+const HAPPY_TILE = 3;                       // the cube lies over the blocks of an O
 const BESIDE = 0x42;                        // a block beside Painting's picture
 
 const PAUSE = 65;                           // the launcher looks at the file as often
 const UNWATCHED = 2000;                     // and waits so long when nobody watches
 const AGAIN = 1000;                         // an old field disappears after two seconds
 
-const tile = (cell) => cell === HAPPY_CELL || cell === HAPPY_FACE ? HAPPY_TILE
-    : cell < TILES ? cell : 0;
+const tile = (cell) => cell === HAPPY_CELL ? HAPPY_TILE : cell < TILES ? cell : 0;
 
 /** The visible cells of a field. In Painting a block takes the picture's colour where it lies. */
 export const seenCells = (cells, picture = null) =>
