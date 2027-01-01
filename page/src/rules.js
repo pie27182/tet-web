@@ -4,7 +4,6 @@
 export const [COLUMNS, ROWS, HIDDEN] = [10, 20, 20];        // the hidden rows are above: -20 to -1
 export const GARBAGE = 15;
 export const HAPPY_CELL = 0x70;             // the four blocks of a Happy Cube piece
-export const HAPPY_FACE = 0x71;             // the one block carrying its animated face
 
 // Where a turned piece may go: for each rotation five places [x, y]. The difference between
 // those of the old rotation and of the new one is a try, the first that fits is taken.

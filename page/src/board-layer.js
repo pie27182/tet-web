@@ -29,10 +29,6 @@ class CanvasBoardLayer {
     drawCell(cell, size, x, y) {
         drawBlock(this.context, cell, size, x, y);
     }
-
-    drawImage(image, x, y) {
-        this.context.drawImage(image, x, y);
-    }
 }
 
 const VERTEX = `#version 300 es
@@ -73,8 +69,6 @@ class WebGLBoardLayer {
     buffer;
     vao;
     atlas;
-    happy;
-    loadedImage = null;
     size;
     width;
     height;
@@ -133,15 +127,6 @@ class WebGLBoardLayer {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
-        this.happy = gl.createTexture();
-        gl.activeTexture(gl.TEXTURE1);
-        gl.bindTexture(gl.TEXTURE_2D, this.happy);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.activeTexture(gl.TEXTURE0);
-
         gl.useProgram(program);
         gl.uniform2f(this.sizeLocation, width, height);
         gl.uniform1i(this.textureLocation, 0);
@@ -193,25 +178,6 @@ class WebGLBoardLayer {
         gl.uniform1i(this.textureLocation, 0);
         gl.uniform1f(this.alphaLocation, this._alpha);
         this.emit(x, y, side, side, u0, 0, u1, 1);
-    }
-
-    drawImage(image, x, y) {
-        const width = Number(image.naturalWidth ?? image.width ?? 0);
-        const height = Number(image.naturalHeight ?? image.height ?? 0);
-        if (!width || !height) return;
-        const gl = this.gl;
-        if (this.loadedImage !== image) {
-            this.loadedImage = image;
-            gl.activeTexture(gl.TEXTURE1);
-            gl.bindTexture(gl.TEXTURE_2D, this.happy);
-            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-        }
-        gl.activeTexture(gl.TEXTURE1);
-        gl.bindTexture(gl.TEXTURE_2D, this.happy);
-        gl.uniform1i(this.textureLocation, 1);
-        gl.uniform1f(this.alphaLocation, this._alpha);
-        this.emit(x, y, width, height, 0, 0, 1, 1);
     }
 }
 

@@ -20,7 +20,8 @@ globalThis.document = {
 
 const { Room } = await import("../page/src/room.js");
 const { snapshot } = await import("../page/src/watch.js");
-const { Field, HAPPY_CELL, HAPPY_FACE, Piece, cellsOf } = await import("../page/src/rules.js");
+const { Board } = await import("../page/src/board.js");
+const { Field, HAPPY_CELL, Piece } = await import("../page/src/rules.js");
 
 const happyBox = (mutate = null) => {
     const box = new Piece(1).box.map((cell) => cell ? HAPPY_CELL : 0);
@@ -61,12 +62,12 @@ const lockHappy = (room, left = 3, top = 18, mutate = null) => {
 };
 
 const markers = (field) => Array.from(field.cells).filter(
-    (cell) => cell === HAPPY_CELL || cell === HAPPY_FACE);
+    (cell) => cell === HAPPY_CELL);
 
-test("Happy Cube locks one face block; clearing both of its rows awards once", () => {
+test("Happy Cube marks its four blocks; clearing both of its rows awards once", () => {
     const room = makeRoom();
     lockHappy(room);
-    assert.equal(room.field.at(5, 18), HAPPY_FACE);
+    assert.equal(room.field.at(5, 18), HAPPY_CELL);
     assert.equal(room.field.at(4, 18), HAPPY_CELL);
     assert.equal(room.field.at(4, 19), HAPPY_CELL);
     assert.equal(room.field.at(5, 19), HAPPY_CELL);
@@ -142,10 +143,9 @@ test("Painting awards when the whole Happy O footprint is inside the mask, then 
     assert.equal(outside.field.at(4, 18), 3);
 });
 
-test("a bomb in a Happy O counts as the fourth block and still leaves three faces", () => {
+test("a bomb in a Happy O counts as the fourth block and still leaves three marks", () => {
     const room = makeRoom("Y");
     lockHappy(room, 3, 18, (box) => {
-        // top-right is the face corner in the clean piece; overwrite the bottom-right instead
         box[2 + 4 * 1] = 0x2e;
     });
     assert.equal(room.field.at(5, 19), 0x2e);
@@ -183,9 +183,77 @@ test("snapshots sent to watchers replace Happy Cube markers with the ordinary O 
     const field = new Field();
     const piece = { box: happyBox(), left: 3, top: 18 };
     field.put(piece);
-    field.set(5, 18, HAPPY_FACE);
     const snap = snapshot({ field, items: [] }, 2, true, true);
-    assert.equal(Array.from(snap._7).filter((cell) => cell === HAPPY_CELL || cell === HAPPY_FACE).length, 0);
+    assert.equal(Array.from(snap._7).filter((cell) => cell === HAPPY_CELL).length, 0);
     assert.equal(snap._7[18 * 10 + 4], 3);
     assert.equal(snap._7[18 * 10 + 5], 3);
+});
+
+// ---- The picture: one cube over the four blocks (0x4193b0, 0x414950, 0x414a50, 0x414650)
+
+const makeBoard = () => {
+    const layer = () => ({ cells: [], alpha: 1, clear() { this.cells = []; },
+        drawCell(cell, size, x, y) { this.cells.push([cell, x / size, y / size, this.alpha]); } });
+    const cube = () => ({ at: null, show(...at) { this.at = at; }, hide() { this.at = null; } });
+    return Object.assign(Object.create(Board.prototype), {
+        size: 22, target: null, settled: layer(), falling: layer(),
+        cubes: { landed: cube(), ghost: cube(), piece: cube() },
+    });
+};
+
+test("one cube of 2 x 2 blocks covers the piece and another its ghost, also with a bomb in it", () => {
+    for (const bomb of [null, 1, 2, 5, 6]) {
+        const board = makeBoard(), box = happyBox((cells) => { if (bomb) cells[bomb] = 0x2e; });
+        const piece = { box, left: 3, top: 2, happy: true };
+        board.drawPiece(piece, 18);
+        assert.deepEqual(board.cubes.piece.at, [4, 2]);
+        assert.deepEqual(board.cubes.ghost.at, [4, 18]);
+        assert.equal(board.falling.cells.length, 4);        // no blocks of an O in the ghost
+        board.drawPiece(piece, 2);
+        assert.equal(board.cubes.ghost.at, null);
+        board.drawPiece(new Piece(1), 18);
+        assert.equal(board.cubes.piece.at, null);
+        assert.equal(board.falling.cells.length, 8);
+        board.drawPiece(piece, 18);
+        board.drawPiece(null);
+        assert.equal(board.cubes.piece.at ?? board.cubes.ghost.at, null);
+    }
+});
+
+test("the landed cube goes down with its rows and is gone when they are", () => {
+    for (const bomb of [null, 1, 2, 5, 6]) {
+        const board = makeBoard(), room = makeRoom();
+        lockHappy(room, 3, 17, (cells) => { if (bomb) cells[bomb] = 0x2e; });
+        board.draw(room.field);
+        assert.deepEqual(board.cubes.landed.at, [4, 17]);
+        room.field.remove([19]);
+        room.settleHappyGroup(true);
+        board.draw(room.field);
+        assert.deepEqual(board.cubes.landed.at, [4, 18]);
+        room.field.remove([18]);
+        room.settleHappyGroup(true);
+        board.draw(room.field);
+        assert.equal(board.cubes.landed.at, null);
+    }
+});
+
+test("among the next pieces and in hold the picture is two blocks wide and high", () => {
+    const drawn = [], room = makeRoom(), create = document.createElement, image = globalThis.Image;
+    globalThis.Image = class { complete = true; naturalWidth = 32; };
+    const paint = { ...context, drawImage: (what, ...at) => {
+        if (what instanceof Image) drawn.push(at);
+    } };
+    document.createElement = () => ({ style: {}, getContext: () => paint });
+    room.screen = {
+        get: () => ({ append: noop }), pack: { address: (path) => path, files: Object.fromEntries(
+            [12, 16].map((size) => [`tet4/images/happycube/happycubeblock_${size}.png`, []])) },
+        items: { group_my_game_info: { at: [0, 0] }, group_field_matrix_main: { at: [0, 0] } },
+    };
+    try {
+        for (const preview of room.makePreviews()) preview(1, false, happyBox(), true);
+    } finally {
+        document.createElement = create;
+        globalThis.Image = image;
+    }
+    assert.deepEqual(drawn.slice(0, 2), [[21, 11, 24, 24], [25, 39, 32, 32]]);
 });
