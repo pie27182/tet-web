@@ -1,0 +1,422 @@
+/* The room's backdrop is room.svg (room.py); the logo is the original's own */
+/* The ground of the tab window: a gradient with fine slanted lines, a lit rim in a dark one */
+/* Map list: three columns parted by dark and light lines */
+/* My records: a head row and five numbered rows */
+.pop_back_mylist {
+    background:
+        linear-gradient(90deg, #2b4e92 0px, #1a3c82 1.5px, #1b4088 8.5px, #1b4189 26.5px, #1b3e87 27.5px, #103278 28.5px, #1b3e87 29.5px, #1b418a 32.5px, #1c418d 86.5px, #1b3f8b 96.5px, #103279 97.5px, #1c418d 98.5px, #1c418e 218.5px, #1b3d89 221.5px, #2b509d 223px) 0px 0px / 223px 1px no-repeat,
+        linear-gradient(90deg, #335a99 0px, #2b5399 1.5px, #2b539a 14.5px, #2c589d 16.5px, #2b55a1 61.5px, #2c5aa4 64.5px, #2b56a3 81.5px, #2d5ba6 88.5px, #2b57a5 115.5px, #2d5ca9 118.5px, #2b58a7 221.5px, #345ea7 223px) 0px 118px / 223px 1px no-repeat,
+        linear-gradient(#2b4e92 0px, #2c5395 7.5px, #2b4e92 16.5px, #2b4e92 24.5px, #2c5395 25.5px, #2b5399 117px) 0px 1px / 1px 117px no-repeat,
+        linear-gradient(#2b509d 0px, #2d55a1 7.5px, #2b519e 24.5px, #2d56a1 25.5px, #2b52a0 34.5px, #2d57a2 37.5px, #2b53a1 53.5px, #2d58a4 55.5px, #2b54a2 65.5px, #2b54a3 72.5px, #2d59a6 73.5px, #2b55a4 82.5px, #2e5aa6 85.5px, #2b58a7 117px) 222px 1px / 1px 117px no-repeat,
+        linear-gradient(90deg, #103378 0px, #10347a 24.5px, #103379 26.5px, #0c2e73 27.5px, #103278 28.5px, #103379 48.5px, #10337a 90.5px, #103279 95.5px, #0c2f74 96.5px, #103379 97.5px, #10337a 102.5px, #103278 221px) 1px 19px / 221px 1px no-repeat,
+        linear-gradient(90deg, #0f3176 0px, #0f3278 23.5px, #0d2f74 27.5px, #12367d 28.5px, #12367e 40.5px, #12377f 94.5px, #12357e 95.5px, #0d2f75 96.5px, #12357e 97.5px, #12377f 100.5px, #123780 221px) 1px 39px / 221px 1px no-repeat,
+        linear-gradient(90deg, #0f3176 0px, #0f3178 24.5px, #0d2f74 27.5px, #11357c 28.5px, #12367e 32.5px, #12367f 95.5px, #0d3075 96.5px, #12367f 97.5px, #123780 98.5px, #12367f 221px) 1px 59px / 221px 1px no-repeat,
+        linear-gradient(90deg, #0f3277 0px, #0f3378 24.5px, #0d2f75 27.5px, #11357d 28.5px, #12377e 30.5px, #12377f 48.5px, #12367f 95.5px, #0d3075 96.5px, #12367f 97.5px, #123780 102.5px, #123680 221px) 1px 79px / 221px 1px no-repeat,
+        linear-gradient(90deg, #0f3176 0px, #0f3379 22.5px, #0d3075 27.5px, #12377e 28.5px, #12377f 34.5px, #123680 95.5px, #0d3075 96.5px, #123680 97.5px, #123781 106.5px, #123881 221px) 1px 99px / 221px 1px no-repeat,
+        linear-gradient(#11347c, #11347c) 28px 1px / 1px 117px no-repeat,
+        linear-gradient(#12357e, #12357e) 97px 1px / 1px 117px no-repeat,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6'><path fill='%23fff' fill-opacity='0.017' d='M2 0h1v1h-1zM1 1h1v1h-1zM0 2h1v1h-1zM5 3h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z'/></svg>"),
+        linear-gradient(#1b3f89 0px, #1c418d 18px) 1px 1px / 27px 18px no-repeat,
+        linear-gradient(#183c86 0px, #183c87 18.5px, #0f3178 19.5px, #183c87 20.5px, #183c85 24.5px, #183c85 32.5px, #183c87 33.5px, #183c85 36.5px, #183d87 38.5px, #0f3278 39.5px, #183d87 40.5px, #183d86 50.5px, #183d88 58.5px, #0f3278 59.5px, #183d88 60.5px, #183d87 73.5px, #183e89 78.5px, #0f3278 79.5px, #183e89 80.5px, #183e89 87.5px, #183d86 91.5px, #183e88 95.5px, #173c84 98px) 1px 20px / 27px 98px no-repeat,
+        linear-gradient(#1c408d 0px, #1c4191 9.5px, #1c408e 18px) 29px 1px / 68px 18px no-repeat,
+        linear-gradient(#21479a 0px, #21499b 18.5px, #12357e 19.5px, #21489c 20.5px, #21499d 38.5px, #12357e 39.5px, #21499d 40.5px, #214a9e 58.5px, #12367e 59.5px, #214a9e 60.5px, #214ba0 78.5px, #12367f 79.5px, #204ba1 80.5px, #214da1 98px) 29px 20px / 68px 98px no-repeat,
+        linear-gradient(#1c408f 0px, #1c4293 12.5px, #1c4190 18px) 98px 1px / 124px 18px no-repeat,
+        linear-gradient(#21489e 0px, #214aa0 18.5px, #12367f 19.5px, #214aa1 20.5px, #214aa1 38.5px, #12367f 39.5px, #214aa1 40.5px, #214ca4 58.5px, #123680 59.5px, #214ca4 60.5px, #214da5 78.5px, #123780 79.5px, #214da6 80.5px, #214ea7 98px) 98px 20px / 124px 98px no-repeat;
+}
+.pop_back_mylist .r2-head { color: #1697ee; }
+.pop_back_mylist .r2-no { color: #ffd376; }
+/* Options: three check boxes, two slider rails in a box */
+.pop_back_option {
+    background:
+        linear-gradient(#183b84, #183b84) 23px 24px / 13px 13px no-repeat,
+        linear-gradient(#16367b, #16367b) 22px 23px / 15px 15px no-repeat,
+        linear-gradient(#2663b0, #2663b0) 21px 22px / 17px 17px no-repeat,
+        linear-gradient(#183d85, #183d85) 23px 54px / 13px 13px no-repeat,
+        linear-gradient(#16377c, #16377c) 22px 53px / 15px 15px no-repeat,
+        linear-gradient(#2664b1, #2664b1) 21px 52px / 17px 17px no-repeat,
+        linear-gradient(#163b82, #163b82) 23px 90px / 13px 13px no-repeat,
+        linear-gradient(#153579, #153579) 22px 89px / 15px 15px no-repeat,
+        linear-gradient(#2562ae, #2562ae) 21px 88px / 17px 17px no-repeat,
+        linear-gradient(#0c2865, #0c2865) 104px 30px / 89px 1px no-repeat,
+        linear-gradient(#0a2159, #0a2159) 103px 29px / 91px 3px no-repeat,
+        linear-gradient(#297ac2, #297ac2) 102px 28px / 93px 5px no-repeat,
+        linear-gradient(#0c2865, #0c2865) 104px 60px / 89px 1px no-repeat,
+        linear-gradient(#0a2159, #0a2159) 103px 59px / 91px 3px no-repeat,
+        linear-gradient(#297ac2, #297ac2) 102px 58px / 93px 5px no-repeat,
+        linear-gradient(90deg, #2a4d90 0px, #1f448f 1.5px, #1f438f 6.5px, #21489a 68.5px, #204395 72.5px, #21489a 86.5px, #204397 91.5px, #214899 92.5px, #204497 94.5px, #21499a 98.5px, #204599 108.5px, #214a9c 110.5px, #204599 114.5px, #21499c 188.5px, #204499 208.5px, #21499c 212.5px, #20469a 221.5px, #2a4f9b 223px) 0px 0px / 223px 1px no-repeat,
+        linear-gradient(90deg, #335a99 0px, #2b5399 1.5px, #2b539a 14.5px, #2c589d 16.5px, #2b55a1 61.5px, #2c5aa4 64.5px, #2b56a3 81.5px, #2d5ba6 88.5px, #2b57a5 115.5px, #2d5ca9 118.5px, #2b58a7 221.5px, #345ea7 223px) 0px 118px / 223px 1px no-repeat,
+        linear-gradient(#2b4e92 0px, #2c5395 7.5px, #2b4e92 16.5px, #2b4e92 24.5px, #2c5395 25.5px, #2b5399 117px) 0px 1px / 1px 117px no-repeat,
+        linear-gradient(#2b509d 0px, #2d55a1 7.5px, #2b519e 24.5px, #2d56a1 25.5px, #2b52a0 34.5px, #2d57a2 37.5px, #2b53a1 53.5px, #2d58a4 55.5px, #2b54a2 65.5px, #2b54a3 72.5px, #2d59a6 73.5px, #2b55a4 82.5px, #2e5aa6 85.5px, #2b58a7 117px) 222px 1px / 1px 117px no-repeat,
+        linear-gradient(90deg, #2a4f98 0px, #31559b 1.5px, #32589f 5.5px, #3359a7 83.5px, #3255a4 85.5px, #335aa7 89.5px, #3256a4 91.5px, #335aa8 197.5px, #3256a5 199.5px, #2b50a2 201px) 11px 10px / 201px 1px no-repeat,
+        linear-gradient(90deg, #2a509c 0px, #325aa2 1.5px, #3259a9 102.5px, #335eac 103.5px, #325aaa 104.5px, #335ead 199.5px, #2b54a8 201px) 11px 80px / 201px 1px no-repeat,
+        linear-gradient(#31559b 0px, #31559e 62.5px, #325aa2 64.5px, #31569f 69px) 11px 11px / 1px 69px no-repeat,
+        linear-gradient(#3256a5 0px, #335ba8 20.5px, #3257a7 24.5px, #335ca9 26.5px, #3258a9 53.5px, #335ead 69px) 211px 11px / 1px 69px no-repeat,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6'><path fill='%23fff' fill-opacity='0.019' d='M2 0h1v1h-1zM1 1h1v1h-1zM0 2h1v1h-1zM5 3h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z'/></svg>"),
+        linear-gradient(135deg, #234b9b 0px, #234b9c 1.5px, #24509f 2.5px, #234b9c 3.5px, #234b9d 10.5px, #2450a0 11.5px, #234b9d 12.5px, #234b9d 14.5px, #2450a1 15.5px, #234b9d 16.5px, #244ea0 19.5px, #234b9e 23.5px, #244ea0 24.5px, #234b9f 25.5px, #234da1 28.5px, #234b9e 31.5px, #2450a1 32.5px, #234d9f 33.5px, #234da1 44.5px, #2450a2 45.5px, #234da1 48.5px, #2452a5 49.5px, #234ea1 50.5px, #244ea4 65.5px, #2552a7 66.5px, #244fa5 67.5px, #244fa5 82.5px, #2553a8 83.5px, #244fa6 84.5px, #244fa6 86.5px, #2553a8 87.5px, #244fa6 88.5px, #244fa7 90.5px, #2450a7 99.5px, #2554a9 100.5px, #2450a7 101.5px, #2450a7 103.5px, #2554a9 104.5px, #2450a7 105.5px, #2450a8 116.5px, #2554aa 117.5px, #2450a8 118.5px, #2450a8 120.5px, #2554aa 121.5px, #2450a8 122.5px, #2450a8 133.5px, #2554aa 134.5px, #2450a8 135.5px, #2450a8 137.5px, #2554aa 138.5px, #2450a8 139.5px, #2450a8 150.5px, #2554aa 151.5px, #2450a8 152.5px, #2450a8 154.5px, #2554aa 155.5px, #2450a8 156.5px, #2450a8 161.5px, #2554aa 164.5px, #2451aa 165.5px, #2451aa 171.5px, #2555ac 172.5px, #2451aa 173.5px, #2451aa 180.5px, #2555ac 181.5px, #2452ab 184.5px, #2556ad 185.5px, #2452ab 186.5px, #2452ab 189px) 12px 11px / 199px 69px no-repeat,
+        linear-gradient(135deg, #214995 0px, #204592 1.5px, #204592 3.5px, #214995 4.5px, #204692 5.5px, #204693 12.5px, #214a96 13.5px, #204693 14.5px, #204694 16.5px, #214a97 17.5px, #204694 18.5px, #204695 29.5px, #214a98 30.5px, #204695 31.5px, #204695 33.5px, #214a98 34.5px, #204695 35.5px, #204898 38.5px, #204695 39.5px, #204695 42.5px, #214898 43.5px, #204695 46.5px, #214a99 47.5px, #204695 48.5px, #204796 50.5px, #214b99 51.5px, #204796 52.5px, #214999 55.5px, #204797 57.5px, #21499a 60.5px, #204897 63.5px, #214c9a 64.5px, #204897 65.5px, #204897 67.5px, #214c9b 68.5px, #204898 69.5px, #214b9b 72.5px, #204998 73.5px, #204999 76.5px, #214a9c 77.5px, #204999 80.5px, #214d9d 81.5px, #204999 82.5px, #204a99 83.5px, #214e9d 85.5px, #204a9a 86.5px, #214a9d 89.5px, #204a9d 101.5px, #214ea0 102.5px, #204a9d 103.5px, #214ba0 118.5px, #2250a2 119.5px, #214ca0 120.5px, #214ca2 135.5px, #2250a5 136.5px, #214ca2 137.5px, #214da4 152.5px, #2251a6 153.5px, #214da4 154.5px, #214da4 156.5px, #2251a6 157.5px, #214da4 158.5px, #214da4 169.5px, #2251a6 170.5px, #214da4 171.5px, #214da4 173.5px, #2251a6 174.5px, #214da4 175.5px, #214da5 186.5px, #2251a7 187.5px, #214da5 188.5px, #214da5 190.5px, #2251a8 191.5px, #214da5 192.5px, #214da5 203.5px, #2251a8 204.5px, #214da5 205.5px, #214da5 207.5px, #2251a8 208.5px, #214da5 209.5px, #214da6 216.5px, #2251a7 217.5px, #214ea6 220.5px, #2252a9 221.5px, #214ea6 222.5px, #214ea6 224.5px, #2252a9 225.5px, #214ea6 226.5px, #214ea7 233.5px, #2252a9 234.5px, #214ea7 235.5px, #214ea7 237.5px, #2252a9 239px) 1px 1px / 221px 117px no-repeat;
+}
+.pop_back_option span, .keysetting_back span { color: #fffece; }
+.pop_back_option .r2-sign { width: 5px; height: 1px; background: #297ac2; box-shadow: 0 0 0 1px #0c2865; }
+.pop_back_option .r2-plus::after { content: ""; position: absolute; left: 2px; top: -2px; width: 1px; height: 5px; background: #297ac2; }
+/* Key setting: a check box, and three of them in a framed box */
+.keysetting_back {
+    background:
+        linear-gradient(#183c85, #183c85) 29px 19px / 13px 13px no-repeat,
+        linear-gradient(#17377e, #17377e) 28px 18px / 15px 15px no-repeat,
+        linear-gradient(#245ba8, #245ba8) 27px 17px / 17px 17px no-repeat,
+        linear-gradient(#183e87, #183e87) 29px 76px / 13px 13px no-repeat,
+        linear-gradient(#173980, #173980) 28px 75px / 15px 15px no-repeat,
+        linear-gradient(#245daa, #245daa) 27px 74px / 17px 17px no-repeat,
+        linear-gradient(#193f8b, #193f8b) 86px 76px / 13px 13px no-repeat,
+        linear-gradient(#183a84, #183a84) 85px 75px / 15px 15px no-repeat,
+        linear-gradient(#245eae, #245eae) 84px 74px / 17px 17px no-repeat,
+        linear-gradient(#193f8d, #193f8d) 143px 75px / 13px 13px no-repeat,
+        linear-gradient(#183b86, #183b86) 142px 74px / 15px 15px no-repeat,
+        linear-gradient(#245eaf, #245eaf) 141px 73px / 17px 17px no-repeat,
+        linear-gradient(90deg, #2b4e92 0px, #204592 1.5px, #204594 19.5px, #214a97 20.5px, #21469b 91.5px, #224b9e 92.5px, #224b9f 104.5px, #21479d 221.5px, #2b509d 223px) 0px 0px / 223px 1px no-repeat,
+        linear-gradient(90deg, #335a99 0px, #2b5399 1.5px, #2b539a 14.5px, #2c589d 16.5px, #2b55a1 61.5px, #2c5aa4 64.5px, #2b56a3 81.5px, #2d5ba6 88.5px, #2b57a5 115.5px, #2d5ca9 118.5px, #2b58a7 221.5px, #345ea7 223px) 0px 118px / 223px 1px no-repeat,
+        linear-gradient(#2b4e92 0px, #2c5395 7.5px, #2b4e92 16.5px, #2b4e92 24.5px, #2c5395 25.5px, #2b5399 117px) 0px 1px / 1px 117px no-repeat,
+        linear-gradient(#2b509d 0px, #2d55a1 7.5px, #2b519e 24.5px, #2d56a1 25.5px, #2b52a0 34.5px, #2d57a2 37.5px, #2b53a1 53.5px, #2d58a4 55.5px, #2b54a2 65.5px, #2b54a3 72.5px, #2d59a6 73.5px, #2b55a4 82.5px, #2e5aa6 85.5px, #2b58a7 117px) 222px 1px / 1px 117px no-repeat,
+        linear-gradient(90deg, #2a5ab3 0px, #3762b3 2.5px, #3865b5 3.5px, #3762b5 14.5px, #3866bb 57.5px, #3864b8 61.5px, #3867be 123.5px, #3864bc 126.5px, #3867be 195.5px, #3361bb 197px) 13px 64px / 197px 1px no-repeat,
+        linear-gradient(90deg, #446ab4 0px, #3762b4 1.5px, #3762b4 2.5px, #3967bd 69.5px, #3865bd 198.5px, #446dbd 200px) 12px 47px / 200px 1px no-repeat,
+        linear-gradient(90deg, #4167ae 0px, #365fae 1.5px, #345ead 2.5px, #3664b9 107.5px, #3561b7 198.5px, #436bb9 200px) 12px 105px / 200px 1px no-repeat,
+        linear-gradient(#3761b2, #3761b2) 12px 48px / 1px 57px no-repeat,
+        linear-gradient(#3865bd 0px, #3867bd 31.5px, #3561b8 57px) 211px 48px / 1px 57px no-repeat,
+        linear-gradient(90deg, #2c5aaf 0px, #27509e 1.5px, #2a54a3 6.5px, #2b57ac 90.5px, #2b58ae 192.5px, #2854a9 197px) 13px 103px / 197px 2px no-repeat,
+        linear-gradient(#3761b2, #3761b2) 13px 65px / 1px 38px no-repeat,
+        linear-gradient(#2954a9 0px, #2c58ae 10.5px, #2b56ac 38px) 209px 65px / 2px 38px no-repeat,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6'><path fill='%23fff' fill-opacity='0.020' d='M2 0h1v1h-1zM1 1h1v1h-1zM0 2h1v1h-1zM5 3h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z'/></svg>"),
+        linear-gradient(135deg, #2758b4 0px, #275bb7 1.5px, #2658b3 4.5px, #285bb6 5.5px, #2759b3 6.5px, #2657b3 10.5px, #2657b4 17.5px, #275ab6 18.5px, #2657b4 20.5px, #275bb6 22.5px, #2658b4 23.5px, #2658b5 30.5px, #2658b6 34.5px, #275bb8 35.5px, #2658b6 36.5px, #275cbb 39.5px, #2659b9 42.5px, #275ab9 51.5px, #285dbc 52.5px, #275ab9 53.5px, #285dbc 56.5px, #275ab9 57.5px, #275abb 68.5px, #285dbc 69.5px, #275abb 70.5px, #285dbc 73.5px, #275abb 74.5px, #275abc 89.5px, #285dbd 90.5px, #275abc 91.5px, #275abc 106.5px, #285dbe 107.5px, #275abc 108.5px, #275abc 123.5px, #285dbe 124.5px, #275abc 125.5px, #285dbe 128.5px, #275abc 129.5px, #275abc 140.5px, #285dbe 141.5px, #275abc 142.5px, #275cbd 145.5px, #2759bb 150px) 13px 48px / 197px 16px no-repeat,
+        linear-gradient(135deg, #335fb3 0px, #2a52a0 1.5px, #204893 2.5px, #204797 5.5px, #214b9a 6.5px, #204897 7.5px, #204898 9.5px, #214c9b 10.5px, #204898 11.5px, #204999 22.5px, #214d9c 23.5px, #204999 24.5px, #204999 26.5px, #214d9d 27.5px, #204999 28.5px, #204b9c 31.5px, #204a9c 39.5px, #214e9f 40.5px, #204a9c 41.5px, #204a9d 43.5px, #214ea0 44.5px, #204a9d 45.5px, #204a9f 56.5px, #204ba0 60.5px, #224fa2 61.5px, #214ba1 62.5px, #214ca2 77.5px, #2250a5 78.5px, #214ca2 79.5px, #214ca4 94.5px, #2250a6 95.5px, #214ca4 96.5px, #214da4 98.5px, #2251a6 99.5px, #214da4 101.5px, #214da5 111.5px, #2251a7 112.5px, #214da5 113.5px, #214da5 115.5px, #2251a7 116.5px, #214da5 117.5px, #214da5 128.5px, #2251a7 129.5px, #214da5 130.5px, #214da5 132.5px, #2251a7 133.5px, #214da5 134.5px, #214fa5 137.5px, #214ca4 138.5px, #214ca4 144.5px, #2251a6 146.5px, #214da5 147.5px, #214da5 149.5px, #2251a7 150.5px, #214da5 151.5px, #214da6 162.5px, #2251a9 163.5px, #204ba0 165.5px, #315eb7 167px) 13px 65px / 197px 40px no-repeat,
+        linear-gradient(135deg, #214995 0px, #204592 1.5px, #204592 3.5px, #214995 4.5px, #204692 5.5px, #204693 12.5px, #214a96 13.5px, #204693 14.5px, #204694 16.5px, #214a97 17.5px, #204694 18.5px, #204694 20.5px, #214a96 21.5px, #204694 22.5px, #204695 29.5px, #214a98 30.5px, #204695 31.5px, #204695 33.5px, #214a98 34.5px, #204695 35.5px, #204898 38.5px, #204695 41.5px, #214798 43.5px, #204696 46.5px, #214a9a 47.5px, #204797 48.5px, #204797 50.5px, #214b9b 51.5px, #204798 52.5px, #204799 61.5px, #20489a 63.5px, #214c9d 64.5px, #20489a 65.5px, #20489a 67.5px, #214c9d 68.5px, #20489a 69.5px, #21489c 78.5px, #21499c 80.5px, #224da0 81.5px, #21499d 82.5px, #21499d 84.5px, #224da0 85.5px, #21499d 86.5px, #21499d 101.5px, #224ca1 102.5px, #21489d 103.5px, #214b9f 106.5px, #21489d 107.5px, #214ba0 111.5px, #21499e 114.5px, #214ca0 115.5px, #21499f 118.5px, #224da1 119.5px, #21499f 120.5px, #214ca1 123.5px, #21499f 124.5px, #214ca1 127.5px, #21499f 128.5px, #21499f 131.5px, #214ca1 132.5px, #21499f 135.5px, #224da1 136.5px, #21499f 137.5px, #214ca1 140.5px, #21499f 141.5px, #214ca1 144.5px, #21499f 145.5px, #21499f 148.5px, #214ca1 149.5px, #21499f 152.5px, #224da1 153.5px, #21499f 154.5px, #21499f 156.5px, #224da1 157.5px, #21499f 158.5px, #214ca1 161.5px, #21499f 162.5px, #2149a0 165.5px, #214ca1 166.5px, #214aa0 169.5px, #224ea2 170.5px, #214aa0 171.5px, #214aa1 173.5px, #224ea3 174.5px, #214aa1 175.5px, #214aa1 177.5px, #214ea3 178.5px, #214aa1 179.5px, #214ea4 183.5px, #214ca4 186.5px, #2250a6 187.5px, #214ca4 188.5px, #214ca4 190.5px, #2250a6 191.5px, #214ca4 192.5px, #214ca4 201.5px, #214da5 203.5px, #2251a8 204.5px, #214da5 205.5px, #214da5 207.5px, #2251a8 208.5px, #214ea5 209.5px, #214ea6 220.5px, #2252a9 221.5px, #214ea6 222.5px, #214ea6 224.5px, #2252a9 225.5px, #214ea6 226.5px, #214ea7 233.5px, #2252a9 234.5px, #214ea7 235.5px, #214ea7 237.5px, #2252a9 239px) 1px 1px / 221px 117px no-repeat;
+}
+.keysetting_back .r2-pad { color: #0f347b; }
+.keysetting_back .r2-big { color: #fff; }
+.keysetting_back .r2-type { color: #a8a8f8; }
+/* Map choice: a lit rounded frame on a dark ground, a thin line with a step inside, a sunk box */
+.mapselect_back { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='207' height='133'><rect x='14' y='13' width='179' height='90' rx='10' fill='none' stroke='%23000' stroke-opacity='.12' stroke-width='2'/><rect x='13' y='12' width='181' height='92' rx='10' fill='none' stroke='%23000' stroke-opacity='.14' stroke-width='3'/><rect x='14' y='11' width='179' height='90' rx='9' fill='none' stroke='%2338d5f7' stroke-opacity='.71' stroke-width='2'/><rect x='15' y='12' width='177' height='87.5' rx='8' fill='%23081b29' fill-opacity='.8'/><path fill='none' stroke='%235d7080' stroke-opacity='.75' stroke-width='2' d='M25 17H171V33H184Q188 33 188 38V89Q188 95 183 95H24Q19 95 19 89V23Q19 17 25 17z'/><rect x='49.5' y='39.5' width='106' height='29' fill='%23000a14' fill-opacity='.45' stroke='%23fff' stroke-opacity='.05'/></svg>"); }
+.mapselect_back span { color: #a8e8fc; }
+/* Only words: the map is the host's to choose */
+.bossman span { color: #fffece; }
+/* The notice line: a black slot in a soft blue rim */
+.tet_noticeback {
+    background:
+        linear-gradient(90deg, #ffffff02 0px, #ffffff16 4.5px, #ffffff16 368.5px, #ffffff02 373px) 0px 0px / 373px 1px no-repeat,
+        linear-gradient(90deg, #ffffff02 0px, #ffffff16 4.5px, #ffffff16 368.5px, #ffffff02 373px) 0px 33px / 373px 1px no-repeat,
+        linear-gradient(#ffffff08 0px, #ffffff16 3.5px, #ffffff16 28.5px, #ffffff08 32px) 0px 1px / 1px 32px no-repeat,
+        linear-gradient(#ffffff08 0px, #ffffff16 3.5px, #ffffff16 28.5px, #ffffff08 32px) 372px 1px / 1px 32px no-repeat,
+        linear-gradient(90deg, #222a7345 0px, #00095d66 1.5px, #00095d66 13.5px, #00095d66 369.5px, #222a7345 371px) 1px 1px / 371px 1px no-repeat,
+        linear-gradient(90deg, #222a7345 0px, #00095d66 1.5px, #00095d66 13.5px, #00095d66 369.5px, #222a7345 371px) 1px 32px / 371px 1px no-repeat,
+        linear-gradient(#00095d66, #00095d66) 1px 2px / 1px 30px no-repeat,
+        linear-gradient(#00095d66, #00095d66) 371px 2px / 1px 30px no-repeat,
+        linear-gradient(90deg, #1e296366 0px, #222f7166 1.5px, #24327766 2.5px, #24327766 4.5px, #24327766 366.5px, #222f7166 367.5px, #1e296366 369px) 2px 2px / 369px 1px no-repeat,
+        linear-gradient(90deg, #1e296366 0px, #222f7166 1.5px, #24327766 2.5px, #24327766 4.5px, #24327766 366.5px, #222f7166 367.5px, #1e296366 369px) 2px 31px / 369px 1px no-repeat,
+        linear-gradient(#222f7166 0px, #24327766 1.5px, #24327766 7.5px, #24327766 26.5px, #222f7166 28px) 2px 3px / 1px 28px no-repeat,
+        linear-gradient(#222f7166 0px, #24327766 1.5px, #24327766 7.5px, #24327766 26.5px, #222f7166 28px) 370px 3px / 1px 28px no-repeat,
+        linear-gradient(90deg, #27368266 0px, #2a3a8b66 1.5px, #2a3a8b66 365.5px, #27368266 367px) 3px 3px / 367px 1px no-repeat,
+        linear-gradient(90deg, #27368266 0px, #2a3a8b66 1.5px, #2a3a8b66 365.5px, #27368266 367px) 3px 30px / 367px 1px no-repeat,
+        linear-gradient(#2a3a8b66, #2a3a8b66) 3px 4px / 1px 26px no-repeat,
+        linear-gradient(#2a3a8b66, #2a3a8b66) 369px 4px / 1px 26px no-repeat,
+        linear-gradient(90deg, #3a4a996a 0px, #505e9e71 1.5px, #5a68a175 2.5px, #5a68a175 7.5px, #5a68a175 362.5px, #505e9e71 363.5px, #3a4a996a 365px) 4px 4px / 365px 1px no-repeat,
+        linear-gradient(90deg, #3a4a996a 0px, #505e9e71 1.5px, #5a68a175 2.5px, #5a68a175 7.5px, #5a68a175 362.5px, #505e9e71 363.5px, #3a4a996a 365px) 4px 29px / 365px 1px no-repeat,
+        linear-gradient(#505e9e71 0px, #5a68a175 1.5px, #5a68a175 22.5px, #505e9e71 24px) 4px 5px / 1px 24px no-repeat,
+        linear-gradient(#505e9e71 0px, #5a68a175 1.5px, #5a68a175 22.5px, #505e9e71 24px) 368px 5px / 1px 24px no-repeat,
+        linear-gradient(#000000, #000000) 5px 5px / 363px 24px no-repeat,
+        linear-gradient(#00000000, #00000000) 0px 34px / 373px 1px no-repeat,
+        linear-gradient(#00000007, #00000007) 0px 35px / 373px 1px no-repeat;
+}
+.tet_noticeback span { color: #a77ac3; }
+/* The small field: a rimmed blue box, the sunk dark field and gauge, the plate with the logo */
+/* tet_informe: a team plate, a darker box in the upper left, a light upper and a glossy lower half */
+/* tet_inforyou: a team plate, a darker box in the upper left, a light upper and a glossy lower half */
+/* Help over the field: a blue board in a lit rim; stars and drawn keys */
+.overlay[data-part="0"] {
+    background:
+        linear-gradient(90deg, #2163d4 0px, #2f6dd6 4.5px, #2c6ed8 15.5px, #2f6dd7 218.5px, #2d6cd6 220.5px, #1e64d5 224px) 0px 0px / 224px 1px no-repeat,
+        linear-gradient(90deg, #1e64d5 0px, #2d6cd6 3.5px, #2f6dd7 5.5px, #2f6dd6 219.5px, #2163d4 224px) 0px 64px / 224px 1px no-repeat,
+        linear-gradient(#2267d6 0px, #2a6ad6 1.5px, #2f6dd6 3.5px, #2d6fd9 20.5px, #316fd8 28.5px, #2c6ed8 53.5px, #306dd6 54.5px, #2f6dd7 58.5px, #2a6ad6 61.5px, #2367d5 63px) 0px 1px / 1px 63px no-repeat,
+        linear-gradient(#2367d5 0px, #2a6ad6 1.5px, #2f6dd7 4.5px, #306dd6 8.5px, #2c6ed8 9.5px, #316fd7 32.5px, #2d6fd9 42.5px, #2f6dd6 59.5px, #2a6ad6 61.5px, #2267d6 63px) 223px 1px / 1px 63px no-repeat,
+        linear-gradient(90deg, #1c55ac 0px, #10448e 1.5px, #11438c 7.5px, #11438c 219.5px, #0f448e 220.5px, #1e55aa 222px) 1px 1px / 222px 1px no-repeat,
+        linear-gradient(90deg, #1e55aa 0px, #0f448e 1.5px, #11438c 2.5px, #11438c 214.5px, #10448e 220.5px, #1c55ac 222px) 1px 63px / 222px 1px no-repeat,
+        linear-gradient(#11448e, #11448e) 1px 2px / 1px 61px no-repeat,
+        linear-gradient(#10448e, #10448e) 222px 2px / 1px 61px no-repeat,
+        linear-gradient(90deg, #1646a8 0px, #1749ae 1.5px, #1749af 7.5px, #1749af 217.5px, #1546a8 220px) 2px 2px / 220px 1px no-repeat,
+        linear-gradient(90deg, #1546a8 0px, #1749af 2.5px, #1749af 212.5px, #1749ae 218.5px, #1646a8 220px) 2px 62px / 220px 1px no-repeat,
+        linear-gradient(#1849af, #1849af) 2px 3px / 1px 59px no-repeat,
+        linear-gradient(#1849af, #1849af) 221px 3px / 1px 59px no-repeat,
+        linear-gradient(#184db7, #184db7) 3px 3px / 218px 1px no-repeat,
+        linear-gradient(#184db7, #184db7) 3px 61px / 218px 1px no-repeat,
+        linear-gradient(#194db7, #194db7) 3px 4px / 1px 57px no-repeat,
+        linear-gradient(#194db7, #194db7) 220px 4px / 1px 57px no-repeat,
+        linear-gradient(#194db7, #194db7) 4px 4px / 216px 57px no-repeat;
+}
+.overlay[data-part="1"] {
+    background:
+        linear-gradient(90deg, #2163d4 0px, #2f6dd6 4.5px, #2c6ed8 15.5px, #2f6dd7 218.5px, #2d6cd6 220.5px, #1e64d5 224px) 0px 0px / 224px 1px no-repeat,
+        linear-gradient(90deg, #1e64d5 0px, #2d6cd6 3.5px, #2f6dd7 5.5px, #2f6dd6 219.5px, #2163d4 224px) 0px 64px / 224px 1px no-repeat,
+        linear-gradient(#2267d6 0px, #2a6ad6 1.5px, #2f6dd6 3.5px, #2d6fd9 20.5px, #316fd8 28.5px, #2c6ed8 53.5px, #306dd6 54.5px, #2f6dd7 58.5px, #2a6ad6 61.5px, #2367d5 63px) 0px 1px / 1px 63px no-repeat,
+        linear-gradient(#2367d5 0px, #2a6ad6 1.5px, #2f6dd7 4.5px, #306dd6 8.5px, #2c6ed8 9.5px, #316fd7 32.5px, #2d6fd9 42.5px, #2f6dd6 59.5px, #2a6ad6 61.5px, #2267d6 63px) 223px 1px / 1px 63px no-repeat,
+        linear-gradient(90deg, #1c55ac 0px, #10448e 1.5px, #11438c 7.5px, #11438c 219.5px, #0f448e 220.5px, #1e55aa 222px) 1px 1px / 222px 1px no-repeat,
+        linear-gradient(90deg, #1e55aa 0px, #0f448e 1.5px, #11438c 2.5px, #11438c 214.5px, #10448e 220.5px, #1c55ac 222px) 1px 63px / 222px 1px no-repeat,
+        linear-gradient(#11448e, #11448e) 1px 2px / 1px 61px no-repeat,
+        linear-gradient(#10448e, #10448e) 222px 2px / 1px 61px no-repeat,
+        linear-gradient(90deg, #1646a8 0px, #1749ae 1.5px, #1749af 7.5px, #1749af 217.5px, #1546a8 220px) 2px 2px / 220px 1px no-repeat,
+        linear-gradient(90deg, #1546a8 0px, #1749af 2.5px, #1749af 212.5px, #1749ae 218.5px, #1646a8 220px) 2px 62px / 220px 1px no-repeat,
+        linear-gradient(#1849af, #1849af) 2px 3px / 1px 59px no-repeat,
+        linear-gradient(#1849af, #1849af) 221px 3px / 1px 59px no-repeat,
+        linear-gradient(#184db7, #184db7) 3px 3px / 218px 1px no-repeat,
+        linear-gradient(#184db7, #184db7) 3px 61px / 218px 1px no-repeat,
+        linear-gradient(#194db7, #194db7) 3px 4px / 1px 57px no-repeat,
+        linear-gradient(#194db7, #194db7) 220px 4px / 1px 57px no-repeat,
+        linear-gradient(#194db7, #194db7) 4px 4px / 216px 57px no-repeat;
+}
+.overlay[data-part="2"] {
+    background:
+        linear-gradient(90deg, #2163d4 0px, #2f6dd6 4.5px, #2c6ed8 15.5px, #2f6dd7 218.5px, #2d6cd6 220.5px, #1e64d5 224px) 0px 0px / 224px 1px no-repeat,
+        linear-gradient(90deg, #1e64d5 0px, #2d6cd6 3.5px, #2f6dd7 5.5px, #2f6dd6 219.5px, #2163d4 224px) 0px 64px / 224px 1px no-repeat,
+        linear-gradient(#2267d6 0px, #2a6ad6 1.5px, #2f6dd6 3.5px, #2d6fd9 20.5px, #316fd8 28.5px, #2c6ed8 53.5px, #306dd6 54.5px, #2f6dd7 58.5px, #2a6ad6 61.5px, #2367d5 63px) 0px 1px / 1px 63px no-repeat,
+        linear-gradient(#2367d5 0px, #2a6ad6 1.5px, #2f6dd7 4.5px, #306dd6 8.5px, #2c6ed8 9.5px, #316fd7 32.5px, #2d6fd9 42.5px, #2f6dd6 59.5px, #2a6ad6 61.5px, #2267d6 63px) 223px 1px / 1px 63px no-repeat,
+        linear-gradient(90deg, #1c55ac 0px, #10448e 1.5px, #11438c 7.5px, #11438c 219.5px, #0f448e 220.5px, #1e55aa 222px) 1px 1px / 222px 1px no-repeat,
+        linear-gradient(90deg, #1e55aa 0px, #0f448e 1.5px, #11438c 2.5px, #11438c 214.5px, #10448e 220.5px, #1c55ac 222px) 1px 63px / 222px 1px no-repeat,
+        linear-gradient(#11448e, #11448e) 1px 2px / 1px 61px no-repeat,
+        linear-gradient(#10448e, #10448e) 222px 2px / 1px 61px no-repeat,
+        linear-gradient(90deg, #1646a8 0px, #1749ae 1.5px, #1749af 7.5px, #1749af 217.5px, #1546a8 220px) 2px 2px / 220px 1px no-repeat,
+        linear-gradient(90deg, #1546a8 0px, #1749af 2.5px, #1749af 212.5px, #1749ae 218.5px, #1646a8 220px) 2px 62px / 220px 1px no-repeat,
+        linear-gradient(#1849af, #1849af) 2px 3px / 1px 59px no-repeat,
+        linear-gradient(#1849af, #1849af) 221px 3px / 1px 59px no-repeat,
+        linear-gradient(#184db7, #184db7) 3px 3px / 218px 1px no-repeat,
+        linear-gradient(#184db7, #184db7) 3px 61px / 218px 1px no-repeat,
+        linear-gradient(#194db7, #194db7) 3px 4px / 1px 57px no-repeat,
+        linear-gradient(#194db7, #194db7) 220px 4px / 1px 57px no-repeat,
+        linear-gradient(#194db7, #194db7) 4px 4px / 216px 57px no-repeat;
+}
+.overlay span { display: none; color: #fff; }
+.overlay[data-part="0"] .r2-p0, .overlay[data-part="1"] .r2-p1, .overlay[data-part="2"] .r2-p2 { display: block; }
+.overlay .r2-hot { color: #ffb818; }
+.overlay .r2-soft { color: #a8e8fc; }
+.overlay .r2-key { box-sizing: border-box; height: 18px; border: 2px solid #9db4e0; }
+.overlay .r2-k0 { width: 41px; }
+.overlay .r2-k1 { width: 41px; }
+.overlay .r2-k2 { width: 40px; height: 20px; }
+/* Small sunk check box; checked: a raised yellow square in it */
+/* Slider rail: yellow where filled, dark where not */
+/* Slider knob: a yellow bead in a dark ring */
+/* scroll: sunk track, raised thumb, arrows on their squares */
+/* scroll02: sunk track, raised thumb, arrows on their squares */
+/* BOSS: orange letters on a small blue plate */
+/* Kind of room: a glossy colour plate with a light rim in a dark one */
+.roommode[data-part="0"] {
+    background:
+        linear-gradient(90deg, #264e9a 0px, #30579d 2.5px, #325598 6.5px, #34589b 8.5px, #325598 22.5px, #34589b 92.5px, #33569a 95.5px, #2c549d 98.5px, #264e9a 100px) 0px 0px / 100px 1px no-repeat,
+        linear-gradient(90deg, #315ca0 0px, #415f91 3.5px, #456290 6.5px, #445f8f 7.5px, #456290 90.5px, #435e8f 95.5px, #416194 96.5px, #30599e 100px) 0px 32px / 100px 1px no-repeat,
+        linear-gradient(#2b519b 0px, #30589f 1.5px, #35599e 6.5px, #375da1 7.5px, #375da0 23.5px, #3961a5 25.5px, #2c56a1 29.5px, #2d56a0 31px) 0px 1px / 1px 31px no-repeat,
+        linear-gradient(#2b519b 0px, #365ca1 4.5px, #35599e 6.5px, #385fa2 16.5px, #375ea2 26.5px, #305ca4 28.5px, #2c56a1 29.5px, #2d56a0 31px) 99px 1px / 1px 31px no-repeat,
+        linear-gradient(90deg, #264a8e 0px, #1b3a7d 1.5px, #1c3d80 30.5px, #1b3a7d 95.5px, #1c3d80 96.5px, #25478a 98px) 1px 1px / 98px 1px no-repeat,
+        linear-gradient(90deg, #2f5ba1 0px, #335898 4.5px, #335898 93.5px, #325b9f 96.5px, #2e579e 98px) 1px 31px / 98px 1px no-repeat,
+        linear-gradient(#1b3a7e 0px, #1d4082 17.5px, #1d3e80 26.5px, #2f58a2 29px) 1px 2px / 1px 29px no-repeat,
+        linear-gradient(#1b3a7e 0px, #1d4082 16.5px, #1d3e80 26.5px, #294c8f 27.5px, #305ca5 29px) 98px 2px / 1px 29px no-repeat,
+        linear-gradient(90deg, #8fa6d7 0px, #7f9cd7 1.5px, #7f9cd7 84.5px, #8da6db 85.5px, #8ea8dc 94.5px, #8fa6d7 96px) 2px 2px / 96px 1px no-repeat,
+        linear-gradient(90deg, #3560a6 0px, #395fa3 5.5px, #3a63a6 6.5px, #395fa3 9.5px, #3a63a6 12.5px, #395fa3 13.5px, #395fa3 17.5px, #3a63a6 18.5px, #395fa3 19.5px, #395fa3 23.5px, #3a63a6 24.5px, #395fa3 25.5px, #395fa3 29.5px, #3a63a6 30.5px, #395fa3 31.5px, #395fa3 35.5px, #3a63a6 36.5px, #395fa3 37.5px, #395fa3 41.5px, #3a63a6 42.5px, #395fa3 43.5px, #395fa3 47.5px, #3a63a6 48.5px, #395fa3 49.5px, #395fa3 53.5px, #3a63a6 54.5px, #395fa3 55.5px, #395fa3 59.5px, #3a63a6 60.5px, #395fa3 61.5px, #395fa3 65.5px, #3a63a6 66.5px, #395fa3 67.5px, #395fa3 71.5px, #3a63a6 72.5px, #395fa3 73.5px, #395fa3 77.5px, #3a63a6 78.5px, #395fa3 79.5px, #395fa3 83.5px, #3a63a6 84.5px, #395fa3 85.5px, #395fa3 89.5px, #3a63a6 90.5px, #345ca3 96px) 2px 30px / 96px 1px no-repeat,
+        linear-gradient(#7f9cd7 0px, #819fd8 11.5px, #8faadc 12.5px, #93aede 15.5px, #90abdc 23.5px, #83a2d8 24.5px, #6287c7 25.5px, #1d3e80 27px) 2px 3px / 1px 27px no-repeat,
+        linear-gradient(#4871c5 0px, #4b77c9 10.5px, #4d7ac7 24.5px, #6287c7 25.5px, #1d3e80 27px) 97px 3px / 1px 27px no-repeat,
+        linear-gradient(90deg, #426ecb 0px, #426ecb 79.5px, #4170cc 80.5px, #2c5dc5 81.5px, #2c5dc5 94px) 3px 3px / 94px 1px no-repeat,
+        linear-gradient(#1d3e80, #1d3e80) 3px 29px / 94px 1px no-repeat,
+        linear-gradient(#426ecc 0px, #4676cf 13.5px, #4575cd 14.5px, #366ac8 15.5px, #3166c7 16.5px, #3269c7 22.5px, #3369c7 23.5px, #4e7ac7 25px) 3px 4px / 1px 25px no-repeat,
+        linear-gradient(#2c5ec6 0px, #3369c7 23.5px, #4e7ac7 25px) 96px 4px / 1px 25px no-repeat,
+        linear-gradient(90deg, #4271cd 0px, #426ecc 73.5px, #2c5ec6 79.5px, #2c5ec6 92px) 4px 4px / 92px 1px no-repeat,
+        linear-gradient(#4e7ac7, #4e7ac7) 4px 28px / 92px 1px no-repeat,
+        linear-gradient(#426fcc 0px, #4575cd 13.5px, #3267c7 14.5px, #3369c7 23px) 4px 5px / 1px 23px no-repeat,
+        linear-gradient(#2d5fc6 0px, #336cc9 23px) 95px 5px / 1px 23px no-repeat,
+        linear-gradient(170deg, #426fcc 0px, #4473cc 12.5px, #3263c7 13.5px, #2f64c7 14.5px, #3369c7 38px) 5px 5px / 90px 23px no-repeat;
+}
+.roommode[data-part="1"] {
+    background:
+        linear-gradient(90deg, #274e99 0px, #32589c 2.5px, #365797 5.5px, #375a99 8.5px, #355796 9.5px, #375a99 92.5px, #345799 96.5px, #2d559c 98.5px, #274e99 100px) 0px 0px / 100px 1px no-repeat,
+        linear-gradient(90deg, #315c9f 0px, #425e8e 4.5px, #44628f 6.5px, #435f8e 7.5px, #44628f 90.5px, #425e8e 95.5px, #406194 96.5px, #30599d 100px) 0px 32px / 100px 1px no-repeat,
+        linear-gradient(#2c529a 0px, #335a9e 1.5px, #395b9d 4.5px, #3a60a1 13.5px, #3a5e9f 22.5px, #3d63a4 25.5px, #2c559f 31px) 0px 1px / 1px 31px no-repeat,
+        linear-gradient(#2c529a 0px, #36599d 2.5px, #395ea0 4.5px, #385b9d 6.5px, #3b61a1 16.5px, #3a60a3 26.5px, #2c559f 31px) 99px 1px / 1px 31px no-repeat,
+        linear-gradient(90deg, #254788 0px, #183575 1.5px, #183575 95.5px, #183777 96.5px, #254485 98px) 1px 1px / 98px 1px no-repeat,
+        linear-gradient(90deg, #2e5ba0 0px, #335798 3.5px, #335b9a 6.5px, #335798 7.5px, #335798 11.5px, #335b9a 12.5px, #335798 13.5px, #335798 17.5px, #335b9a 18.5px, #335798 19.5px, #335798 23.5px, #335b9a 24.5px, #335798 25.5px, #335798 29.5px, #335b9a 30.5px, #335798 31.5px, #335798 35.5px, #335b9a 36.5px, #335798 37.5px, #335798 41.5px, #335b9a 42.5px, #335798 43.5px, #335798 47.5px, #335b9a 48.5px, #335798 49.5px, #335798 53.5px, #335b9a 54.5px, #335798 55.5px, #335798 59.5px, #335b9a 60.5px, #335798 61.5px, #335798 65.5px, #335b9a 66.5px, #335798 67.5px, #335798 71.5px, #335b9a 72.5px, #335798 73.5px, #335798 77.5px, #335b9a 78.5px, #335798 79.5px, #335798 83.5px, #335b9a 84.5px, #335798 85.5px, #335798 89.5px, #335b9a 90.5px, #335798 94.5px, #315a9f 96.5px, #2d579d 98px) 1px 31px / 98px 1px no-repeat,
+        linear-gradient(#183576 0px, #1a3877 26.5px, #3159a1 29px) 1px 2px / 1px 29px no-repeat,
+        linear-gradient(#183576 0px, #1a3877 26.5px, #284a8a 27.5px, #325da4 29px) 98px 2px / 1px 29px no-repeat,
+        linear-gradient(90deg, #92b8d5 0px, #7bb1cf 1.5px, #7bb1cf 2.5px, #7bb1cf 84.5px, #89b9d4 85.5px, #89bad5 94.5px, #92b8d5 96px) 2px 2px / 96px 1px no-repeat,
+        linear-gradient(90deg, #3762a6 0px, #3c61a3 5.5px, #3d65a6 6.5px, #3c61a3 7.5px, #3c61a3 11.5px, #3d65a6 12.5px, #3c61a3 13.5px, #3c61a3 17.5px, #3d65a6 18.5px, #3c61a3 19.5px, #3c61a3 23.5px, #3d65a6 24.5px, #3c61a3 25.5px, #3c61a3 29.5px, #3d65a6 30.5px, #3c61a3 31.5px, #3c61a3 35.5px, #3d65a6 36.5px, #3c61a3 37.5px, #3c61a3 41.5px, #3d65a6 42.5px, #3c61a3 43.5px, #3c61a3 47.5px, #3d65a6 48.5px, #3c61a3 49.5px, #3c61a3 53.5px, #3d65a6 54.5px, #3c61a3 55.5px, #3c61a3 59.5px, #3d65a6 60.5px, #3c61a3 61.5px, #3c61a3 65.5px, #3d65a6 66.5px, #3c61a3 67.5px, #3c61a3 71.5px, #3d65a6 72.5px, #3c61a3 73.5px, #3c61a3 77.5px, #3d65a6 78.5px, #3c61a3 79.5px, #3c61a3 83.5px, #3d65a6 84.5px, #3c61a3 85.5px, #3c61a3 89.5px, #3d65a6 90.5px, #3b61a4 94.5px, #365ea3 96px) 2px 30px / 96px 1px no-repeat,
+        linear-gradient(#7bb1cf 0px, #7cb2d0 11.5px, #8abad5 12.5px, #8dbcd6 14.5px, #8abbd5 23.5px, #7cb3d0 24.5px, #659cc4 25.5px, #1a3877 27px) 2px 3px / 1px 27px no-repeat,
+        linear-gradient(#428fba 0px, #4492bc 24.5px, #659cc4 25.5px, #1a3877 27px) 97px 3px / 1px 27px no-repeat,
+        linear-gradient(90deg, #2e8fb7 0px, #2e8fb7 79.5px, #2d90b8 80.5px, #1682af 81.5px, #1682af 94px) 3px 3px / 94px 1px no-repeat,
+        linear-gradient(#1a3877, #1a3877) 3px 29px / 94px 1px no-repeat,
+        linear-gradient(#2e8fb7 0px, #2f91b8 14.5px, #1c87b2 15.5px, #1784b0 16.5px, #1784b0 22.5px, #1885b0 23.5px, #4492bc 25px) 3px 4px / 1px 25px no-repeat,
+        linear-gradient(#1682af 0px, #1885b0 23.5px, #4492bc 25px) 96px 4px / 1px 25px no-repeat,
+        linear-gradient(90deg, #2f91b9 0px, #2f91b9 72.5px, #2c8eb7 74.5px, #1682af 79.5px, #1682af 92px) 4px 4px / 92px 1px no-repeat,
+        linear-gradient(#4492bc, #4492bc) 4px 28px / 92px 1px no-repeat,
+        linear-gradient(#2e8fb7 0px, #2f91b8 13.5px, #1884b0 14.5px, #1885b0 23px) 4px 5px / 1px 23px no-repeat,
+        linear-gradient(#1784b0, #1784b0) 95px 5px / 1px 23px no-repeat,
+        linear-gradient(170deg, #2e8fb7 0px, #2f90b8 12.5px, #1b83b0 13.5px, #1682af 14.5px, #1885b0 38px) 5px 5px / 90px 23px no-repeat;
+}
+.roommode[data-part="2"] {
+    background:
+        linear-gradient(90deg, #264e9a 0px, #30579d 2.5px, #325598 6.5px, #34589b 8.5px, #325598 22.5px, #34589b 92.5px, #33569a 95.5px, #2c549d 98.5px, #264e9a 100px) 0px 0px / 100px 1px no-repeat,
+        linear-gradient(90deg, #315ca0 0px, #415f91 3.5px, #456290 6.5px, #445f8f 7.5px, #456290 90.5px, #435e8f 95.5px, #416194 96.5px, #30599e 100px) 0px 32px / 100px 1px no-repeat,
+        linear-gradient(#2b519b 0px, #30589f 1.5px, #35599e 6.5px, #375da1 7.5px, #375da0 23.5px, #3961a5 25.5px, #2c56a1 29.5px, #2d56a0 31px) 0px 1px / 1px 31px no-repeat,
+        linear-gradient(#2b519b 0px, #365ca1 4.5px, #35599e 6.5px, #385fa2 16.5px, #375ea2 26.5px, #305ca4 28.5px, #2c56a1 29.5px, #2d56a0 31px) 99px 1px / 1px 31px no-repeat,
+        linear-gradient(90deg, #264a8e 0px, #1b3a7d 1.5px, #1c3d80 30.5px, #1b3a7d 95.5px, #1c3d80 96.5px, #25478a 98px) 1px 1px / 98px 1px no-repeat,
+        linear-gradient(90deg, #2f5ba1 0px, #335898 4.5px, #335898 93.5px, #325b9f 96.5px, #2e579e 98px) 1px 31px / 98px 1px no-repeat,
+        linear-gradient(#1b3a7e 0px, #1d4082 17.5px, #1d3e80 26.5px, #2f58a2 29px) 1px 2px / 1px 29px no-repeat,
+        linear-gradient(#1b3a7e 0px, #1d4082 16.5px, #1d3e80 26.5px, #294c8f 27.5px, #305ca5 29px) 98px 2px / 1px 29px no-repeat,
+        linear-gradient(90deg, #a09bcb 0px, #9d89c3 1.5px, #9d89c3 2.5px, #9d89c3 84.5px, #a796c9 85.5px, #a897cb 94.5px, #a09bcb 96px) 2px 2px / 96px 1px no-repeat,
+        linear-gradient(90deg, #3560a6 0px, #395fa3 5.5px, #3a63a6 6.5px, #395fa3 9.5px, #3a63a6 12.5px, #395fa3 13.5px, #395fa3 17.5px, #3a63a6 18.5px, #395fa3 19.5px, #395fa3 23.5px, #3a63a6 24.5px, #395fa3 25.5px, #395fa3 29.5px, #3a63a6 30.5px, #395fa3 31.5px, #395fa3 35.5px, #3a63a6 36.5px, #395fa3 37.5px, #395fa3 41.5px, #3a63a6 42.5px, #395fa3 43.5px, #395fa3 47.5px, #3a63a6 48.5px, #395fa3 49.5px, #395fa3 53.5px, #3a63a6 54.5px, #395fa3 55.5px, #395fa3 59.5px, #3a63a6 60.5px, #395fa3 61.5px, #395fa3 65.5px, #3a63a6 66.5px, #395fa3 67.5px, #395fa3 71.5px, #3a63a6 72.5px, #395fa3 73.5px, #395fa3 77.5px, #3a63a6 78.5px, #395fa3 79.5px, #395fa3 83.5px, #3a63a6 84.5px, #395fa3 85.5px, #395fa3 89.5px, #3a63a6 90.5px, #345ca3 96px) 2px 30px / 96px 1px no-repeat,
+        linear-gradient(#9d89c3 0px, #9d8ac4 11.5px, #a897cb 12.5px, #ab9bcd 15.5px, #a897cb 23.5px, #9f8cc4 24.5px, #7973b6 25.5px, #1d3e80 27px) 2px 3px / 1px 27px no-repeat,
+        linear-gradient(#7256a9 0px, #745aad 10.5px, #755aab 24.5px, #7973b6 25.5px, #1d3e80 27px) 97px 3px / 1px 27px no-repeat,
+        linear-gradient(90deg, #7b49a5 0px, #7b4aa6 80.5px, #6c349b 81.5px, #6c349b 94px) 3px 3px / 94px 1px no-repeat,
+        linear-gradient(#1d3e80, #1d3e80) 3px 29px / 94px 1px no-repeat,
+        linear-gradient(#7b49a5 0px, #7e4ca8 13.5px, #7d4aa6 14.5px, #713b9e 15.5px, #6e369c 16.5px, #6f379c 23.5px, #755aab 25px) 3px 4px / 1px 25px no-repeat,
+        linear-gradient(#6c349b 0px, #6f379c 23.5px, #755aab 25px) 96px 4px / 1px 25px no-repeat,
+        linear-gradient(90deg, #7c4ba7 0px, #7c4ba7 72.5px, #6c349b 79.5px, #6c349b 92px) 4px 4px / 92px 1px no-repeat,
+        linear-gradient(#755aab, #755aab) 4px 28px / 92px 1px no-repeat,
+        linear-gradient(#7c49a5 0px, #7e4ca8 11.5px, #7d4aa6 13.5px, #6f379c 14.5px, #6f379c 23px) 4px 5px / 1px 23px no-repeat,
+        linear-gradient(#6e369c, #6e369c) 95px 5px / 1px 23px no-repeat,
+        linear-gradient(170deg, #7c49a5 0px, #7c4aa6 12.5px, #703a9d 13.5px, #6d369c 14.5px, #6f379c 38px) 5px 5px / 90px 23px no-repeat;
+}
+.roommode span { display: none; color: #fff; }
+.roommode[data-part="0"] .r2-p0, .roommode[data-part="1"] .r2-p1, .roommode[data-part="2"] .r2-p2 { display: block; }
+/* Game kind: a silver plate, a sign of small blue squares, dark letters */
+.item_title[data-part="0"] {
+    background:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='45'><path fill='%233da9ed' d='M29 4h2v1h-2zM29 5h2v1h-2zM40 6h2v1h-2zM40 7h2v1h-2zM31 8h2v1h-2zM22 9h2v1h-2zM25 9h2v1h-2zM31 9h2v1h-2zM37 9h2v1h-2zM22 10h2v1h-2zM25 10h2v1h-2zM37 10h2v1h-2zM19 12h2v1h-2zM28 12h2v1h-2zM31 12h2v1h-2zM19 13h2v1h-2zM28 13h2v1h-2zM31 13h2v1h-2zM41 13h2v1h-2zM41 14h2v1h-2zM19 15h2v1h-2zM19 16h2v1h-2zM39 16h1v1h-1zM45 16h1v1h-1zM35 17h2v1h-2zM13 18h2v1h-2zM16 18h2v1h-2zM19 18h2v1h-2zM22 18h2v1h-2zM25 18h2v1h-2zM35 18h2v1h-2zM13 19h2v1h-2zM16 19h2v1h-2zM19 19h2v1h-2zM22 19h2v1h-2zM25 19h2v1h-2zM40 20h1v1h-1zM10 21h2v1h-2zM13 21h2v1h-2zM16 21h2v1h-2zM19 21h2v1h-2zM22 21h2v1h-2zM25 21h2v1h-2zM28 21h2v1h-2zM10 22h2v1h-2zM13 22h2v1h-2zM16 22h2v1h-2zM19 22h2v1h-2zM22 22h2v1h-2zM25 22h2v1h-2zM28 22h2v1h-2zM7 24h2v1h-2zM10 24h2v1h-2zM13 24h2v1h-2zM16 24h2v1h-2zM19 24h2v1h-2zM22 24h2v1h-2zM25 24h2v1h-2zM28 24h2v1h-2zM31 24h2v1h-2zM7 25h2v1h-2zM10 25h2v1h-2zM13 25h2v1h-2zM16 25h2v1h-2zM19 25h2v1h-2zM22 25h2v1h-2zM25 25h2v1h-2zM28 25h2v1h-2zM31 25h2v1h-2zM38 26h1v1h-1zM7 27h2v1h-2zM10 27h2v1h-2zM13 27h2v1h-2zM16 27h2v1h-2zM19 27h2v1h-2zM22 27h2v1h-2zM25 27h2v1h-2zM28 27h2v1h-2zM31 27h2v1h-2zM7 28h2v1h-2zM10 28h2v1h-2zM13 28h2v1h-2zM16 28h2v1h-2zM19 28h2v1h-2zM22 28h2v1h-2zM25 28h2v1h-2zM28 28h2v1h-2zM31 28h2v1h-2zM40 28h1v1h-1zM7 30h2v1h-2zM10 30h2v1h-2zM13 30h2v1h-2zM16 30h2v1h-2zM19 30h2v1h-2zM22 30h2v1h-2zM25 30h2v1h-2zM28 30h2v1h-2zM31 30h2v1h-2zM7 31h2v1h-2zM10 31h2v1h-2zM13 31h2v1h-2zM16 31h2v1h-2zM19 31h2v1h-2zM22 31h2v1h-2zM25 31h2v1h-2zM28 31h2v1h-2zM31 31h2v1h-2zM7 33h2v1h-2zM10 33h2v1h-2zM13 33h2v1h-2zM16 33h2v1h-2zM19 33h2v1h-2zM22 33h2v1h-2zM25 33h2v1h-2zM28 33h2v1h-2zM31 33h2v1h-2zM7 34h2v1h-2zM10 34h2v1h-2zM13 34h2v1h-2zM16 34h2v1h-2zM19 34h2v1h-2zM22 34h2v1h-2zM25 34h2v1h-2zM28 34h2v1h-2zM31 34h2v1h-2zM7 36h2v1h-2zM10 36h2v1h-2zM13 36h2v1h-2zM16 36h2v1h-2zM19 36h2v1h-2zM22 36h2v1h-2zM25 36h2v1h-2zM28 36h2v1h-2zM31 36h2v1h-2zM7 37h2v1h-2zM10 37h2v1h-2zM13 37h2v1h-2zM16 37h2v1h-2zM19 37h2v1h-2zM22 37h2v1h-2zM25 37h2v1h-2zM28 37h2v1h-2zM31 37h2v1h-2z'/></svg>") no-repeat,
+        linear-gradient(#b7b7bb, #b7b7bb) 3px 1px / 90px 1px no-repeat,
+        linear-gradient(90deg, #d0d0d1 0px, #d0d0d1 78.5px, #cfcfd0 79.5px, #c4c4c5 80.5px, #c4c4c5 90px) 3px 2px / 90px 1px no-repeat,
+        linear-gradient(#dedfe3, #dedfe3) 3px 43px / 90px 1px no-repeat,
+        linear-gradient(90deg, #a9aeba 0px, #aaadb6 1.5px, #b6b8c0 3.5px, #b6b8c0 14.5px, #b6b8c0 92.5px, #aaadb6 94.5px, #a9aeba 96px) 0px 0px / 96px 1px no-repeat,
+        linear-gradient(90deg, #b6b9c6 0px, #cecfd7 3.5px, #cecfd7 15.5px, #cecfd7 92.5px, #b6b9c6 96px) 0px 44px / 96px 1px no-repeat,
+        linear-gradient(#aaadb6 0px, #b7bac1 2.5px, #cacbd3 33.5px, #ccced6 40.5px, #c0c2cd 43px) 0px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaadb6 0px, #b7bac1 2.5px, #cacbd3 33.5px, #ccced6 40.5px, #c0c2cd 43px) 95px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaabb0 0px, #b9b9bd 2.5px, #dbdbdf 37.5px, #dcdde1 40.5px, #cecfd6 43px) 1px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaabb0 0px, #b9b9bd 2.5px, #dbdbdf 37.5px, #dcdde1 40.5px, #cecfd6 43px) 94px 1px / 1px 43px no-repeat,
+        linear-gradient(#cbcbcd 0px, #d1d1d1 1.5px, #dadadb 15.5px, #d3d3d4 17.5px, #eaebec 38.5px, #e5e5e8 41px) 2px 2px / 1px 41px no-repeat,
+        linear-gradient(#bebec1 0px, #c5c5c6 1.5px, #cfcfd0 14.5px, #eaebec 38.5px, #e5e5e8 41px) 93px 2px / 1px 41px no-repeat,
+        linear-gradient(#cacaca 0px, #f1f1f1 37.5px, #ebeced 40px) 3px 3px / 90px 40px no-repeat;
+}
+.item_title[data-part="1"] {
+    background:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='45'><path fill='%233da8ed' d='M29 4h2v1h-2zM29 5h2v1h-2zM40 6h2v1h-2zM40 7h2v1h-2zM31 8h2v1h-2zM22 9h2v1h-2zM25 9h2v1h-2zM31 9h2v1h-2zM37 9h2v1h-2zM22 10h2v1h-2zM25 10h2v1h-2zM37 10h2v1h-2zM19 12h2v1h-2zM28 12h2v1h-2zM31 12h2v1h-2zM19 13h2v1h-2zM28 13h2v1h-2zM31 13h2v1h-2zM41 13h2v1h-2zM41 14h2v1h-2zM19 15h2v1h-2zM19 16h2v1h-2zM35 17h2v1h-2zM13 18h2v1h-2zM16 18h2v1h-2zM19 18h2v1h-2zM22 18h2v1h-2zM25 18h2v1h-2zM35 18h2v1h-2zM13 19h2v1h-2zM16 19h2v1h-2zM19 19h2v1h-2zM22 19h2v1h-2zM25 19h2v1h-2zM38 20h1v1h-1zM10 21h2v1h-2zM13 21h2v1h-2zM16 21h2v1h-2zM19 21h2v1h-2zM22 21h2v1h-2zM25 21h2v1h-2zM28 21h2v1h-2zM38 21h1v1h-1zM10 22h2v1h-2zM13 22h2v1h-2zM16 22h2v1h-2zM19 22h2v1h-2zM22 22h2v1h-2zM25 22h2v1h-2zM28 22h2v1h-2zM7 24h2v1h-2zM10 24h2v1h-2zM16 24h2v1h-2zM19 24h2v1h-2zM22 24h2v1h-2zM28 24h2v1h-2zM31 24h2v1h-2zM7 25h2v1h-2zM10 25h2v1h-2zM16 25h2v1h-2zM19 25h2v1h-2zM22 25h2v1h-2zM28 25h2v1h-2zM31 25h2v1h-2zM7 27h2v1h-2zM10 27h2v1h-2zM13 27h2v1h-2zM19 27h2v1h-2zM25 27h2v1h-2zM28 27h2v1h-2zM31 27h2v1h-2zM7 28h2v1h-2zM10 28h2v1h-2zM13 28h2v1h-2zM19 28h2v1h-2zM25 28h2v1h-2zM28 28h2v1h-2zM31 28h2v1h-2zM37 28h1v1h-1zM7 30h2v1h-2zM10 30h2v1h-2zM13 30h2v1h-2zM16 30h2v1h-2zM22 30h2v1h-2zM25 30h2v1h-2zM28 30h2v1h-2zM31 30h2v1h-2zM7 31h2v1h-2zM10 31h2v1h-2zM13 31h2v1h-2zM16 31h2v1h-2zM22 31h2v1h-2zM25 31h2v1h-2zM28 31h2v1h-2zM31 31h2v1h-2zM7 33h2v1h-2zM10 33h2v1h-2zM13 33h2v1h-2zM19 33h2v1h-2zM25 33h2v1h-2zM28 33h2v1h-2zM31 33h2v1h-2zM7 34h2v1h-2zM10 34h2v1h-2zM13 34h2v1h-2zM19 34h2v1h-2zM25 34h2v1h-2zM28 34h2v1h-2zM31 34h2v1h-2zM7 36h2v1h-2zM10 36h2v1h-2zM16 36h2v1h-2zM19 36h2v1h-2zM22 36h2v1h-2zM28 36h2v1h-2zM31 36h2v1h-2zM7 37h2v1h-2zM10 37h2v1h-2zM16 37h2v1h-2zM19 37h2v1h-2zM22 37h2v1h-2zM28 37h2v1h-2zM31 37h2v1h-2z'/></svg>") no-repeat,
+        linear-gradient(#b7b7bb, #b7b7bb) 3px 1px / 90px 1px no-repeat,
+        linear-gradient(90deg, #d0d0d1 0px, #d0d0d1 78.5px, #cfcfd0 79.5px, #c4c4c5 80.5px, #c4c4c5 90px) 3px 2px / 90px 1px no-repeat,
+        linear-gradient(#dedfe3, #dedfe3) 3px 43px / 90px 1px no-repeat,
+        linear-gradient(90deg, #a9aeba 0px, #aaadb6 1.5px, #b6b8c0 3.5px, #b6b8c0 14.5px, #b6b8c0 92.5px, #aaadb6 94.5px, #a9aeba 96px) 0px 0px / 96px 1px no-repeat,
+        linear-gradient(90deg, #b6b9c6 0px, #cecfd7 3.5px, #cecfd7 15.5px, #cecfd7 92.5px, #b6b9c6 96px) 0px 44px / 96px 1px no-repeat,
+        linear-gradient(#aaadb6 0px, #b7bac1 2.5px, #cacbd3 33.5px, #ccced6 40.5px, #c0c2cd 43px) 0px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaadb6 0px, #b7bac1 2.5px, #cacbd3 33.5px, #ccced6 40.5px, #c0c2cd 43px) 95px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaabb0 0px, #b9b9bd 2.5px, #dbdbdf 37.5px, #dcdde1 40.5px, #cecfd6 43px) 1px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaabb0 0px, #b9b9bd 2.5px, #dbdbdf 37.5px, #dcdde1 40.5px, #cecfd6 43px) 94px 1px / 1px 43px no-repeat,
+        linear-gradient(#cbcbcd 0px, #d1d1d1 1.5px, #dadadb 15.5px, #d3d3d4 17.5px, #eaebec 38.5px, #e5e5e8 41px) 2px 2px / 1px 41px no-repeat,
+        linear-gradient(#bebec1 0px, #c5c5c6 1.5px, #cfcfd0 14.5px, #eaebec 38.5px, #e5e5e8 41px) 93px 2px / 1px 41px no-repeat,
+        linear-gradient(#cacaca 0px, #f1f1f1 37.5px, #ebeced 40px) 3px 3px / 90px 40px no-repeat;
+}
+.item_title[data-part="2"] {
+    background:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='45'><path fill='%233da8ec' d='M14 6h2v1h-2zM17 6h2v1h-2zM20 6h2v1h-2zM23 6h2v1h-2zM26 6h2v1h-2zM14 7h2v1h-2zM17 7h2v1h-2zM20 7h2v1h-2zM23 7h2v1h-2zM26 7h2v1h-2zM11 9h2v1h-2zM20 9h2v1h-2zM29 9h2v1h-2zM11 10h2v1h-2zM20 10h2v1h-2zM29 10h2v1h-2zM11 12h2v1h-2zM20 12h2v1h-2zM32 12h2v1h-2zM11 13h2v1h-2zM20 13h2v1h-2zM32 13h2v1h-2zM8 15h2v1h-2zM11 15h2v1h-2zM14 15h2v1h-2zM17 15h2v1h-2zM20 15h2v1h-2zM23 15h2v1h-2zM26 15h2v1h-2zM29 15h2v1h-2zM32 15h2v1h-2zM35 15h2v1h-2zM38 15h2v1h-2zM8 16h2v1h-2zM11 16h2v1h-2zM14 16h2v1h-2zM17 16h2v1h-2zM20 16h2v1h-2zM23 16h2v1h-2zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h2v1h-2zM35 16h2v1h-2zM5 18h2v1h-2zM8 18h2v1h-2zM11 18h2v1h-2zM14 18h2v1h-2zM17 18h2v1h-2zM20 18h2v1h-2zM23 18h2v1h-2zM26 18h2v1h-2zM29 18h2v1h-2zM32 18h2v1h-2zM35 18h2v1h-2zM41 18h1v1h-1zM5 19h2v1h-2zM8 19h2v1h-2zM11 19h2v1h-2zM14 19h2v1h-2zM17 19h2v1h-2zM20 19h2v1h-2zM23 19h2v1h-2zM26 19h2v1h-2zM29 19h2v1h-2zM32 19h2v1h-2zM35 19h2v1h-2zM41 19h1v1h-1zM5 21h2v1h-2zM8 21h2v1h-2zM14 21h2v1h-2zM17 21h2v1h-2zM20 21h2v1h-2zM23 21h2v1h-2zM26 21h2v1h-2zM29 21h2v1h-2zM32 21h2v1h-2zM5 22h2v1h-2zM8 22h2v1h-2zM14 22h2v1h-2zM17 22h2v1h-2zM20 22h2v1h-2zM23 22h2v1h-2zM26 22h2v1h-2zM29 22h2v1h-2zM32 22h2v1h-2zM5 24h2v1h-2zM17 24h2v1h-2zM20 24h2v1h-2zM23 24h2v1h-2zM26 24h2v1h-2zM29 24h2v1h-2zM42 24h1v1h-1zM5 25h2v1h-2zM17 25h2v1h-2zM20 25h2v1h-2zM23 25h2v1h-2zM26 25h2v1h-2zM29 25h2v1h-2zM42 25h1v1h-1zM8 27h2v1h-2zM14 27h2v1h-2zM32 27h2v1h-2zM8 28h2v1h-2zM14 28h2v1h-2zM32 28h2v1h-2zM38 28h2v1h-2zM41 28h2v1h-2zM5 30h2v1h-2zM8 30h2v1h-2zM11 30h2v1h-2zM14 30h2v1h-2zM17 30h2v1h-2zM20 30h2v1h-2zM23 30h2v1h-2zM26 30h2v1h-2zM29 30h2v1h-2zM32 30h2v1h-2zM35 30h2v1h-2zM38 30h2v1h-2zM41 30h2v1h-2zM5 31h2v1h-2zM8 31h2v1h-2zM11 31h2v1h-2zM14 31h2v1h-2zM17 31h2v1h-2zM20 31h2v1h-2zM23 31h2v1h-2zM26 31h2v1h-2zM29 31h2v1h-2zM32 31h2v1h-2zM35 31h2v1h-2zM38 31h2v1h-2zM41 31h2v1h-2zM5 33h2v1h-2zM8 33h2v1h-2zM11 33h2v1h-2zM14 33h2v1h-2zM17 33h2v1h-2zM20 33h2v1h-2zM23 33h2v1h-2zM26 33h2v1h-2zM29 33h2v1h-2zM32 33h2v1h-2zM35 33h2v1h-2zM38 33h2v1h-2zM41 33h2v1h-2zM5 34h2v1h-2zM8 34h2v1h-2zM11 34h2v1h-2zM14 34h2v1h-2zM17 34h2v1h-2zM20 34h2v1h-2zM23 34h2v1h-2zM26 34h2v1h-2zM29 34h2v1h-2zM32 34h2v1h-2zM35 34h2v1h-2zM38 34h2v1h-2zM41 34h2v1h-2zM5 36h2v1h-2zM8 36h2v1h-2zM11 36h2v1h-2zM14 36h2v1h-2zM17 36h2v1h-2zM20 36h2v1h-2zM23 36h2v1h-2zM26 36h2v1h-2zM29 36h2v1h-2zM32 36h2v1h-2zM35 36h2v1h-2zM38 36h2v1h-2zM41 36h2v1h-2zM5 37h2v1h-2zM8 37h2v1h-2zM11 37h2v1h-2zM14 37h2v1h-2zM17 37h2v1h-2zM20 37h2v1h-2zM23 37h2v1h-2zM26 37h2v1h-2zM29 37h2v1h-2zM32 37h2v1h-2zM35 37h2v1h-2zM38 37h2v1h-2zM41 37h2v1h-2z'/></svg>") no-repeat,
+        linear-gradient(#b7b7bb, #b7b7bb) 3px 1px / 90px 1px no-repeat,
+        linear-gradient(90deg, #d0d0d1 0px, #d0d0d1 78.5px, #cfcfd0 79.5px, #c4c4c5 80.5px, #c4c4c5 90px) 3px 2px / 90px 1px no-repeat,
+        linear-gradient(#dedfe3, #dedfe3) 3px 43px / 90px 1px no-repeat,
+        linear-gradient(90deg, #a9aeba 0px, #aaadb6 1.5px, #b6b8c0 3.5px, #b6b8c0 14.5px, #b6b8c0 92.5px, #aaadb6 94.5px, #a9aeba 96px) 0px 0px / 96px 1px no-repeat,
+        linear-gradient(90deg, #b6b9c6 0px, #cecfd7 3.5px, #cecfd7 15.5px, #cecfd7 92.5px, #b6b9c6 96px) 0px 44px / 96px 1px no-repeat,
+        linear-gradient(#aaadb6 0px, #b7bac1 2.5px, #cacbd3 33.5px, #ccced6 40.5px, #c0c2cd 43px) 0px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaadb6 0px, #b7bac1 2.5px, #cacbd3 33.5px, #ccced6 40.5px, #c0c2cd 43px) 95px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaabb0 0px, #b9b9bd 2.5px, #dbdbdf 37.5px, #dcdde1 40.5px, #cecfd6 43px) 1px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaabb0 0px, #b9b9bd 2.5px, #dbdbdf 37.5px, #dcdde1 40.5px, #cecfd6 43px) 94px 1px / 1px 43px no-repeat,
+        linear-gradient(#cbcbcd 0px, #d1d1d1 1.5px, #dadadb 15.5px, #d3d3d4 17.5px, #eaebec 38.5px, #e5e5e8 41px) 2px 2px / 1px 41px no-repeat,
+        linear-gradient(#bebec1 0px, #c5c5c6 1.5px, #cfcfd0 14.5px, #eaebec 38.5px, #e5e5e8 41px) 93px 2px / 1px 41px no-repeat,
+        linear-gradient(#cacaca 0px, #f1f1f1 37.5px, #ebeced 40px) 3px 3px / 90px 40px no-repeat;
+}
+.item_title[data-part="3"] {
+    background:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='45'><path fill='%233da7ec' d='M12 6h2v1h-2zM15 6h2v1h-2zM18 6h2v1h-2zM21 6h2v1h-2zM24 6h2v1h-2zM27 6h2v1h-2zM30 6h2v1h-2zM12 7h2v1h-2zM15 7h2v1h-2zM18 7h2v1h-2zM21 7h2v1h-2zM24 7h2v1h-2zM27 7h2v1h-2zM30 7h2v1h-2zM9 9h2v1h-2zM12 9h2v1h-2zM15 9h2v1h-2zM18 9h2v1h-2zM21 9h2v1h-2zM24 9h2v1h-2zM27 9h2v1h-2zM30 9h2v1h-2zM33 9h2v1h-2zM9 10h2v1h-2zM12 10h2v1h-2zM15 10h2v1h-2zM18 10h2v1h-2zM21 10h2v1h-2zM24 10h2v1h-2zM27 10h2v1h-2zM30 10h2v1h-2zM33 10h2v1h-2zM9 12h2v1h-2zM12 12h2v1h-2zM15 12h2v1h-2zM18 12h2v1h-2zM21 12h2v1h-2zM24 12h2v1h-2zM27 12h2v1h-2zM30 12h2v1h-2zM33 12h2v1h-2zM9 13h2v1h-2zM12 13h2v1h-2zM15 13h2v1h-2zM18 13h2v1h-2zM21 13h2v1h-2zM24 13h2v1h-2zM27 13h2v1h-2zM30 13h2v1h-2zM33 13h2v1h-2zM9 15h2v1h-2zM18 15h2v1h-2zM21 15h2v1h-2zM24 15h2v1h-2zM33 15h2v1h-2zM9 16h2v1h-2zM18 16h2v1h-2zM21 16h2v1h-2zM24 16h2v1h-2zM33 16h2v1h-2zM9 18h2v1h-2zM18 18h2v1h-2zM21 18h2v1h-2zM24 18h2v1h-2zM33 18h2v1h-2zM9 19h2v1h-2zM18 19h2v1h-2zM21 19h2v1h-2zM24 19h2v1h-2zM33 19h2v1h-2zM9 21h2v1h-2zM12 21h2v1h-2zM15 21h2v1h-2zM18 21h2v1h-2zM24 21h2v1h-2zM27 21h2v1h-2zM32 21h3v1h-3zM9 22h2v1h-2zM12 22h2v1h-2zM15 22h2v1h-2zM18 22h2v1h-2zM24 22h2v1h-2zM27 22h2v1h-2zM33 22h2v1h-2zM3 24h2v1h-2zM6 24h2v1h-2zM12 24h2v1h-2zM15 24h2v1h-2zM18 24h2v1h-2zM21 24h2v1h-2zM24 24h2v1h-2zM30 24h1v1h-1zM36 24h2v1h-2zM3 25h2v1h-2zM6 25h2v1h-2zM12 25h2v1h-2zM15 25h2v1h-2zM18 25h2v1h-2zM21 25h2v1h-2zM24 25h2v1h-2zM31 25h1v1h-1zM36 25h2v1h-2zM32 26h1v1h-1zM3 27h2v1h-2zM6 27h2v1h-2zM15 27h2v1h-2zM21 27h2v1h-2zM28 27h1v1h-1zM36 27h2v1h-2zM42 27h1v1h-1zM44 27h5v1h-5zM3 28h2v1h-2zM6 28h2v1h-2zM15 28h2v1h-2zM21 28h2v1h-2zM27 28h2v1h-2zM36 28h2v1h-2zM3 30h2v1h-2zM6 30h2v1h-2zM9 30h2v1h-2zM15 30h2v1h-2zM21 30h2v1h-2zM27 30h2v1h-2zM33 30h2v1h-2zM36 30h2v1h-2zM3 31h2v1h-2zM6 31h2v1h-2zM9 31h2v1h-2zM15 31h2v1h-2zM21 31h2v1h-2zM27 31h2v1h-2zM33 31h2v1h-2zM36 31h2v1h-2zM9 33h2v1h-2zM12 33h2v1h-2zM30 33h2v1h-2zM33 33h2v1h-2zM9 34h2v1h-2zM12 34h2v1h-2zM30 34h2v1h-2zM33 34h2v1h-2zM12 36h2v1h-2zM15 36h2v1h-2zM27 36h2v1h-2zM30 36h2v1h-2zM12 37h2v1h-2zM15 37h2v1h-2zM27 37h2v1h-2zM30 37h2v1h-2z'/></svg>") no-repeat,
+        linear-gradient(#b7b7bb, #b7b7bb) 3px 1px / 90px 1px no-repeat,
+        linear-gradient(90deg, #d0d0d1 0px, #d0d0d1 78.5px, #cfcfd0 79.5px, #c4c4c5 80.5px, #c4c4c5 90px) 3px 2px / 90px 1px no-repeat,
+        linear-gradient(#dedfe3, #dedfe3) 3px 43px / 90px 1px no-repeat,
+        linear-gradient(90deg, #a9aeba 0px, #aaadb6 1.5px, #b6b8c0 3.5px, #b6b8c0 14.5px, #b6b8c0 92.5px, #aaadb6 94.5px, #a9aeba 96px) 0px 0px / 96px 1px no-repeat,
+        linear-gradient(90deg, #b6b9c6 0px, #cecfd7 3.5px, #cecfd7 15.5px, #cecfd7 92.5px, #b6b9c6 96px) 0px 44px / 96px 1px no-repeat,
+        linear-gradient(#aaadb6 0px, #b7bac1 2.5px, #cacbd3 33.5px, #ccced6 40.5px, #c0c2cd 43px) 0px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaadb6 0px, #b7bac1 2.5px, #cacbd3 33.5px, #ccced6 40.5px, #c0c2cd 43px) 95px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaabb0 0px, #b9b9bd 2.5px, #dbdbdf 37.5px, #dcdde1 40.5px, #cecfd6 43px) 1px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaabb0 0px, #b9b9bd 2.5px, #dbdbdf 37.5px, #dcdde1 40.5px, #cecfd6 43px) 94px 1px / 1px 43px no-repeat,
+        linear-gradient(#cbcbcd 0px, #d1d1d1 1.5px, #dadadb 15.5px, #d4d4d5 16.5px, #d6d6d7 20.5px, #cfcfd0 22.5px, #d5d5d5 24.5px, #d1d1d1 26.5px, #d7d7d7 27.5px, #d3d3d3 29.5px, #e4e4e5 31.5px, #eaebec 38.5px, #e5e5e8 41px) 2px 2px / 1px 41px no-repeat,
+        linear-gradient(#bebec1 0px, #c5c5c6 1.5px, #cfcfd0 14.5px, #eaebec 38.5px, #e5e5e8 41px) 93px 2px / 1px 41px no-repeat,
+        linear-gradient(#cacaca 0px, #f1f1f1 37.5px, #ebeced 40px) 3px 3px / 90px 40px no-repeat;
+}
+.item_title[data-part="4"] {
+    background:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='45'><path fill='%23139af0' d='M9 11h2v1h-2zM12 11h2v1h-2zM15 11h2v1h-2zM18 11h2v1h-2zM21 11h2v1h-2zM24 11h2v1h-2zM27 11h2v1h-2zM42 11h2v1h-2zM9 12h2v1h-2zM12 12h2v1h-2zM15 12h2v1h-2zM18 12h2v1h-2zM21 12h2v1h-2zM24 12h2v1h-2zM27 12h2v1h-2zM42 12h2v1h-2zM6 14h2v1h-2zM9 14h2v1h-2zM12 14h2v1h-2zM15 14h2v1h-2zM18 14h2v1h-2zM21 14h2v1h-2zM24 14h2v1h-2zM27 14h2v1h-2zM30 14h2v1h-2zM39 14h2v1h-2zM42 14h2v1h-2zM6 15h2v1h-2zM9 15h2v1h-2zM12 15h2v1h-2zM15 15h2v1h-2zM18 15h2v1h-2zM21 15h2v1h-2zM24 15h2v1h-2zM27 15h2v1h-2zM30 15h2v1h-2zM39 15h2v1h-2zM42 15h2v1h-2zM6 17h2v1h-2zM9 17h2v1h-2zM27 17h2v1h-2zM30 17h2v1h-2zM36 17h2v1h-2zM6 18h2v1h-2zM9 18h2v1h-2zM27 18h2v1h-2zM30 18h2v1h-2zM36 18h2v1h-2zM42 18h1v1h-1zM6 20h2v1h-2zM9 20h2v1h-2zM15 20h2v1h-2zM18 20h2v1h-2zM21 20h2v1h-2zM27 20h2v1h-2zM30 20h2v1h-2zM33 20h2v1h-2zM36 20h2v1h-2zM42 20h1v1h-1zM6 21h2v1h-2zM9 21h2v1h-2zM15 21h2v1h-2zM18 21h2v1h-2zM21 21h2v1h-2zM27 21h2v1h-2zM30 21h2v1h-2zM33 21h2v1h-2zM36 21h2v1h-2zM42 21h1v1h-1zM6 23h2v1h-2zM9 23h2v1h-2zM27 23h2v1h-2zM30 23h2v1h-2zM36 23h2v1h-2zM42 23h1v1h-1zM6 24h2v1h-2zM9 24h2v1h-2zM27 24h2v1h-2zM30 24h2v1h-2zM36 24h2v1h-2zM42 24h1v1h-1zM6 26h2v1h-2zM9 26h2v1h-2zM15 26h2v1h-2zM18 26h2v1h-2zM21 26h2v1h-2zM24 26h2v1h-2zM27 26h2v1h-2zM6 27h2v1h-2zM9 27h2v1h-2zM15 27h2v1h-2zM18 27h2v1h-2zM21 27h2v1h-2zM24 27h2v1h-2zM27 27h2v1h-2zM6 29h2v1h-2zM9 29h2v1h-2zM15 29h2v1h-2zM18 29h2v1h-2zM21 29h2v1h-2zM24 29h2v1h-2zM36 29h2v1h-2zM6 30h2v1h-2zM9 30h2v1h-2zM15 30h2v1h-2zM18 30h2v1h-2zM21 30h2v1h-2zM24 30h2v1h-2zM36 30h2v1h-2zM6 32h2v1h-2zM9 32h2v1h-2zM12 32h2v1h-2zM15 32h2v1h-2zM33 32h2v1h-2zM6 33h2v1h-2zM9 33h2v1h-2zM12 33h2v1h-2zM15 33h2v1h-2zM33 33h2v1h-2zM30 34h2v1h-2zM9 35h2v1h-2zM12 35h2v1h-2zM15 35h2v1h-2zM18 35h2v1h-2zM21 35h2v1h-2zM24 35h2v1h-2zM27 35h2v1h-2zM30 35h2v1h-2zM9 36h2v1h-2zM12 36h2v1h-2zM15 36h2v1h-2zM18 36h2v1h-2zM21 36h2v1h-2zM24 36h2v1h-2zM27 36h2v1h-2z'/></svg>") no-repeat,
+        linear-gradient(#b7b7bb, #b7b7bb) 3px 1px / 90px 1px no-repeat,
+        linear-gradient(90deg, #d0d0d1 0px, #d0d0d1 78.5px, #cfcfd0 79.5px, #c4c4c5 80.5px, #c4c4c5 90px) 3px 2px / 90px 1px no-repeat,
+        linear-gradient(#dedfe3, #dedfe3) 3px 43px / 90px 1px no-repeat,
+        linear-gradient(90deg, #a9aeba 0px, #aaadb6 1.5px, #b6b8c0 3.5px, #b6b8c0 14.5px, #b6b8c0 92.5px, #aaadb6 94.5px, #a9aeba 96px) 0px 0px / 96px 1px no-repeat,
+        linear-gradient(90deg, #b6b9c6 0px, #cecfd7 3.5px, #cecfd7 15.5px, #cecfd7 92.5px, #b6b9c6 96px) 0px 44px / 96px 1px no-repeat,
+        linear-gradient(#aaadb6 0px, #b7bac1 2.5px, #cacbd3 33.5px, #ccced6 40.5px, #c0c2cd 43px) 0px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaadb6 0px, #b7bac1 2.5px, #cacbd3 33.5px, #ccced6 40.5px, #c0c2cd 43px) 95px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaabb0 0px, #b9b9bd 2.5px, #dbdbdf 37.5px, #dcdde1 40.5px, #cecfd6 43px) 1px 1px / 1px 43px no-repeat,
+        linear-gradient(#aaabb0 0px, #b9b9bd 2.5px, #dbdbdf 37.5px, #dcdde1 40.5px, #cecfd6 43px) 94px 1px / 1px 43px no-repeat,
+        linear-gradient(#cbcbcd 0px, #d1d1d1 1.5px, #dadadb 15.5px, #d3d3d4 17.5px, #eaebec 38.5px, #e5e5e8 41px) 2px 2px / 1px 41px no-repeat,
+        linear-gradient(#bebec1 0px, #c5c5c6 1.5px, #cfcfd0 14.5px, #eaebec 38.5px, #e5e5e8 41px) 93px 2px / 1px 41px no-repeat,
+        linear-gradient(#cacaca 0px, #f1f1f1 37.5px, #ebeced 40px) 3px 3px / 90px 40px no-repeat;
+}
+.item_title span { display: none; color: #0f347b; }
+.item_title[data-part="0"] .r2-p0, .item_title[data-part="1"] .r2-p1, .item_title[data-part="2"] .r2-p2, .item_title[data-part="3"] .r2-p3, .item_title[data-part="4"] .r2-p4 { display: block; }
+/* Item help: a row for each item, an arrow at its left, its name and what it does */
+.itemlist {
+    background:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='19' height='39'><path fill='%231f62c8' fill-opacity='.8' d='M11.5 7L17 13H14V15H9V13H6z M9 16h5v2H9z M9 19h5v2H9z M9 22h5v2H9z'/></svg>") no-repeat,
+        linear-gradient(90deg, #0e377a 0px, #133d96 1.5px, #133f9a 2.5px, #133f9a 20.5px, #123b8f 21.5px, #194db8 22.5px, #194db8 219.5px, #1949af 220.5px, #10448e 222px) 0px 0px / 222px 1px no-repeat,
+        linear-gradient(90deg, #143f88 0px, #0e3b85 1.5px, #0f3b85 19.5px, #0f3a84 20.5px, #0d377a 21.5px, #11438c 22.5px, #0f448e 23.5px, #11438c 214.5px, #10448e 220.5px, #1c55ac 222px) 0px 38px / 222px 1px no-repeat,
+        linear-gradient(90deg, #0f3b85 0px, #1342a1 1.5px, #1443a4 2.5px, #1443a4 20.5px, #123d96 21.5px, #1848ae 22.5px, #1749af 23.5px, #1749ae 219.5px, #1646a8 220.5px, #10448d 222px) 0px 37px / 222px 1px no-repeat,
+        linear-gradient(#0f3b85, #0f3b85) 0px 1px / 1px 36px no-repeat,
+        linear-gradient(#10448e, #10448e) 221px 1px / 1px 36px no-repeat,
+        linear-gradient(#1443a4, #1443a4) 1px 1px / 1px 36px no-repeat,
+        linear-gradient(#1545a8, #1545a8) 19px 1px / 1px 36px no-repeat,
+        linear-gradient(#1545a8, #1545a8) 20px 1px / 1px 36px no-repeat,
+        linear-gradient(#1545a8, #1545a8) 1px 1px / 19px 36px no-repeat,
+        linear-gradient(#194db7, #194db7) 1px 1px / 220px 36px no-repeat;
+}
+.itemlist span { display: none; color: #5ca4f8; }
+.itemlist .r2-name { color: #fff; }
+.itemlist .r2-pink { color: #e878ff; }
+.itemlist .r2-cyan { color: #80e0ff; }
+.itemlist .r2-green { color: #a8f060; }
+.itemlist[data-part="0"] .r2-p0,
+.itemlist[data-part="1"] .r2-p1,
+.itemlist[data-part="2"] .r2-p2,
+.itemlist[data-part="3"] .r2-p3,
+.itemlist[data-part="4"] .r2-p4,
+.itemlist[data-part="5"] .r2-p5,
+.itemlist[data-part="6"] .r2-p6,
+.itemlist[data-part="7"] .r2-p7,
+.itemlist[data-part="8"] .r2-p8,
+.itemlist[data-part="9"] .r2-p9,
+.itemlist[data-part="10"] .r2-p10,
+.itemlist[data-part="11"] .r2-p11,
+.itemlist[data-part="12"] .r2-p12,
+.itemlist[data-part="13"] .r2-p13,
+.itemlist[data-part="14"] .r2-p14,
+.itemlist[data-part="15"] .r2-p15,
+.itemlist[data-part="16"] .r2-p16,
+.itemlist[data-part="17"] .r2-p17,
+.itemlist[data-part="18"] .r2-p18,
+.itemlist[data-part="19"] .r2-p19,
+.itemlist[data-part="20"] .r2-p20,
+.itemlist[data-part="21"] .r2-p21,
+.itemlist[data-part="22"] .r2-p22,
+.itemlist[data-part="23"] .r2-p23 { display: block; }
+/* words fitted by words.mjs */
+.pop_back_mylist .r2-head { color: #167fd9; }
+.pop_back_mylist .r2-no { color: #ffd376; }
+.pop_back_option span, .keysetting_back span { color: #fffece; }
+.keysetting_back .r2-pad { color: #0f347b; }
+.keysetting_back .r2-big { color: #fff; }
+.keysetting_back .r2-type { color: #8a93e6; }
+.bossman span { color: #bbb696; }
+.mapselect_back span { color: #69c7f9; }
+
+/* the game's letters are heavy */
+.bossman span { color: #fffece; }
+.pop_back_option span, .keysetting_back span { color: #fffece; }
+.keysetting_back .r2-pad { color: #0f347b; }

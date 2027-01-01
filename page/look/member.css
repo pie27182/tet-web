@@ -1,0 +1,178 @@
+/* A player's information, and the missions */
+
+/* 이용자 정보: the window about a player, a green frame around a light ground */
+
+/* The four tabs of the window: one ground; the chosen one is yellow and stands out */
+.btnuserinfo01, .btnuserinfo02, .btnuserinfo03, .btnuserinfo04 {
+    overflow: hidden;
+    background:
+        linear-gradient(#d6d604 1px, #ced104 3.5px, #bec604 8.5px, #afbd04 12.5px, #9cb005 19px, #97ad05 21.5px);
+}
+.btnuserinfo01::before, .btnuserinfo02::before, .btnuserinfo03::before, .btnuserinfo04::before {
+    left: 2px; top: 4px; width: 90px; height: 37px; border: 1px solid;
+    border-color: #42740004 #2a500668; border-radius: 4.5px;
+    background: linear-gradient(#a3b400 2.5px, #98aa00 13.5px, #849602 30px);
+    box-shadow: inset 0 1px #fffff32a, inset 0 0 0 1px #f3fff918;
+}
+.btnuserinfo01.checked::before, .btnuserinfo02.checked::before, .btnuserinfo03.checked::before,
+.btnuserinfo04.checked::before {
+    left: 3px; top: 3px; border: 0; border-radius: 4px;
+    background: linear-gradient(#fbe129 2px, #fdea48 6.5px, #fff360 10px, #fff568 12px);
+    box-shadow: inset 0 1px #ffffbf, inset 0 0 0 1px #ffffed49, 0 0 3.5px .5px #3252005a;
+}
+.btnuserinfo01 span, .btnuserinfo02 span, .btnuserinfo03 span, .btnuserinfo04 span { color: #fff336;
+}
+.btnuserinfo01:disabled span, .btnuserinfo02:disabled span, .btnuserinfo03:disabled span,
+.btnuserinfo04:disabled span {
+    color: #b5c315;
+}
+.btnuserinfo01.checked span, .btnuserinfo02.checked span, .btnuserinfo03.checked span,
+.btnuserinfo04.checked span {
+    color: #ffffff;
+}
+.btnuserinfo01.checked:disabled span, .btnuserinfo02.checked:disabled span,
+.btnuserinfo03.checked:disabled span, .btnuserinfo04.checked:disabled span {
+    color: #f9ffba;
+}
+
+/* 기본정보: the first tab's page. userinfobg01_1 is the same without the guild and the school */
+.userinfobg01, .userinfobg01_1 { background: #efefef; }
+.userinfobg01 span, .userinfobg01_1 span { color: #4c78a4;
+}
+.userinfobg01 .now, .userinfobg01_1 .now { color: #a04400; }
+.userinfobg01 .gray, .userinfobg01_1 .gray { color: #898989; }
+.userinfobg01 .label, .userinfobg01_1 .label { color: #898989;
+}
+
+/* Its empty places: a bar, frames for a grade or an emblem, grounds of the headings, small
+   boxes of the labels */
+.userinfobg01 .bar, .userinfobg01 .frame, .userinfobg01 .head, .userinfobg01 .box,
+.userinfobg01_1 .bar, .userinfobg01_1 .frame, .userinfobg01_1 .head, .userinfobg01_1 .box {
+    scale: none;
+}
+.userinfobg01 .bar, .userinfobg01_1 .bar {
+    width: 481px; height: 26px; border: 1px solid #cfc9c5; background: #dddad4;
+}
+.userinfobg01 .frame, .userinfobg01_1 .frame {
+    width: 95px; height: 97px; border: 1px solid; border-bottom-width: 20px;
+}
+.userinfobg01 .frame.gold, .userinfobg01_1 .frame.gold {
+    border-color: #ee722d #ea7d33 #e1933f; background: #ffde00; box-shadow: inset 0 0 12px #ff9a00;
+}
+.userinfobg01 .frame.blue, .userinfobg01_1 .frame.blue {
+    border-color: #6e94ba #739cc4 #7caed8; background: #bbddf3; box-shadow: inset 0 0 12px #89b1cd;
+}
+.userinfobg01 .frame.stone, .userinfobg01_1 .frame.stone {
+    height: 115px; border: 1px solid; border-color: #a5a5a5 #a9a9a9 #b1b1b1; background: #cfcec4;
+    box-shadow: inset 0 0 12px #a7a69c;
+}
+.userinfobg01 .frame.stone.guild { height: 94px; border-bottom: 23px solid #aeaeae; }
+.userinfobg01 .head, .userinfobg01_1 .head { width: 31px; height: 24px; background: #dfe5e9; }
+.userinfobg01 .box, .userinfobg01_1 .box {
+    width: 25px; height: 14px; border: 1px solid #d9d9d9; border-radius: 2px;
+    background: linear-gradient(#e9e9e9, #dedede); box-shadow: inset 1px 1px #fff5;
+}
+.userinfobg01 .box.wide, .userinfobg01_1 .box.wide { width: 43px; }
+.userinfobg01 .box.long, .userinfobg01_1 .box.long { width: 59px; height: 14px; }
+.userinfobg01 .box.field { width: 110px; height: 15px; }
+.userinfobg01 .box.rank { width: 71px; }
+.userinfobg01 .head.tall, .userinfobg01_1 .head.tall { height: 143px; }
+.userinfobg01 .head.mid, .userinfobg01_1 .head.mid { height: 63px; }
+.userinfobg01 .head.wide { width: 41px; }
+
+/* 미션, 엠블럼, 호칭: the pages of the other three tabs: an orange note, filters, a list with its
+   scroll track */
+.userinfobg02, .userinfobg03, .userinfobg04 { background: #efefef; }
+.userinfobg02::before, .userinfobg03::before, .userinfobg04::before {
+    left: 10px; top: 111px; width: 499px; height: 230px;
+    background: linear-gradient(#b3b2b0, #b3b2b0);
+}
+.userinfobg02::before {
+    top: 35px; height: 307px;
+    background: linear-gradient(#fe9836 1px, #e5e1da 1px, #e1ddd6 8px, #d6d1c9 24px, #b3b2b0 24px);
+}
+.userinfobg02::after, .userinfobg03::after, .userinfobg04::after {
+    left: 491px; top: 112px; width: 15px; height: 226px; border: 1px solid #a7a7a7;
+    background: #d0d0d0;
+}
+.userinfobg02::after { top: 60px; height: 279px; }
+.userinfobg02 span, .userinfobg03 span, .userinfobg04 span { color: #777;
+}
+.userinfobg02 .col, .userinfobg03 .label, .userinfobg04 .label { color: #777;
+}
+.userinfobg03 .label, .userinfobg04 .label { color: #898989; }
+.userinfobg02 .white, .userinfobg03 .white, .userinfobg04 .white { color: #ffffff;
+}
+.userinfobg03 .main, .userinfobg04 .main { color: #ffffff; }
+
+/* Shapes: the note, filter arrows, dots of the note, lines, empty boxes and frames */
+.userinfobg02 .note, .userinfobg03 .note, .userinfobg04 .note, .userinfobg03 .dot, .userinfobg04 .dot, .userinfobg02 .sep,
+.userinfobg03 .rule, .userinfobg04 .rule, .userinfobg03 .box, .userinfobg04 .box,
+.userinfobg03 .frame, .userinfobg04 .strip, .userinfobg04 .bar {
+    scale: none;
+}
+.userinfobg02 .note { width: 216px; height: 31px; border-radius: 3px; background: #fe9836; }
+.userinfobg03 .note, .userinfobg04 .note {
+    width: 245px; height: 58px; border-radius: 3px; background: #fe9836;
+}
+.userinfobg03 .dot, .userinfobg04 .dot { width: 2px; height: 2px; background: #ff0; }
+.userinfobg02 .sep { width: 1px; height: 8px; background: #c4c0b8; }
+.userinfobg03 .rule, .userinfobg04 .rule { width: 499px; height: 1px; background: #d4d4d4; }
+.userinfobg03 .box, .userinfobg04 .box {
+    width: 25px; height: 14px; border: 1px solid #d9d9d9; border-radius: 2px;
+    background: linear-gradient(#e9e9e9, #dedede); box-shadow: inset 1px 1px #fff5;
+}
+.userinfobg03 .box.wide, .userinfobg04 .box.wide { width: 34px; }
+.userinfobg03 .frame {
+    width: 75px; height: 56px; border: 1px solid; border-color: #e38f3d #ee722d #e38f3d #e1933f;
+    border-left-width: 21px; background: #ffde00; box-shadow: inset 0 0 12px #ff9a00;
+}
+.userinfobg04 .strip { width: 20px; height: 58px; background: #e1933f; }
+.userinfobg04 .bar { width: 181px; height: 26px; border: 1px solid #cfc9c5; background: #dddad4; }
+
+/* 미션 list: a white row, a grey one, and the orange frame of the row under the mouse */
+
+/* 엠블럼 and 호칭 list: a card or a row with a bluish place; parts 4-7 are chosen (orange frame), 1
+   and 5 see-through */
+.listbox022, .listbox032 {
+    box-sizing: border-box; border: 2px solid #d7d7d7; border-radius: 3px;
+}
+
+/* An empty place in these lists */
+.listbox022, .listbox032 { border-color: #ebebeb; background: #d3d3d3; }
+.listbox022 {
+    background: linear-gradient(#b9b9b9, #b9b9b9) 3px 75px / 100px 19px no-repeat #d3d3d3;
+}
+.listbox022 span, .listbox032 span { color: #898989;
+}
+
+/* Tooltip of an emblem: white with an orange frame */
+
+/* Tooltip of a mission: pale yellow note with a soft shadow */
+
+/* 난이도: a little star of a mission's difficulty, orange or grey */
+
+/* 달성: a raised red star on a finished mission */
+.iconachieve { filter: drop-shadow(0 0 1px #e12a31e4); }
+.iconachieve::before {
+    inset: 0;
+    background: linear-gradient(152deg, #ff7d81 36%, #fa4b51 44%, #ee383e 50%, #cc1e24 79%);
+    clip-path:
+        polygon(24.5px 2.3px, 29.5px 12.7px, 42px 10.4px, 36.6px 20px, 46.5px 27.2px, 33.9px 29.2px, 34.4px 40.8px, 24.5px 33.7px, 14.6px 40.8px, 15.6px 29.2px, 2px 27.2px, 12.7px 20.5px, 6.5px 9.9px, 19.5px 12.7px);
+}
+.iconachieve::after { left: 15px; top: 30px; width: 1px; height: 9px; background: #ff5a60; }
+.iconachieve span { color: #fff69a; }
+
+/* The tick on a chosen emblem or title */
+
+/* Scroll bars of the lists: 4 states across; rows: button up, track (empty), thumb, button down */
+
+/* 미션 달성: the window of fulfilled missions: the green frame, a folded ribbon across its head,
+   the list */
+
+/* The ribbon: each layer is a cut of the whole picture's size */
+
+/* "Success!! 미션" is painted: that piece of the original */
+
+/* The list: an orange line, the heads of its columns, the ground of the rows and the scroll
+   track */

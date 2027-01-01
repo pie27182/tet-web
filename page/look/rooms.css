@@ -1,0 +1,79 @@
+/* The list of rooms, and the line at the top */
+
+/* 입장: enter a room; green, and with a padlock for a room with a password */
+.btnentergreen, .btnenterbluelock, .btnentergreenlock { border-radius: 7px; background: #16395c59; }
+.btnentergreen::before, .btnenterbluelock::before, .btnentergreenlock::before {
+    inset: 3px; border-radius: 4px;
+}
+.btnentergreen::after, .btnenterbluelock::after, .btnentergreenlock::after {
+    inset: 2.5px 3px 19px; border-radius: 4.5px;
+}
+.btnentergreen span, .btnentergreenlock span { color: #f9ffba;
+}
+.btnenterbluelock span { color: #b8d4ff;
+}
+.btnentergreen:active span, .btnenterbluelock:active span, .btnentergreenlock:active span {
+    translate: 0 1px;
+}
+
+/* The green face */
+.btnentergreen::before, .btnentergreenlock::before {
+    background: linear-gradient(#67921d 19.5px, #6da223 31px, #6ea324 36px);
+    box-shadow: inset 0 0 3.5px #0e3c0052, 0 0 0 1px #1838595c;
+}
+.btnentergreen::after, .btnentergreenlock::after {
+    background:
+        linear-gradient(#abc130, #bad135 3px, #b0ca34 6.5px, #8eb42b 13.5px, #74a325 18.5px);
+    box-shadow: inset 4px 0 3.5px -4px #0e420059, inset -3.5px 0 5px -4px #1a3c0053;
+}
+.btnentergreen:hover:not(:active)::before, .btnentergreenlock:hover:not(:active)::before {
+    background: linear-gradient(#79a62b 19.5px, #7fb830 31px, #7db530 37px);
+}
+.btnentergreen:hover:not(:active)::after, .btnentergreenlock:hover:not(:active)::after {
+    background: linear-gradient(#ceec4d, #e0f956 4px, #b8e444 12px, #90ce32 18.5px);
+}
+
+/* The blue face */
+.btnenterbluelock::before {
+    background: linear-gradient(#1f84b8 19.5px, #218cc2 31px, #248cc5 36px);
+    box-shadow: inset 0 0 4px #00397853, 0 0 0 1px #1838595c, 0 1px #303a4e4d;
+}
+.btnenterbluelock::after {
+    background: linear-gradient(#4fc0e7, #50caf1 3.5px, #1d9bd6 15.5px);
+    box-shadow: inset 4px 0 3.5px -4px #033c7859, inset -3.5px 0 4.5px -4px #003c7853;
+}
+.btnenterbluelock:hover:not(:active)::before {
+    background: linear-gradient(#2090ca 19px, #28a8ea 30.5px, #2cb2fa 36.5px);
+}
+.btnenterbluelock:hover:not(:active)::after {
+    background: linear-gradient(#93d4f0, #98e4fe 3px, #2cb6f8 16px);
+}
+
+/* Disabled: flat, all alike */
+.btnentergreen:disabled, .btnenterbluelock:disabled, .btnentergreenlock:disabled {
+    background: #1d3b5c4e;
+}
+.btnentergreen:disabled::before, .btnenterbluelock:disabled::before,
+.btnentergreenlock:disabled::before {
+    background: #327aba8c; box-shadow: 0 0 0 1px #1630505b, 0 .5px #0000006e;
+}
+.btnentergreen:disabled::after, .btnenterbluelock:disabled::after,
+.btnentergreenlock:disabled::after {
+    display: none;
+}
+.btnentergreen:disabled span, .btnenterbluelock:disabled span, .btnentergreenlock:disabled span {
+    color: #389fcc;
+}
+
+/* Room card: a raised card with a sunken box inside */
+
+/* A room that cannot be entered: flat */
+
+/* The glowing frame around the chosen room */
+
+/* Scroll bars: button up (parts 0-3), thumb (8-11), button down (12-15); the track behind is
+   empty */
+
+/* The rounded triangle on the buttons: an outline, and a fill inside it */
+
+/* The thumb and its two grooves */

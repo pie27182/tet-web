@@ -1,0 +1,244 @@
+/* Words of the game modes: part 1 faded, part 2 white */
+.iconmap span, .iconitem span, .iconrace span, .iconsurvival span, .iconshadow span, .iconteam span { color: #d6fe00; }
+.iconmap[data-part="1"] span, .iconitem[data-part="1"] span, .iconrace[data-part="1"] span, .iconsurvival[data-part="1"] span, .iconshadow[data-part="1"] span, .iconteam[data-part="1"] span { color: #d6fe0080; }
+.iconnomap span, .iconnotem span, .iconsingle span { color: #7afefc; }
+.iconnomap[data-part="1"] span, .iconnotem[data-part="1"] span, .iconsingle[data-part="1"] span { color: #92efff80; }
+.iconmap[data-part="2"] span, .iconnomap[data-part="2"] span, .iconnotem[data-part="2"] span, .iconitem[data-part="2"] span, .iconrace[data-part="2"] span, .iconshadow[data-part="2"] span, .iconsingle[data-part="2"] span, .iconsurvival[data-part="2"] span, .iconteam[data-part="2"] span { color: #ffffff; }
+
+/* experience gauge: two bands */
+
+/* state of a room: waiting, playing (part 1 faded) */
+.iconstandby::before, .iconongame::before { left: 0; top: 0; width: 47px; height: 14px; border: 1px solid; border-radius: 3px; }
+.iconstandby::before { width: 45px; height: 12px; padding: 1px; border-color: #2a5787cc; background: linear-gradient(90deg, #efb715, #eab915 4px, #c5c91a 27px, #add21f 43px) content-box, linear-gradient(90deg, #f6d256, #cde35c) padding-box; }
+.iconongame::before { border-color: #22dec8cc; background: #154c81cc padding-box; }
+.iconongame[data-part="1"]::before { opacity: .5; }
+.iconstandby span { color: #2c2a66; }
+.iconongame span { color: #22dec8; }
+.iconongame[data-part="1"] span { color: #22dec880; }
+
+/* kind of a room and its points */
+.iconsuperroomz::before, .iconsuperroompoint::before { left: 0; top: 0; width: 47px; height: 14px; border: 1px solid #14417335; border-radius: 2px; background: #5caae559 padding-box; }
+.iconsuperroomz[data-part="1"]::before, .iconsuperroomz[data-part="2"]::before { width: 45px; height: 12px; padding: 1px; background: var(--a) content-box; }
+.iconsuperroomz[data-part="1"]::after, .iconsuperroomz[data-part="2"]::after { left: 1px; top: 1px; width: 45px; height: 12px; border: 1px solid var(--b); }
+.iconsuperroomz[data-part="1"] { --a: #18fffc66; --b: #6efffd66; }
+.iconsuperroomz[data-part="2"] { --a: #ff59b773; --b: #ff97cb73; }
+.iconsuperroomz span, .iconsuperroompoint span { display: none; color: #04204e; }
+.iconsuperroomz[data-part="0"] .r4-0 { display: inline; }
+.iconsuperroomz[data-part="1"] .r4-1 { display: inline; }
+.iconsuperroomz[data-part="2"] .r4-2 { display: inline; }
+.iconsuperroompoint[data-part="0"] .r4-0 { display: inline; }
+.iconsuperroompoint[data-part="1"] .r4-1 { display: inline; }
+.iconsuperroompoint[data-part="2"] .r4-2 { display: inline; }
+.iconsuperroompoint[data-part="3"] .r4-3 { display: inline; }
+.iconsuperroompoint[data-part="4"] .r4-4 { display: inline; }
+
+/* man, woman: a small bead with a face */
+
+/* one seat of a room: a hole with a ring and a glow; part 1 faint */
+
+/* white buttons on a coloured strip: enter the contest, end the game, play more */
+.btnapplyentrys, .btncomplete, .btncomplete2, .btnplaymore, .btnplaymore2 { background: var(--o); }
+.btnapplyentrys::before, .btncomplete::before, .btncomplete2::before, .btnplaymore::before, .btnplaymore2::before { inset: 2px; border: 1px solid var(--l); border-radius: 4px; background: linear-gradient(#ffffff 1px, #fefefe 2px, #f3f3f3 14px, #ececec) padding-box; box-shadow: 0 0 2px #00000026; }
+.btnapplyentrys { --o: #e3e3e3; --l: #b6b6b6; }
+.btncomplete, .btnplaymore { --o: #8b9f05; --l: #6b7a04; }
+.btncomplete2, .btnplaymore2 { --o: #c2850f; --l: #95660c; }
+.btnapplyentrys:disabled::before { background: linear-gradient(#ebebeb, #dcdcdc) padding-box; }
+.btncomplete:disabled::before, .btnplaymore:disabled::before { background: #b3c731 padding-box; }
+.btncomplete2:disabled::before, .btnplaymore2:disabled::before { background: #f4aa1e padding-box; }
+.btnapplyentrys:active::before, .btncomplete:active::before, .btncomplete2:active::before { background: linear-gradient(#ffffff, #fcfcfc 16px, #f4f4f4) padding-box; }
+.btnplaymore:hover::before, .btnplaymore2:hover::before { background: linear-gradient(#fff0bc 2px, #ffe4a3) padding-box; }
+.btnapplyentrys span, .btncomplete span, .btncomplete2 span { color: #777; }
+.btnplaymore span, .btnplaymore2 span { color: #f26522; }
+.btnapplyentrys:hover span, .btnapplyentrys:active span, .btncomplete:hover span, .btncomplete:active span, .btncomplete2:hover span, .btncomplete2:active span { color: #1478c0; }
+.btnplaymore:hover span, .btnplaymore:active span, .btnplaymore2:hover span, .btnplaymore2:active span { color: #c30; }
+.btnapplyentrys:disabled span { color: #bbb; }
+.btncomplete:disabled span, .btnplaymore:disabled span { color: #c2e69b; }
+.btncomplete2:disabled span, .btnplaymore2:disabled span { color: #fbd384; }
+.btnapplyentrys:active span, .btncomplete:active span, .btncomplete2:active span, .btnplaymore:active span, .btnplaymore2:active span { translate: 0 1px; }
+
+/* close the help */
+.menu_close { background: #62c7f9; }
+.menu_close::before { inset: 2px; border: 1px solid #1796d5; border-radius: 4px; background: linear-gradient(#ffffff 9px, #f6f6f6 9px) padding-box; box-shadow: 0 0 2px #0000002e; }
+.menu_close:hover::before { border-color: #0b82bd; }
+.menu_close span { color: #555555; }
+
+/* show the items: gold with a gloss on the upper half */
+.\30 106_btnitemshow { background: #d7d7d7; border-radius: 5px; }
+.\30 106_btnitemshow::before { inset: 2px; border: 1px solid #bc8700; border-radius: 4px; background: linear-gradient(#d48318, #d69d14 33px) padding-box; }
+.\30 106_btnitemshow::after { z-index: -1; left: 4px; top: 4px; right: 4px; height: 13px; border-radius: 3px 3px 1px 1px; background: #ffffff38; }
+.\30 106_btnitemshow::before { background: linear-gradient(#d48318, #d8a816 20px, #dac10d) padding-box; }
+.\30 106_btnitemshow:hover::before { background: linear-gradient(#f79e29, #efaf21 16px, #e1bd15) padding-box; }
+.\30 106_btnitemshow:disabled::before { border-color: #aaaaaa; background: #b9b9b9 padding-box; }
+.\30 106_btnitemshow span { color: #ffffff; }
+.\30 106_btnitemshow:disabled span { color: #d0d6cb; }
+.\30 106_btnitemshow:active span { translate: 0 1px; }
+
+/* 200 and 400 points more: the prizes */
+.btn200, .btn400 { background: #c4c2c2; border-radius: 6px; }
+.btn200::before, .btn400::before { inset: 2px; border: 1px solid #dfa916; border-radius: 6px; background: linear-gradient(#e69c0d, #e8aa18 17px, #eabe24 31px, #edd232) padding-box; }
+.btn200::after, .btn400::after { left: 6px; top: 5px; width: 100px; height: 18px; border-radius: 5px 5px 2px 2px; background: #ffffff38; }
+.btn200:hover::before, .btn400:hover::before { background: linear-gradient(#efac0e, #f0b415 17px, #f0c229 31px, #f2da4d) padding-box; }
+.btn200:disabled::before, .btn400:disabled::before { border-color: #a9a9a9; background: #b9b9b9 padding-box; }
+.btn200 span, .btn400 span { color: #ffffff; }
+.btn200:active span, .btn400:active span { translate: 0 1px; }
+
+/* close the march notice: see-through, with a cross */
+.march-btnclose { border: 1px solid #46464680; background: #ffffff4d padding-box; box-shadow: inset 0 1px #ffffff55; border-radius: 1px; }
+.march-btnclose:hover { background-color: #ffffff80; }
+.march-btnclose:disabled { border-color: #46464640; background-color: #ffffff27; box-shadow: none; }
+.march-btnclose span { color: #333333; }
+.march-btnclose:disabled span { color: #555555; }
+.march-btnclose:active span { translate: 0 1px; }
+
+/* small white buttons of an event: play more, leave */
+.btn1, .event-btn2 { border: 1px solid #c9c9c9; border-bottom-color: #b6b6b6; border-radius: 2px; background: linear-gradient(#ffffff 1px, #fefefe 2px, #f9f9f9 7px, #f0f0f0 14px) padding-box, #f2f2f2 border-box; box-shadow: inset 1px 0 #ffffff, inset 0 -1px #f1f1f1, inset -1px 0 #ffffff; }
+.btn1:hover:not(:active), .event-btn2:hover:not(:active) { box-shadow: inset 1px 0 #ffffff, inset 0 -1px #e2e2e2, inset -1px 0 #e2e2e2; }
+.btn1:active, .event-btn2:active { box-shadow: inset 0 1px #e0e0e0, inset 1px 0 #e0e0e0; }
+.btn1 span, .event-btn2 span { color: #000; }
+.btn1:disabled span, .event-btn2:disabled span { color: #777; }
+.btn1:active span, .event-btn2:active span { translate: 0 1px; }
+
+/* a leaf: give */
+
+/* Words of the windows: each line has the original's place and width */
+.drawn span.r4-popupalertbg01-0 { color: #ffffff; }
+.drawn span.r4-popupalertbg02-0 { color: #ffffff; }
+.drawn span.r4-popupalertbg02-1 { color: #688902; }
+.drawn span.r4-popupalertbg02-2 { color: #555555; }
+.drawn span.r4-popupalertbg02-3 { color: #555555; }
+.drawn span.r4-popupalertbg02-4 { color: #555555; }
+.drawn span.r4-popupalertbg02-5 { color: #12a4c0; }
+.drawn span.r4-popupalertbg02-6 { color: #555555; }
+.drawn span.r4-popupalertbg02-7 { color: #333333; }
+.drawn span.r4-popupalertbg02-8 { color: #555555; }
+.drawn span.r4-0116_popup_plus-0 { color: #ffffff; }
+.drawn span.r4-0116_popup_plus-1 { color: #555555; }
+.drawn span.r4-0116_popup_plus-2 { color: #555555; }
+.drawn span.r4-0116_popup_plus-3 { color: #555555; }
+.drawn span.r4-0116_popup_plus-4 { color: #555555; }
+.drawn span.r4-0116_popup_plus-5 { color: #555555; }
+.drawn span.r4-0116_popup_plus-6 { color: #1478c0; }
+.drawn span.r4-0116_popup_plus-7 { color: #555555; }
+.drawn span.r4-0116_popup_plus-8 { color: #555555; }
+.drawn span.r4-p169-150-106 { width: 106px; height: 58px; background: var(--picture) -169px -150px; }
+.drawn span.r4-0116_popup_x2-0 { color: #ffffff; }
+.drawn span.r4-0116_popup_x2-1 { color: #555555; }
+.drawn span.r4-0116_popup_x2-2 { color: #555555; }
+.drawn span.r4-0116_popup_x2-3 { color: #555555; }
+.drawn span.r4-0116_popup_x2-4 { color: #0a55a0; }
+.drawn span.r4-0116_popup_x2-5 { color: #555555; }
+.drawn span.r4-0116_popup_x2-6 { color: #555555; }
+.drawn span.r4-0116_popup_x2-7 { color: #333333; }
+.drawn span.r4-0116_popup_x2-8 { color: #555555; }
+.drawn span.r4-0116_popup_x2-9 { color: #555555; }
+.drawn span.r4-popupholditem-0 { color: #ffffff; }
+.drawn span.r4-popupholditem-1 { color: #a04400; }
+.drawn span.r4-popupholditem-2 { color: #c30; }
+.drawn span.r4-popupholditem-3 { color: #6b4810; }
+.drawn span.r4-popupholditem-4 { color: #4a2e08; }
+.drawn span.r4-popupholditem-5 { color: #1d4484; }
+.drawn span.r4-popupholditem-6 { color: #1d4484; }
+.drawn span.r4-popupholditem-7 { color: #555555; }
+.drawn span.r4-popupgivereward3-0 { color: #ffffff; }
+.drawn span.r4-popupgivereward3-1 { color: #2c2a66; }
+.drawn span.r4-popupgivereward3-2 { color: #2c2a66; }
+.drawn span.r4-popupgivereward3-3 { color: #3c50d8; }
+.drawn span.r4-popupgivereward3-4 { color: #2c2a66; }
+.drawn span.r4-popupgivereward3-5 { color: #2c2a66; }
+.drawn span.r4-popupgivereward3-6 { color: #ffffff; }
+.drawn span.r4-popupgivereward3-7 { color: #ffffff; }
+.drawn span.r4-popupgivereward3-8 { color: #ffffff; }
+.drawn span.r4-popupgivereward3-9 { color: #ffffff; }
+.drawn span.r4-popupgivereward4-0 { color: #ffffff; }
+.drawn span.r4-popupgivereward4-1 { color: #2c2a66; }
+.drawn span.r4-popupgivereward4-2 { color: #2c2a66; }
+.drawn span.r4-popupgivereward4-3 { color: #3c50d8; }
+.drawn span.r4-popupgivereward4-4 { color: #2c2a66; }
+.drawn span.r4-popupgivereward4-5 { color: #2c2a66; }
+.drawn span.r4-popupgivereward4-6 { color: #ffffff; }
+.drawn span.r4-popupgivereward4-7 { color: #ffffff; }
+.drawn span.r4-popupgivereward4-8 { color: #ffffff; }
+.drawn span.r4-popupgivereward4-9 { color: #ffffff; }
+.drawn span.r4-popupgivereward4-10 { color: #ffffff; }
+.drawn span.r4-popupgivereward5-0 { color: #ffffff; }
+.drawn span.r4-popupgivereward5-1 { color: #2c2a66; }
+.drawn span.r4-popupgivereward5-2 { color: #2c2a66; }
+.drawn span.r4-popupgivereward5-3 { color: #3c50d8; }
+.drawn span.r4-popupgivereward5-4 { color: #2c2a66; }
+.drawn span.r4-popupgivereward5-5 { color: #2c2a66; }
+.drawn span.r4-popupgivereward5-6 { color: #ffffff; }
+.drawn span.r4-popupgivereward5-7 { color: #ffffff; }
+.drawn span.r4-popupgivereward5-8 { color: #ffffff; }
+.drawn span.r4-popupgivereward5-9 { color: #ffffff; }
+.drawn span.r4-popupgivereward5-10 { color: #ffffff; }
+.drawn span.r4-bg_lvch_notice-0 { color: #1478c0; }
+.drawn span.r4-bg_lvch_notice-1 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice-2 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice-3 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice-4 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice-5 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice-6 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice-7 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice2-0 { color: #1478c0; }
+.drawn span.r4-bg_lvch_notice2-1 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice2-2 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice2-3 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice2-4 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice2-5 { color: #1d4484; }
+.drawn span.r4-bg_lvch_notice2-6 { color: #1d4484; }
+.drawn span.r4-popuptimeservicebg2-0 { color: #ffd418; }
+.drawn span.r4-popuptimeservicebg2-1 { color: #4a4478; }
+.drawn span.r4-popuptimeservicebg2-2 { color: #4a4478; }
+.drawn span.r4-popuptimeservicebg2-3 { color: #4a4478; }
+.drawn span.r4-popuptimeservicebg2-4 { color: #4a4478; }
+.drawn span.r4-popuptimeservicebg2-5 { color: #555555; }
+.drawn span.r4-popuptimeservicebg2-6 { color: #555555; }
+.drawn span.r4-bgpersonalinfo-0 { color: #b8d4ff; }
+.drawn span.r4-bgpersonalinfo-1 { color: #b8d4ff; }
+.drawn span.r4-bgpersonalinfo-2 { color: #b8d4ff; }
+.drawn span.r4-bgpersonalinfo-3 { color: #b8d4ff; }
+.drawn span.r4-p15-15-292 { width: 292px; height: 103px; background: var(--picture) -15px -15px; }
+
+/* The lobby's green window: dark rim, glossy title bar, light panel */
+.popupalertbg01, .popupalertbg02, .popupholditem, .\30 116_popup_plus, .\30 116_popup_x2 { border-radius: 7px; background: #2a4401; }
+.popupholditem { background: #577111; }
+:is(.popupalertbg01, .popupalertbg02, .popupholditem, .\30 116_popup_plus, .\30 116_popup_x2)::before { inset: 1px; border-radius: 6px; background: linear-gradient(#e6e534 .5px, #dddd14 1.5px, #d9d804 2.5px, #d6d604 3.5px, #bec604 11.5px, #bac404 12.5px, #9bb005 22.5px, #99ae05 23.5px, #97ad05 28.5px); box-shadow: inset 1px 0 #b4c535, inset -1px 0 #b4c535, inset 0 -1px #b4c535, inset 2px 0 #a1b515, inset -2px 0 #a1b515, inset 0 -2px #a1b515; }
+:is(.popupalertbg01, .popupalertbg02, .popupholditem, .\30 116_popup_plus, .\30 116_popup_x2)::after { inset: 30px 5px 5px; border-radius: 4px; background: #efefef; box-shadow: inset 0 1px #ffffff; }
+/* with a white box for the name */
+.popupalertbg02::after { background: linear-gradient(#efefef, #efefef) 90px 56px / 142px 21px no-repeat, linear-gradient(#efefef, #efefef) 90px 82px / 142px 21px no-repeat, linear-gradient(#efefef, #efefef) 90px 108px / 142px 21px no-repeat,
+    linear-gradient(#fafafa, #fafafa) 10px 39px / 268px 107px no-repeat, linear-gradient(#d7d7d7, #d7d7d7) 9px 38px / 270px 109px no-repeat, #efefef; }
+/* hold without end: a sunburst */
+.popupholditem::after { bottom: 38px; background: radial-gradient(160px 190px at 180px 225px, #ffffffe0 10%, #ffffff00 60%), radial-gradient(250px 300px at 180px 200px, #0000 45%, #efefea 85%),
+    repeating-conic-gradient(from 5deg at 180px 225px, #fce652 0 11deg, #f9d66a 11deg 24deg); }
+/* plus items: a dotted line over the words */
+.\30 116_popup_plus::after, .\30 116_popup_x2::after { bottom: 37px; background: repeating-linear-gradient(90deg, #aaaaaa 0 1px, #0000 1px 4px) 40px 88px / 170px 1px no-repeat, #efefef; }
+
+/* come back: a chequered blue window with the presents */
+.popupgivereward3, .popupgivereward4, .popupgivereward5, .popuptimeservicebg2, .bg_lvch_notice, .bg_lvch_notice2 { background: none; }
+:is(.popupgivereward3, .popupgivereward4, .popupgivereward5)::before { left: 1px; top: 0; width: 425px; height: 305px; border: 2px solid #0c1a33; border-radius: 2px; background: #ffffff; box-shadow: inset 0 0 0 2px #e4e6ea, 4px 4px 7px #00000080; }
+:is(.popupgivereward3, .popupgivereward4, .popupgivereward5)::after { left: 6px; top: 5px; width: 417px; height: 259px; border: 1px solid #5c6680; background: radial-gradient(230px 170px at 50% 45%, #f4f5f8b0, #f4f5f800), repeating-conic-gradient(#ffffff14 0 25%, #0000 0 50%) 4px 2px / 56px 56px, linear-gradient(#59637e, #8a94ac 45%, #76819a); }
+.popupgivereward4::after, .popupgivereward5::after { z-index: -1; }
+.popupgivereward3::after { background: linear-gradient(#00000048, #00000048) 64px 205px / 94px 36px no-repeat, linear-gradient(#00000048, #00000048) 161px 205px / 94px 36px no-repeat, linear-gradient(#00000048, #00000048) 258px 205px / 94px 36px no-repeat, radial-gradient(230px 170px at 50% 45%, #f4f5f8b0, #f4f5f800), repeating-conic-gradient(#ffffff14 0 25%, #0000 0 50%) 4px 2px / 56px 56px, linear-gradient(#59637e, #8a94ac 45%, #76819a); }
+.popupgivereward4::after, .popupgivereward5::after { background: linear-gradient(#00000048, #00000048) 16px 205px / 94px 36px no-repeat, linear-gradient(#00000048, #00000048) 113px 205px / 94px 36px no-repeat, linear-gradient(#00000048, #00000048) 210px 205px / 94px 36px no-repeat, linear-gradient(#00000048, #00000048) 307px 205px / 94px 36px no-repeat, radial-gradient(230px 170px at 50% 45%, #f4f5f8b0, #f4f5f800), repeating-conic-gradient(#ffffff14 0 25%, #0000 0 50%) 4px 2px / 56px 56px, linear-gradient(#59637e, #8a94ac 45%, #76819a); }
+
+/* time service: a grey sunburst */
+.popuptimeservicebg2::before { left: 0; top: 0; width: 286px; height: 205px; border: 2px solid #0c1a33; border-radius: 2px; background: #ffffff; box-shadow: inset 0 0 0 2px #e4e6ea, 4px 4px 7px #00000080; }
+.popuptimeservicebg2::after { left: 5px; top: 5px; width: 278px; height: 157px; border: 1px solid #999999; background: linear-gradient(#f26a1c, #f26a1c) 41px 122px / 3px 3px no-repeat, linear-gradient(#f26a1c, #f26a1c) 41px 136px / 3px 3px no-repeat, radial-gradient(170px 100px at 50% 55%, #ffffff 35%, #ffffff00), repeating-conic-gradient(from 8deg at 50% 55%, #ffffff30 0 9deg, #0000 9deg 24deg), linear-gradient(#8c8c8c, #c6c6c6 45%, #c4c4c4); }
+
+/* the changed grade: a blue sunburst, a speech bubble, the boxes for the values */
+.bg_lvch_notice::before, .bg_lvch_notice2::before { inset: 0; border: 2px solid #0c1a33; background: radial-gradient(190px 230px at 50% 55%, #e8f8fdd0 20%, #e8f8fd00), repeating-conic-gradient(from 6deg at 50% 52%, #ffffff30 0 10deg, #0000 10deg 26deg), linear-gradient(#86bdd6, #a4d8ea 45%, #8cc2da) padding-box; box-shadow: inset 0 0 0 3px #e8eaee, inset 0 0 0 4px #5a98b4; }
+.bg_lvch_notice::after, .bg_lvch_notice2::after { left: 21px; top: 145px; width: 326px; height: 171px; border-radius: 6px; background: var(--more, linear-gradient(#0000, #0000)), var(--cells), #5b9bd650; }
+.bg_lvch_notice, .bg_lvch_notice2 { --c: linear-gradient(#5a92d080, #5a92d080); --cells: var(--c) 18px 18px / 48px 21px no-repeat, var(--c) 68px 18px / 148px 21px no-repeat, var(--c) 18px 41px / 48px 21px no-repeat, var(--c) 68px 41px / 148px 21px no-repeat, var(--c) 18px 82px / 59px 21px no-repeat, var(--c) 18px 105px / 105px 21px no-repeat; }
+.bg_lvch_notice { --more: var(--c) 146px 105px / 105px 21px no-repeat; }
+
+/* a notice: a dotted dark blue bar with a loudspeaker */
+
+/* one's own facts: blue with a fine maze and ruled lines */
+.bgpersonalinfo { background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="%23fff" stroke-opacity=".05" stroke-width="2"><path d="M0 2H6V8H10V2H16M2 16V10H6M10 10H14V16M6 14H10"/></svg>'), linear-gradient(170deg, #5c6cbc, #4a5a9c 50%, #343d76); }
+.bgpersonalinfo::after { left: 110px; top: 43px; width: 133px; height: 73px; background: repeating-linear-gradient(#c8d4ff55 0 1px, #0000 1px 18px); }
+
+/* the window while the game is loading */
+
+/* the event window: white with a pale frame */
+.drawn span.r4-say { z-index: -1; width: 292px; height: 62px; border-radius: 31px; background: linear-gradient(#e8f3f9, #dce8ee); box-shadow: inset 0 0 0 2px #a8c4dc, 0 2px 4px #00000030; }
+.drawn span.r4-say::after { content: ""; position: absolute; left: 270px; top: 55px; width: 14px; height: 17px; background: #c4d8e6; clip-path: polygon(0 20%, 80% 0, 100% 100%); }

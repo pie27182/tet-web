@@ -1,0 +1,399 @@
+// The Happy Cube dialog: how many cubes and hammers are left, and the prize from the hammer.
+
+import { Screen } from "./screen.js";
+import { t, write } from "./language.js";
+import { FAILED, MARKED, PLAIN, inventoryNow, HAMMER_GROUP, cubeView, prizeName, findGroup,
+         itemIcon } from "./shop-logic.js";
+import { productName } from "./shop.js";
+
+const PANELS = ["happycube_panel_info", "happycube_panel_open", "happycube_panel_result"];
+const ANIMATIONS = ["happycube_ani_cube", "happycube_ani_open", "happycube_ani_light"];
+const OPEN_CONTENT = ["happycube_openmsg", "happycube_click_rect", "happycube_panel_icon",
+                      "happycube_infomsg"];
+const RESULT_FADE = ["happycube_panel_result"];
+const RESULT_BUTTONS = ["happycube_result_btn_openagain", "happycube_result_btn_close"];
+
+export class HappyCubeDialog {
+    constructor(pack, lobby) {
+        this.pack = pack;
+        this.lobby = lobby;
+        this.meta = pack.goods ?? { groups: {}, products: {}, items: {} };
+        this.screen = new Screen(pack, pack.screens.cube);
+        this.overlay = document.createElement("div");
+        this.overlay.className = "cube-overlay modal";
+        this.overlay.hidden = true;
+        this.overlay.append(this.screen.element);
+        lobby.screen.element.append(this.overlay);
+        this.panelLeft = (1024 - 400) / 2;
+        this.panelTop = (768 - 450) / 2;
+        this.timers = [];
+        this.state = 0;
+        this.hasResult = false;
+        this.prize = null;
+        this.setup();
+    }
+
+    setup() {
+        const { screen } = this;
+        for (const name of PANELS) screen.show(name, false);
+        for (const name of ANIMATIONS) screen.show(name, false);
+        for (const name of ["happycube_ani_cube", "happycube_ani_open", "happycube_ani_light"]) {
+            const item = screen.items[name];
+            if (item?.animation) item.animation.stop();
+        }
+        for (const name of [...OPEN_CONTENT, "happycube_panel_icon",
+                            "happycube_result_txt_itemname", "happycube_result_getitemmsg",
+                            "happycube_result_checkmyitemmsg", "happycube_result_panel_icon",
+                            ...RESULT_BUTTONS]) {
+            if (name in screen.items) screen.show(name, false);
+        }
+        const root = screen.get("happycube_panel_root");
+        root.style.left = `${this.panelLeft}px`;
+        root.style.top = `${this.panelTop}px`;
+        const close = screen.get("happycube_btn_close");
+        close.setAttribute("aria-label", t("닫기"));
+        close.style.left = `${this.panelLeft + 373}px`;
+        close.style.top = `${this.panelTop + 5}px`;
+        close.onclick = () => this.requestClose();
+        // The original enlarges the invisible click rectangle to 140 x 140 (0x559560).
+        const click = screen.get("happycube_click_rect");
+        Object.assign(click.style, { width: "140px", height: "140px", zIndex: "20" });
+        const action = document.createElement("button");
+        action.type = "button";
+        action.setAttribute("aria-label", t("해피큐브 열기"));
+        Object.assign(action.style, { width: "100%", height: "100%", cursor: "pointer" });
+        action.onclick = () => this.clickCube();
+        action.onfocus = action.onmouseenter = () => this.setOpenMessage(true);
+        action.onblur = action.onmouseleave = () => this.setOpenMessage(false);
+        click.append(action);
+        screen.click("happycube_btn_open", () => this.requestOpen());
+        screen.click("happycube_btn_buyhammer", () => this.buyHammer());
+        screen.click("happycube_result_btn_openagain", () => {
+            if (this.state === 7) this.setState(1);
+        });
+        screen.click("happycube_result_btn_close", () => this.requestClose());
+        this.overlay.style.zIndex = 4500;
+    }
+
+    get cubes() {
+        return Number(this.lobby.cubes) || 0;
+    }
+
+    get inventory() {
+        return this.lobby.inventoryData ?? {};
+    }
+
+    get status() {
+        return cubeView(this.cubes, this.inventory, inventoryNow(this.inventory));
+    }
+
+    setOpenMessage(over) {
+        for (const name of ["happycube_openmsg"]) {
+            if (name in this.screen.items) this.screen.tile(name, over ? 0 : 1);
+        }
+    }
+
+    setAlpha(names, alpha) {
+        for (const name of names) {
+            const item = this.screen.items[name];
+            if (item) item.element.style.opacity = String(alpha);
+        }
+    }
+
+    showOnlyPanels(name) {
+        for (const panel of PANELS) this.screen.show(panel, panel === name);
+    }
+
+    clearTimers() {
+        for (const timer of this.timers) clearTimeout(timer);
+        this.timers = [];
+        if (this.fadeFrame) cancelAnimationFrame(this.fadeFrame);
+        this.fadeFrame = null;
+        if (this.openFrame) cancelAnimationFrame(this.openFrame);
+        this.openFrame = null;
+    }
+
+    later(action, ms) {
+        this.timers.push(setTimeout(action, ms));
+    }
+
+    /** A fade with the original's 0.033 s frame-time cap. */
+    fade(names, from, to, ms, done) {
+        if (this.fadeFrame) cancelAnimationFrame(this.fadeFrame);
+        const duration = ms / 1000;
+        let elapsed = 0, last = performance.now();
+        this.setAlpha(names, from);
+        const step = (now) => {
+            const dt = Math.min((now - last) / 1000, 0.033);
+            last = now;
+            elapsed += dt;
+            const share = Math.min(elapsed / duration, 1);
+            this.setAlpha(names, from + (to - from) * share);
+            if (share >= 1) {
+                this.fadeFrame = null;
+                done?.();
+            } else this.fadeFrame = requestAnimationFrame(step);
+        };
+        this.fadeFrame = requestAnimationFrame(step);
+    }
+
+    open() {
+        this.clearTimers();
+        this.prize = null;
+        this.hasResult = false;
+        this.overlay.hidden = false;
+        this.setState(1);
+    }
+
+    close() {
+        this.clearTimers();
+        this.overlay.hidden = true;
+        this.state = 0;
+        this.hasResult = false;
+        for (const name of ANIMATIONS) this.screen.items[name]?.animation?.stop();
+    }
+
+    requestClose() {
+        if (this.state !== 1 && this.state !== 7) return;
+        this.close();
+    }
+
+    refresh() {
+        if (this.overlay.hidden) return;
+        const { screen, status } = this;
+        screen.text("happycube_txt_cubecount", `${status.cubes}개`);
+        screen.text("happycube_txt_hammercount", `${status.hammers}개`);
+        screen.enable("happycube_btn_open", true);
+        if (this.prize) this.refreshPrize();
+    }
+
+    refreshPrize() {
+        if (!this.prize) return;
+        const { screen } = this;
+        const code = this.prize.code ?? "";
+        const group = findGroup(this.lobby.shopData, this.meta, code.slice(0, 10));
+        const name = group ? productName(group, { code }, this.meta)
+                           : prizeName(code, this.prize.name, this.meta);
+        screen.text("happycube_result_txt_itemname", name);
+        this.drawIcon(screen.get("happycube_panel_icon"), this.prizeIcon(code));
+        this.drawIcon(screen.get("happycube_result_panel_icon"), this.prizeIcon(code));
+    }
+
+    setState(state) {
+        this.clearTimers();
+        this.state = state;
+        const { screen } = this;
+        // Once a hammer is in use the window can't be closed until the prize is shown (0x557b90).
+        screen.enable("happycube_btn_close", state === 1 || state === 7);
+        if (state === 1) {
+            for (const name of ["happycube_ani_open", "happycube_ani_light"]) {
+                screen.items[name]?.animation?.stop();
+                screen.show(name, false);
+            }
+            for (const name of OPEN_CONTENT) screen.show(name, false);
+            for (const name of RESULT_BUTTONS) screen.show(name, false);
+            screen.show("happycube_panel_result", false);
+            this.showOnlyPanels("happycube_panel_info");
+            screen.show("happycube_panel_info", true);
+            screen.show("happycube_btn_open", true);
+            screen.show("happycube_btn_buyhammer", true);
+            screen.show("happycube_ani_cube", true);
+            screen.show("happycube_txt_cubecount", true);
+            const cube = screen.items.happycube_ani_cube?.animation;
+            if (cube) cube.play(cube.first, 0);
+            screen.show("happycube_openmsg", false);
+            screen.show("happycube_click_rect", false);
+            screen.show("happycube_panel_icon", false);
+            screen.show("happycube_infomsg", false);
+            screen.show("happycube_result_panel_icon", false);
+            screen.show("happycube_result_txt_itemname", false);
+            screen.show("happycube_result_getitemmsg", false);
+            screen.show("happycube_result_checkmyitemmsg", false);
+            screen.enable("happycube_result_btn_openagain", true);
+            screen.enable("happycube_result_btn_close", true);
+            this.prize = null;
+            this.hasResult = false;
+            this.refresh();
+            return;
+        }
+        if (state === 2) {
+            // The info panel stays under the new one until the fade ends.
+            screen.items.happycube_ani_cube?.animation?.stop();
+            for (const name of ["happycube_ani_cube", "happycube_txt_cubecount",
+                                "happycube_panel_icon", "happycube_ani_light"]) {
+                screen.show(name, false);
+            }
+            for (const name of ["happycube_panel_open", "happycube_openmsg", "happycube_infomsg",
+                                "happycube_click_rect", "happycube_ani_open"]) {
+                screen.show(name, true);
+            }
+            this.setOpenMessage(false);
+            const open = screen.items.happycube_ani_open?.animation;
+            if (open) open.play(open.parts[0]?.name ?? 0, 0);
+            this.fade(["happycube_panel_open"], 0, 1, 1000, () => this.setState(3));
+            return;
+        }
+        if (state === 3) {
+            screen.show("happycube_panel_info", false);
+            this.hasResult = false;
+            return;
+        }
+        if (state === 4) {
+            this.hasResult = false;
+            this.prize = null;
+            for (const name of ["happycube_openmsg", "happycube_infomsg", "happycube_click_rect"]) {
+                screen.show(name, false);
+            }
+            screen.show("happycube_panel_icon", false);
+            screen.show("happycube_result_panel_icon", false);
+            const open = screen.items.happycube_ani_open?.animation;
+            if (open) {
+                screen.show("happycube_ani_open", true);
+                const part = open.parts[1];
+                open.play(part?.name ?? 1, 1);
+            }
+            const light = screen.items.happycube_ani_light?.animation;
+            if (light) {
+                screen.show("happycube_ani_light", true);
+                light.play(light.first, 1);
+            }
+            this.runOpening();
+            return;
+        }
+        if (state === 5 || state === 6 || state === 7) {
+            screen.items.happycube_ani_open?.animation?.stop();
+            screen.items.happycube_ani_light?.animation?.stop();
+            screen.show("happycube_ani_open", false);
+            screen.show("happycube_ani_light", false);
+            // The opened cube's panel with the prize stays under the fading result.
+            if (state === 7) screen.show("happycube_panel_open", false);
+            screen.show("happycube_panel_result", true);
+            screen.show("happycube_result_txt_itemname", true);
+            screen.show("happycube_result_getitemmsg", true);
+            screen.show("happycube_result_checkmyitemmsg", true);
+            screen.show("happycube_result_panel_icon", true);
+            this.refreshPrize();
+            if (state === 5) {
+                for (const name of RESULT_BUTTONS) screen.show(name, false);
+                this.fade(RESULT_FADE, 0, 1, 1000, () => { if (this.state === 5) this.setState(6); });
+            } else if (state === 6) {
+                for (const name of RESULT_BUTTONS) screen.show(name, true);
+                this.setAlpha(RESULT_BUTTONS, 0);
+                this.fade(RESULT_BUTTONS, 0, 1, 1000, () => { if (this.state === 6) this.setState(7); });
+            } else {
+                this.setAlpha(RESULT_FADE, 1);
+                for (const name of RESULT_BUTTONS) {
+                    screen.show(name, true);
+                    screen.enable(name, true);
+                }
+                this.setAlpha(RESULT_BUTTONS, 1);
+            }
+            return;
+        }
+    }
+
+    runOpening() {
+        if (this.openFrame) cancelAnimationFrame(this.openFrame);
+        const started = performance.now();
+        let last = started, elapsed = 0, timeout = 0;
+        const STEP = () => {
+            if (this.state !== 4) return;
+            const now = performance.now();
+            const dt = Math.min((now - last) / 1000, 0.033);
+            last = now;
+            elapsed += dt;
+            let ms = Math.round(elapsed * 1000);
+            if (ms > 3520 && !this.hasResult) {
+                timeout += dt;
+                if (timeout > 3) {
+                    this.fail();
+                    return;
+                }
+                elapsed = 3.52;
+                ms = 3520;
+            }
+            if (this.hasResult && ms > 3520) {
+                const icon = this.screen.items.happycube_panel_icon;
+                if (icon) this.screen.show("happycube_panel_icon", true);
+            }
+            if (ms > 4240) {
+                if (!this.prize) {
+                    // no response yet: keep waiting for it/timeout, holding at the end
+                    elapsed = 4.24;
+                } else {
+                    this.openFrame = null;
+                    this.setState(5);
+                    return;
+                }
+            }
+            this.openFrame = requestAnimationFrame(STEP);
+        };
+        this.openFrame = requestAnimationFrame(STEP);
+    }
+
+    fail(message = "") {
+        this.openFrame = null;
+        this.close();
+        this.say(String(message || FAILED));
+    }
+
+    drawIcon(holder, path) {
+        holder.replaceChildren();
+        if (!path || !(path in this.pack.files)) return;
+        const [, , width, height] = this.pack.files[path];
+        const icon = document.createElement("img");
+        icon.src = this.pack.address(path);
+        icon.alt = "";
+        icon.draggable = false;
+        Object.assign(icon.style, { display: "block", width: `${width}px`, height: `${height}px` });
+        holder.append(icon);
+    }
+
+    prizeIcon(code) {
+        const parsed = code.slice(0, 10);
+        return this.meta.groups?.[parsed]?.icon || itemIcon("T" + code.slice(5, 10), this.meta) || "";
+    }
+
+    say(text, question = false) {
+        return this.lobby.dialogs.messagePopup(text, question);
+    }
+
+    async requestOpen() {
+        if (this.state !== 1) return;
+        const status = this.status;
+        if (!status.cubes) {
+            await this.say(
+                `${PLAIN}보유 중인 ${MARKED}해피큐브${PLAIN}가 없습니다.\n게임에서 ${MARKED}해피큐브${PLAIN}를 획득해 주세요.`);
+            return;
+        }
+        if (!status.hammers) {
+            const buy = await this.say(
+                `${PLAIN}해피큐브를 열기 위해서는 ${MARKED}해머${PLAIN}가 필요합니다. 구매하시겠습니까?`, true);
+            if (buy && this.state === 1 && !this.overlay.hidden) this.buyHammer();
+            return;
+        }
+        const sure = await this.say(`${MARKED}해머 1개${PLAIN}를 사용합니다.`, true);
+        if (sure && this.state === 1 && !this.overlay.hidden) this.setState(2);
+    }
+
+    clickCube() {
+        if (this.state !== 3) return;
+        this.setState(4);
+        if (this.lobby.channel) this.lobby.channel.send("Shop_RequestUseHappyCubeHammerToS", {});
+    }
+
+    buyHammer() {
+        this.lobby.openPurchase(HAMMER_GROUP);
+    }
+
+    onHammer(info) {
+        if (this.overlay.hidden || this.state !== 4) return;
+        if (Number(info.result) === 0) {
+            this.prize = info;
+            this.hasResult = true;
+            this.refreshPrize();
+        } else {
+            this.fail(info.error ?? info.message ?? "");
+        }
+    }
+}

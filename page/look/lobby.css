@@ -1,0 +1,39 @@
+/* The lobby */
+
+/* The triangle beside words: the element is its shadow, a pixel larger, ::before the sign in
+   the text's colour */
+
+/* Join a room */
+.btnenterblue { border-radius: 7px; background: #17385c59; }
+.btnenterblue::before {
+    inset: 3px; border-radius: 4px;
+    background: linear-gradient(#1f84b8 19.5px, #218cc2 31px, #248cc5 36px);
+    box-shadow: inset 0 0 4px #00397853, 0 0 0 1px #1838595c, 0 1px #303a4e4d;
+}
+.btnenterblue::after {
+    inset: 3px 3px 19px; border-radius: 3.5px;
+    background: linear-gradient(#4fc0e7, #50caf1 3.5px, #1d9bd6 15.5px);
+    box-shadow: inset 4px 0 3.5px -4px #033c7859, inset -3.5px 0 4.5px -4px #003c7853;
+}
+.btnenterblue span { color: #b8d4ff;
+}
+.btnenterblue:hover:not(:active)::before {
+    background: linear-gradient(#2090ca 19px, #28a8ea 30.5px, #2cb2fa 36.5px);
+}
+.btnenterblue:hover:not(:active)::after {
+    background: linear-gradient(#93d4f0, #98e4fe 3px, #2cb6f8 16px);
+}
+.btnenterblue:active span { translate: 0 1px; }
+.btnenterblue:disabled { background: #17415c4d; }
+.btnenterblue:disabled::before {
+    background: #3379bf8b; box-shadow: 0 0 0 1px #16274a6b, 0 .5px #05182f74;
+}
+.btnenterblue:disabled::after { display: none; }
+.btnenterblue:disabled span { color: #389fcc; }
+
+/* The lobby's backdrop is lobby.svg; the logos are the original's own */
+.channelmainwndbg_1024 { background: var(--ui-lobby-wallpaper, url(lobby.svg)) center / cover; }
+.channelmainwndbg_1024 .rights {
+    width: 306px; text-align: right; color: #7b9bdc;
+}
+.channelmainwndbg_1024 .label { color: #ffffff; }
