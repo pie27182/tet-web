@@ -1,0 +1,203 @@
+/* The green windows */
+
+/* The green window of the lobby: dark rim (the element), green frame with the glossy title bar
+   (::before), light panel (::after) */
+.popupcreatroom, .popupcreatroom_noitem, .popupapply, .popupinvite, .popupnotice1, .popupnotice02,
+.popuppassword, .popupstandby, .popupalertbg, .popupaccusebg, .popupaccusebg2 {
+    border-radius: 7.5px; background: #577111;
+}
+.popupalertbg { background: #2a4401; }
+:is(.popupcreatroom, .popupcreatroom_noitem, .popupapply, .popupinvite, .popupnotice1, .popupnotice02, .popuppassword, .popupstandby, .popupalertbg, .popupaccusebg, .popupaccusebg2, .nick_back)::before {
+    inset: 1px; border-radius: 6.5px;
+    background:
+        linear-gradient(#e6e534 .5px, #dddd14 1.5px, #d9d804 2.5px, #d6d604 3.5px, #bec604 11.5px, #bac404 12.5px, #9bb005 22.5px, #99ae05 23.5px, #97ad05 28.5px);
+    box-shadow: inset 1px 0 #e4ec7e66, inset -1px 0 #e4ec7e66, inset 0 -1px #e4ec7e66,
+        inset 2px 0 #dfe97d26, inset -2px 0 #dfe97d26, inset 0 -2px #dfe97d26;
+}
+:is(.popupcreatroom, .popupcreatroom_noitem, .popupapply, .popupinvite, .popupnotice1, .popupnotice02, .popuppassword, .popupstandby, .popupalertbg, .popupaccusebg, .popupaccusebg2, .nick_back)::after {
+    inset: 30px 5px 5px; border-radius: 4px; background: #efefef; box-shadow: inset 0 1px #fff;
+}
+
+/* 닉네임 바꾸기: the same window with a soft shadow around it */
+.nick_back::before {
+    inset: 4px 8px 12px;
+    box-shadow: 0 0 0 1px #577111, 0 4px 8px #000000c4, inset 1px 0 #e4ec7e66,
+        inset -1px 0 #e4ec7e66, inset 0 -1px #e4ec7e66, inset 2px 0 #dfe97d26,
+        inset -2px 0 #dfe97d26, inset 0 -2px #dfe97d26;
+}
+.nick_back::after {
+    inset: 33px 12px 16px;
+    background:
+        repeating-linear-gradient(90deg, #d6d6d6 0 4px, #0000 4px 7.5px) 21.5px 113px / 285px 2px no-repeat,
+        #efefef;
+}
+
+/* 닉네임 설정: a paler window with its own shading */
+.nick_back03::before {
+    inset: 7px 7px 7px 8px; border-radius: 8px;
+    background:
+        linear-gradient(#d6dc98 1px, #c1d15e 1.5px, #bccd4f 5.5px, #bacb4a 6.5px, #a7bc18 16.5px, #a2b90c 19px);
+    box-shadow: 0 0 0 1px #1d1730, 0 0 6px 1px #0000004d, inset 1px 0 #c0c961, inset -1px 0 #c0c961,
+        inset 0 -1px #c0c961;
+}
+.nick_back03::after {
+    inset: 42px 14px 14px; border-radius: 6px;
+    background:
+        repeating-linear-gradient(90deg, #b1c432 0 6px, #0000 6px 10px) 31px 178px / 258px 2px no-repeat,
+        repeating-linear-gradient(90deg, #c8c8c8 0 6px, #0000 6px 10px) 31px 304px / 258px 2px no-repeat,
+        linear-gradient(#e6e6e6, #e7e7e7 23px, #eaeaea 34px, #ececec 53px, #e8e8e8 58px, #ededed 67px, #f5f5f5 147px, #fafafa 179px, #fdfdfd 190px, #fefefe 240px, #fdfdfd);
+    box-shadow: 0 0 0 1px #8ea30b, 0 0 4px 1px #82940a;
+}
+
+/* Words of the windows */
+.drawn span.window-title { color: #ffffff;
+}
+.drawn span.ink { color: #555555; }
+.drawn span.window-strong { color: #555555;
+}
+.drawn span.olive { color: #688902;
+}
+.drawn span.teal { color: #005868;
+}
+.drawn span.faint { color: #777; }
+.drawn span.window-blue { color: #2464a5; }
+.drawn span.window-orange { color: #f26522;
+}
+.drawn span.window-head { color: #4c78a4; }
+.drawn span.window-pix { color: #555555; }
+.drawn span.pixbold { color: #555555; }
+
+/* A headline of a notice */
+.drawn span.sub { color: #555555; }
+.drawn span.window-orange.pixbold { color: #f26522;
+}
+
+/* Boxes inside the windows: white text fields, sunk light boxes, the grey-brown notice */
+.drawn span.window-field { box-sizing: border-box; border: 1px solid #b0b0b0; background: #fff; }
+.drawn span.card { box-sizing: border-box; border: 1px solid #d7d7d7; background: #fafafa; }
+.drawn span.window-white { box-sizing: border-box; border: 1px solid #d7d7d7; background: #fff; }
+
+/* A painted figure: that part of the original */
+
+/* 방만들기: make a room */
+.popupcreatroom::after, .popupcreatroom_noitem::after { bottom: 6px; }
+.popupcreatroom span.card { width: 281px; height: 54px; }
+.popupcreatroom span.tall { height: 80px; }
+.popupcreatroom span.name { width: 236px; height: 21px; }
+.popupcreatroom span.pass { width: 83px; height: 21px; }
+.popupcreatroom span.pink { width: 89px; height: 21px; background: #eae4e4; }
+.popupcreatroom span.dot { width: 3px; height: 3px; background: #f26522; }
+
+/* No room item left */
+.popupcreatroom_noitem span.window-white { width: 289px; height: 97px; }
+.popupcreatroom_noitem span.grey { width: 87px; height: 79px; background: #e2e2e2; }
+
+/* The line under the title box of 방만들기: five texts */
+.creatroom_textbox { box-sizing: border-box; border: 2px solid #cfc9c5; background: #dddad4; }
+.creatroom_textbox span { margin: -2px; }
+.creatroom_textbox:not([data-part="0"]) .p0, .creatroom_textbox:not([data-part="1"]) .p1,
+.creatroom_textbox:not([data-part="2"]) .p2, .creatroom_textbox:not([data-part="3"]) .p3,
+.creatroom_textbox:not([data-part="4"]) .p4 {
+    display: none;
+}
+
+/* Notices with a figure */
+
+/* 비밀번호, 게임 신청: password, invitation */
+.popuppassword span.window-field { width: 122px; height: 22px; }
+.popupapply span.card { width: 264px; height: 90px; background: #e4e4e4; }
+.popupapply span.top { height: 27px; background: #fafafa; }
+.popupapply span.rule { width: 128px; height: 1px; background: #dbdbdb; }
+
+/* The gauge of the waiting time */
+
+/* 초대하기: the list of players, its head is a row of five buttons */
+.popupinvite span.window-white { width: 410px; height: 201px; }
+.popupinvite span.bar {
+    width: 408px; height: 21px;
+    background:
+        linear-gradient(#d7d7d7 1px, #eee 1px 2px, #cdcdcd 2px, #e0e0e0 19.5px, #c9c9c9 20px);
+}
+.popupinvite span.sep {
+    width: 2px; height: 11px; background: linear-gradient(90deg, #ffffff40 1px, #00000018 1px);
+}
+.popupinvite_01, .popupinvite_02, .popupinvite_03, .popupinvite_04, .popupinvite_05 {
+    background:
+        linear-gradient(#d7d7d7 1px, #eee 1px 2px, #cdcdcd 2px, #e0e0e0 19.5px, #c9c9c9 20px);
+}
+.popupinvite_01::before { inset: 1px auto 0 0; width: 1px; background: #d7d7d7; }
+.popupinvite_02::before, .popupinvite_03::before, .popupinvite_04::before, .popupinvite_05::before {
+    inset: 8px auto 2px 0; width: 2px;
+    background: linear-gradient(#0000 8px, #ffffff40 8px) 0 0 / 1px 100% no-repeat,
+        linear-gradient(#00000018 8px, #ffffff40 8px) 1px 0 / 1px 100% no-repeat,
+        linear-gradient(90deg, #ffffff40 1px, #0000 1px);
+}
+.popupinvite_05::after { inset: 0 0 1px auto; width: 1px; background: #d7d7d7; }
+.popupinvite_01 span, .popupinvite_02 span, .popupinvite_03 span, .popupinvite_04 span,
+.popupinvite_05 span { color: #555555;
+}
+.popupinvite_01:hover:not(:active) span, .popupinvite_02:hover:not(:active) span,
+.popupinvite_03:hover:not(:active) span, .popupinvite_04:hover:not(:active) span,
+.popupinvite_05:hover:not(:active) span {
+    color: #577111;
+}
+
+/* 비매너회원 신고: the report form */
+.popupaccusebg span.table {
+    width: 312px; height: 265px;
+    background: linear-gradient(#dedede 2px, #0000 2px 263px, #dedede 263px),
+        linear-gradient(#0000 31px, #cecece 31px 32px, #0000 32px 136px, #cecece 136px 137px, #0000 137px) 0 0 / 54px 100% no-repeat,
+        linear-gradient(#0000 31px, #dedede 31px 32px, #fff 32px 136px, #dedede 136px 137px, #0000 137px) 54px 0 no-repeat,
+        linear-gradient(90deg, #e4e4e4 54px, #fff 54px);
+}
+.popupaccusebg span.window-white { width: 242px; height: 82px; border-color: #dedede; }
+.popupaccusebg span.card { width: 242px; height: 52px; border-color: #dedede; background: #f4f4f4; }
+
+/* 닉네임 설정: its words and its field */
+.nick_back03 span.window-field { width: 156px; height: 27px; border-color: #949494; }
+.nick_back03 span.lead { color: #777;
+}
+.nick_back03 span.leadbold { color: #555555;
+}
+.nick_back03 span.big { color: #688902;
+}
+.nick_back03 span.note { color: #898989; }
+.nick_back03 span.make { color: #ff4e00;
+}
+
+/* The four questions of 닉네임 바꾸기, on no ground: glowing letters */
+.nick_messge:not([data-part="0"]) .p0, .nick_messge:not([data-part="1"]) .p1,
+.nick_messge:not([data-part="2"]) .p2, .nick_messge:not([data-part="3"]) .p3 {
+    display: none;
+}
+.nick_messge span.glow { color: #688902;
+}
+.nick_messge span.said { color: #333333;
+}
+.nick_messge span.ask { color: #ff4e00;
+}
+.nick_messge span.hint { color: #898989; }
+.nick_messge span.window-field {
+    width: 178px; height: 26px; border-color: #686868b3; background: #ffffffb3;
+}
+.nick_messge span.grey { background: #949494; }
+.nick_messge span.under { width: 108px; height: 1px; background: #7e9100; }
+
+/* Notice of the Daum version */
+.daumtetrisnotice { background: #efefef; }
+.daumtetrisnotice::before { inset: 3px 3px 1px 5px; border: 1px solid #d7d7d7; background: #fff; }
+.daumtetrisnotice span { color: #f26522; }
+
+/* The small N of a new thing */
+
+/* (EVENT +2개 보너스) */
+.iconbonusevent { background: #dddad4; }
+.iconbonusevent::before {
+    inset: 2px auto 2px 6px; width: 29px; border-radius: 1px; background: #d05900;
+}
+.iconbonusevent span { color: #f26522; }
+.iconbonusevent span.event { color: #ff0; }
+
+/* The scroll bar of the report: button up, track (nothing), thumb, button down */
+
+/* The scroll bar of the invitation list */

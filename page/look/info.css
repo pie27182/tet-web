@@ -1,0 +1,226 @@
+/* A room's information, small windows, the arenas */
+
+/* 선택방 정보: the panel about the chosen room, a rounded sheet with a pointer at its left, on the
+   blue of the lobby */
+.frmroominfo { background: linear-gradient(#3065dc, #2b62df 50%, #215de1); }
+.frmroominfo::before {
+    left: 13px; top: 3px; width: 240px; height: 405px; border: 1px solid #042961;
+    border-bottom-color: #1b3ea1; border-radius: 7px;
+    background: linear-gradient(#fff 1px, #eff8fe 7px, #c1e6fd 22px, #b3e0fc 27px);
+    box-shadow: inset 1px 0 #d3f4fe, inset -1px 0 #d3f4fe, inset 0 -1px #d3f4fe,
+        inset 2px 0 #bee7fd, inset -2px 0 #bee7fd, inset 0 -2px #bee7fd, 0 1px #043269,
+        0 0 5px #04296166;
+}
+
+/* The list: a dark head, two boxes and six striped rows */
+.frmroominfo::after {
+    left: 21px; top: 30px; width: 224px; height: 350px; border: 1px solid #3e527f;
+    background: linear-gradient(#3e527f 24px, #586990 24px 92px, #3e527f 92px 93px, #0000 93px),
+        repeating-linear-gradient(#6a85b5 0 42px, #586990 42px 43px, #617baa 43px 85px, #586990 85px 86px) 0 93px;
+}
+.frmroominfo .box { scale: none; }
+.frmroominfo .box { z-index: 1; border: 1px solid #3f5372; }
+.frmroominfo .speed { width: 129px; height: 23px; background: #48597a; }
+.frmroominfo .map { width: 40px; height: 56px; background: #0b1728; }
+.frmroominfo .map-blocks { z-index: 2; pointer-events: none; }
+.frmroominfo span { color: #2464a5;
+}
+.frmroominfo .gray { color: #d0d6cb;
+}
+
+/* 노맵모드: no map; the painting of dots is the original's */
+.frmroominfo_nomapicon { background: #586990; z-index: 2; }
+.frmroominfo_nomapicon[data-part="1"] { background: #0b1728; box-shadow: inset 0 0 0 1px #3f5372; }
+.frmroominfo_nomapicon::after {
+    left: 2px; top: 8px; width: 38px; height: 29px; background: var(--picture) -2px -8px;
+}
+.frmroominfo_nomapicon[data-part="1"]::after {
+    left: 9px; top: 12px; width: 23px; height: 35px; background: var(--picture) -51px -12px;
+}
+.frmroominfo_nomapicon span { color: #2c2a66;
+}
+.frmroominfo_nomapicon[data-part="1"] span { display: none; }
+
+/* Small windows: navy rim, a header with a lighter upper half, a grey sheet with a see-through
+   light ring, a shadow to the lower right */
+.comm_pop01::before, .comm_pop04::before {
+    left: 0; top: 0; width: 76px; height: 81px; border: 1px solid #01194ad9; border-radius: 2px;
+    background:
+        linear-gradient(#bbcdf1fb 1px, #6c8dd7f6 1px 11px, #5178d0f4 11px 18px, #28659b 18px 19px, #fff 19px) 0 0 / 100% 20px no-repeat padding-box,
+        linear-gradient(#edecec, #edecec) 1px 20px / 74px 60px no-repeat padding-box,
+        linear-gradient(#eaeaead9, #eaeaead9) 0 20px / 100% 61px no-repeat padding-box;
+    box-shadow: 0 1px #0000002d, 1px 2px #00000016;
+}
+.comm_pop04::before { border-color: #01194ae6; }
+.comm_pop04::before {
+    width: 109px;
+    background:
+        linear-gradient(#c2d2f2 1px, #7a96d7 1px 11px, #6284d0 11px 18px, #28659b 18px 19px, #fff 19px) 0 0 / 100% 20px no-repeat padding-box,
+        linear-gradient(#edecec, #edecec) 1px 20px / 107px 60px no-repeat padding-box,
+        linear-gradient(#eaeaeae6, #eaeaeae6) 0 20px / 100% 61px no-repeat padding-box;
+}
+.comm_pop01 span, .comm_pop04 span { color: #1d4484;
+}
+.comm_pop01 .head, .comm_pop04 .head { color: #ffffff; }
+
+/* The large window, with a green header and a deeper shadow */
+
+/* The box for a name */
+
+/* The narrow bar that opens the side panel */
+
+/* The orange filling of a progress bar */
+
+/* 친구끼리방: a see-through speech bubble with a pointer above and a round gleam */
+.speech_invite::before {
+    left: 1px; top: 10px; width: 185.5px; height: 55px; border: 1px solid #ffffffb3;
+    border-radius: 7px;
+    background:
+        radial-gradient(circle at 107px 89px, #02d8ff7e 95.5px, #20dcff86 96px, #08d8ff82 136px) 0 0 / 150px 100% no-repeat padding-box,
+        radial-gradient(circle at -25.5px 5.5px, #02d8ff7e 61.5px, #2edeff8b 65px) 149.5px 0 / 36px 100% no-repeat padding-box;
+    box-shadow: 1px 2px 4.5px #0303035a;
+}
+.speech_invite::after {
+    left: 123px; top: 2px; width: 10.5px; height: 8.5px; background: #01d8ff7e;
+    clip-path: polygon(49% 0, 99% 101%, 0 100%);
+}
+.speech_invite span { color: #f9ffba;
+}
+
+/* A block of the map: lit from above, darker at the sides; a line of rows for each colour */
+
+/* 입장: enter, small outlined letters and a triangle, no ground */
+.btnentersmall span { color: #ffffff;
+}
+.btnentersmall:disabled span { color: #b8d4ff; }
+.btnentersmall:hover:not(:active) span { color: #7afefc; }
+
+/* Close the room panel: a raised square, lit from the upper left */
+
+/* A line of the buddy's context menu */
+
+/* Close a small window: a flat blue or green square with a light lower and right edge */
+
+/* [확인하기], [내위치알리기]: words as links, no ground */
+.comm_pop_btnok span, .comm_pop_btnmylocationnotice span { color: #701a00;
+}
+.comm_pop_btnok:disabled span, .comm_pop_btnmylocationnotice:disabled span { color: #898989; }
+.comm_pop_btnok:hover:not(:active) span, .comm_pop_btnmylocationnotice:hover:not(:active) span,
+.comm_pop_btnok:active span {
+    color: #d08808;
+}
+.comm_pop_btnmylocationnotice:active span { color: #a06808; }
+
+/* A radio button of pixels: a shadow above and to the left of a white disc, a dot when checked */
+
+/* 확인, 등록, 추가, 거절, 취소: green buttons of a small window, a light upper half over a darker lower
+   one */
+.comm_btn_ok, .comm_btn_submit, .comm_btn_add, .comm_btn_rejection, .comm_pop_btncancel {
+    border: 1px solid #458c0c; border-radius: 1px;
+    background:
+        linear-gradient(#bad18a 1px, #91b54a 1px 10px, #7ea82a 10px 20px, #8bb13a 20px) padding-box;
+    box-shadow: inset 1px 0 #ffffff14, inset -1px 0 #ffffff14;
+}
+:is(.comm_btn_ok, .comm_btn_submit, .comm_btn_add, .comm_btn_rejection, .comm_pop_btncancel):disabled {
+    border-color: #65656599;
+    background-image:
+        linear-gradient(#d0d1d0bf 1px, #a9a9aaa3 1px 10px, #98999a99 10px 20px, #a2a3a199 20px);
+}
+:is(.comm_btn_ok, .comm_btn_submit, .comm_btn_add, .comm_btn_rejection, .comm_pop_btncancel):hover:not(:active) {
+    background-image:
+        linear-gradient(#d9ebb2 1px, #abd459 1px 10px, #87c111 10px 20px, #93c722 20px);
+}
+:is(.comm_btn_ok, .comm_btn_submit, .comm_btn_add, .comm_btn_rejection, .comm_pop_btncancel):active {
+    background-image:
+        linear-gradient(#cfe3a6 1px, #99c541 1px, #9fcd41 6px 10px, #87c111 10px, #83bc11 17px, #7fb611 20px, #87b921 20px);
+    box-shadow: inset 1px 0 #ffffff14, inset -1px 0 #ffffff14, inset 5px 0 4px -3px #3a700020,
+        inset -5px 0 4px -3px #3a700020;
+}
+:is(.comm_btn_ok, .comm_btn_submit, .comm_btn_add, .comm_btn_rejection, .comm_pop_btncancel) span { color: #ffffff;
+}
+:is(.comm_btn_ok, .comm_btn_submit, .comm_btn_add, .comm_btn_rejection, .comm_pop_btncancel):disabled span {
+    color: #777;
+}
+:is(.comm_btn_ok, .comm_btn_submit, .comm_btn_add, .comm_btn_rejection, .comm_pop_btncancel):hover:not(:active) span {
+    color: #ffffff;
+}
+:is(.comm_btn_ok, .comm_btn_submit, .comm_btn_add, .comm_btn_rejection, .comm_pop_btncancel):active span {
+    translate: 0 1px;
+}
+
+/* 입장 가능: who may enter an arena, two lines on a flat ground in a dark frame; one colour for
+   each rank */
+.chnoticelv01, .chnoticelv02, .chnoticelv03, .chnoticelv04, .chnoticelv05, .chnoticelv06 {
+    background: #435363; box-shadow: inset 0 0 0 2px #0f3155;
+}
+.chnoticelv03, .chnoticelv04 { background: #085692; }
+.chnoticelv05 { background: #44468a; }
+.chnoticelv06 { background: #4c3a57; }
+.chnoticelv01 span, .chnoticelv02 span, .chnoticelv03 span, .chnoticelv04 span, .chnoticelv05 span,
+.chnoticelv06 span { color: #ca6c82;
+}
+.chnoticelv01 .head, .chnoticelv02 .head, .chnoticelv03 .head, .chnoticelv04 .head,
+.chnoticelv05 .head, .chnoticelv06 .head { color: #f0aec0;
+}
+.chnoticelv01 span, .chnoticelv02 span { color: #bbb; }
+.chnoticelv01 .head, .chnoticelv02 .head { color: #e8eaf9; }
+.chnoticelv03 span, .chnoticelv04 span { color: #51c2fd; }
+.chnoticelv03 .head, .chnoticelv04 .head { color: #00f4ff; }
+.chnoticelv05 span { color: #7b9bdc; }
+.chnoticelv05 .head { color: #dcc0f4; }
+
+/* 입장: the row of a channel, a raised bar with a sunk field for the count and the word */
+.btnchroom2::before {
+    left: 0; top: 0; width: 402.5px; height: 38px; border: 1.5px solid #132649f0;
+    border-radius: 6.5px;
+    background:
+        linear-gradient(#3d94dd 0, #4baaed 1px, #4fb0f7 2.5px, #4fb0f5 4px, #49a3e7 12px, #48a1e5 12.5px, #387bba 31px, #3779b8 32.5px, #3575b4 35.5px, #326eaa 37px, #265c9c 38px) padding-box;
+    box-shadow: inset 2px 0 3px -1px #01001325, inset -2px 0 3px -1px #00001324;
+}
+.btnchroom2::after {
+    left: 208px; top: 5.5px; width: 188px; height: 26.5px; border: 1px solid;
+    border-color: #2a6dad #2b6aab #4c8ac4; border-radius: 5.5px;
+    background: linear-gradient(#3078bb, #3375b9 13.5px, #3772b8 25px, #2f66a9 25px) padding-box;
+    box-shadow: 0 -1px #409ade;
+}
+.btnchroom2 .bar { scale: none; }
+.btnchroom2 .bar {
+    z-index: 1; width: 59px; height: 8px; border: 1px solid #3f8ac5; background: #26599f;
+    box-shadow: 0 0 3px #4c95cb;
+}
+.btnchroom2 span { color: #6caec4;
+}
+.btnchroom2:disabled::before {
+    background-image:
+        linear-gradient(#5391d799 0, #6cafeb89 1px, #7ac0fe80 2px, #78bffb80 3.5px, #6baeeb80 12.5px, #4683c080 32px, #427dbb80 36px, #3972ad8f 37px, #2b639e99 38px);
+}
+.btnchroom2:disabled::after {
+    border-color: #1e3d5c8c #2c496fb6 #527b9f6e;
+    background-image: linear-gradient(#1d335967, #47669366); box-shadow: 0 0 #4a99d589;
+}
+.btnchroom2:disabled .bar { border-color: #4a819a66; background: #1f356655; box-shadow: none; }
+.btnchroom2:disabled span { color: transparent; }
+.btnchroom2:hover:not(:active)::before, .btnchroom2:active::before {
+    border-color: #041231cc;
+    background-image:
+        linear-gradient(#96dcff 1px, #8fd3fc 1px, #7dc5f8 2px, #7cc4f7 4px, #6db4ec 12.5px, #468bce 32px, #4187cb 35.5px, #387cc0 36px, #5ca4de 37px);
+}
+.btnchroom2:hover:not(:active)::after {
+    border-color: #4078ae #3c73b2 #599ad0;
+    background-image: linear-gradient(#4a84bd, #407dc4 24.5px, #3770b5 25.5px);
+    box-shadow: 0 -1px #66aae0;
+}
+.btnchroom2:hover:not(:active) .bar, .btnchroom2:active .bar {
+    border-color: #4e93cc; background: #3461a5; box-shadow: 0 0 4px #5a99cc;
+}
+.btnchroom2:hover:not(:active) span, .btnchroom2:active span {
+    color: #cbf0ff;
+}
+.btnchroom2:active::after {
+    border-color: #3669a1 #366aab #61a2d5;
+    background-image: linear-gradient(#3e75af, #3e78be 24px, #356cb2 25px);
+    box-shadow: 0 -1px #65a9df;
+}
+
+/* 채널: an arena to choose, woven in a fine check of 2px squares, with a sunk round play sign;
+   free, amateur, pro and top differ in colour */

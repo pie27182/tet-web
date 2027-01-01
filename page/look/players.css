@@ -1,0 +1,336 @@
+/* The players, friends and the chat */
+
+/* The lists of players: head line, list, foot, chat input below */
+.connectlistbg, .connectlistbg_guild {
+    background:
+        linear-gradient(to right, #0f428b 1px, #0000 1px 241px, #0f428b 241px) 0 10px/100% 360px no-repeat,
+        linear-gradient(#3165dd 10px, #2552c0 10px 345px, #235ee4 345px);
+}
+.connectlistbg::before, .connectlistbg_guild::before {
+    top: 0; left: 0; right: 0; height: 20px; border: 1px solid #0f428b; border-bottom: 0;
+    border-radius: 7px 7px 0 0;
+    background: linear-gradient(#3793e0 1.5px, #55a8ee 18.5px, #56a9ef 19.5px);
+    box-shadow: inset 0 1px #ffffff29, inset 0 0 0 1px #ffffff24;
+}
+
+/* The foot under a list */
+.connectlistbg::after, .connectlistbg_guild::after, .comm_connectlistbg01::after {
+    top: 345px; left: 0; width: 240px; height: 23px; border: 1px solid #0f428b;
+    border-radius: 0 0 7px 7px;
+    background: linear-gradient(#5786f2 1px, #3770f0 1px 10px, #2966ef 10px);
+}
+
+/* The chat's input: its box, the sunken field, the sunken strip of the scroll bar */
+.chatline {
+    box-sizing: border-box; width: 242px; height: 30px; border: 1px solid #0b408e;
+    border-radius: 7px; background: #2552c0;
+}
+.list-field {
+    width: 192px; height: 22px; border-radius: 8px; background: #1a41a0;
+    box-shadow: inset 0 0 0 1px #1a3f9b, inset 0 0 0 2px #1a409e;
+}
+.rail {
+    box-sizing: border-box; width: 20px; height: 321px; border: 1px solid #295cc5;
+    background: #1a50b0; box-shadow: inset 0 0 0 1px #1a4aa8, inset 0 0 0 2px #1a4ead;
+}
+.connectlistbg .col, .connectlistbg_guild .col { color: #cbf0ff;
+}
+
+/* A groove between two column titles */
+.list-sep {
+    width: 2px; height: 8px; background: linear-gradient(to right, #ffffff26 1px, #00000026 1px);
+}
+
+/* 친구 list */
+.comm_connectlistbg01 {
+    background:
+        linear-gradient(to right, #0f428b 1px, #0000 1px 241px, #0f428b 241px) 0 18px/100% 352px no-repeat,
+        linear-gradient(to right, #2552c0 22px, #2450bc 32px, #224ab0 50px, #2047aa 66px, #1f45a6 106px 130px, #2148ad 173px, #2450bc 197px, #2552c0 209px) 0 40px/242px 1px no-repeat,
+        linear-gradient(#3065dc 18px, #2552c0 18px 345px, #235ee4 345px);
+}
+.comm_connectlistbg01::before {
+    top: 18px; left: 0; width: 240px; height: 21px; border: 1px solid #0f428b; border-bottom: 0;
+    background: linear-gradient(#419eef, #419eef) 0 2px/1px 19px no-repeat,
+        linear-gradient(#67b2f2 1px, #2791ec 1px 2px, #2888ef 2px 4px, #278fed 18px, #268ee8 19px);
+}
+.comm_connectlistbg01 .col { color: #0a2985;
+}
+.comm_connectlistbg01 .rail {
+    height: 305px; border-width: 0 1px;
+    box-shadow: inset 1px 0 #1a4aa8, inset -1px 0 #1a4aa8, inset 2px 0 #1a4ead,
+        inset -2px 0 #1a4ead, inset 0 -1px #1a4aa8, inset 0 -2px #1a4ead;
+}
+.comm_connectlistbg01 .list-sep, .comm_connectlistbt02 .list-sep, .comm_connectlistbt03 .list-sep,
+.comm_connectlistbt04 .list-sep {
+    background: linear-gradient(to right, #45a1ef 1px, #1f83d8 1px);
+}
+
+/* The foot of the friends' list: a jpg, its noise left out */
+
+/* The chat below the lobby */
+
+/* Column titles that sort the list */
+.connectlistbutton_01, .connectlistbutton_02, .connectlistbutton_03, .connectlistbutton_04 {
+    background:
+        linear-gradient(#0f428b 1px, #6fb1e9 1px 2px, #3793e0 2.5px, #55a8ee 19.5px, #56a9ef 20px);
+}
+.connectlistbutton_01, .connectlistbutton_04 { background: #3165dd; }
+.connectlistbutton_01::before, .connectlistbutton_04::before {
+    top: 0; left: 0; right: 0; height: 20px; border: 1px solid #0f428b; border-width: 1px 0 0 1px;
+    border-radius: 7px 0 0;
+    background: linear-gradient(#3793e0 1.5px, #55a8ee 18.5px, #56a9ef 19.5px);
+    box-shadow: inset 0 1px #ffffff29, inset 1px 1px #ffffff24;
+}
+.connectlistbutton_04::before {
+    border-width: 1px 1px 0 0; border-radius: 0 6px 0 0;
+    box-shadow: inset 0 1px #ffffff29, inset -1px 1px #ffffff24;
+}
+.connectlistbutton_01 .col, .connectlistbutton_02 .col, .connectlistbutton_03 .col,
+.connectlistbutton_04 .col { color: #cbf0ff;
+}
+.connectlistbutton_01:hover:not(:active) .col, .connectlistbutton_02:hover:not(:active) .col,
+.connectlistbutton_03:hover:not(:active) .col, .connectlistbutton_04:hover:not(:active) .col {
+    color: #e8eaf9;
+}
+
+/* The glow under the mouse */
+.connectlistbutton_01:hover:not(:active)::after, .connectlistbutton_02:hover:not(:active)::after,
+.connectlistbutton_03:hover:not(:active)::after, .connectlistbutton_04:hover:not(:active)::after {
+    left: 27px; top: 6px; width: 46px; height: 12px;
+    background: linear-gradient(to right, #10d0f000, #10d0f085 44%, #10d0f085 56%, #10d0f000);
+}
+.connectlistbutton_02:hover:not(:active)::after { left: 4px; width: 34px; }
+.connectlistbutton_03:hover:not(:active)::after { left: 4px; width: 22px; }
+.connectlistbutton_04:hover:not(:active)::after { left: 4px; width: 34px; }
+
+/* The same titles of the friends */
+
+/* The head's shadow on the list (the last row) is one gradient along all four */
+.comm_connectlistbt01, .comm_connectlistbt02, .comm_connectlistbt03, .comm_connectlistbt04 {
+    background:
+        linear-gradient(to right, #2552c0 22px, #2450bc 32px, #224ab0 50px, #2047aa 66px, #1f45a6 106px 130px, #2148ad 173px, #2450bc 197px, #2552c0 209px) 0 22px/242px 1px no-repeat,
+        linear-gradient(#0f428b 1px, #67b2f2 1px 2px, #2791ec 2px 3px, #2888ef 3px 5px, #278fed 19px, #268ee8 20px);
+}
+.comm_connectlistbt02 { background-position: -106px 22px, 0 0; }
+.comm_connectlistbt03 { background-position: -146px 22px, 0 0; }
+.comm_connectlistbt04 {
+    background:
+        linear-gradient(to right, #295cc5 1px, #1a4aa8 1px 2px, #1a4ead 2px 3px, #1a50b0 3px 17px, #1a4ead 17px 18px, #1a4aa8 18px 19px, #295cc5 19px) 48px 22px/20px 1px no-repeat,
+        linear-gradient(to right, #2148ad 0, #2450bc 24px, #2552c0 36px) 0 22px/100% 1px no-repeat,
+        linear-gradient(#0f428b 1px, #67b2f2 1px 2px, #2791ec 2px 3px, #2888ef 3px 5px, #278fed 19px, #268ee8 20px);
+}
+
+/* The panel's right edge */
+.comm_connectlistbt04::before { right: 0; top: 0; width: 1px; height: 23px; background: #0f428b; }
+.comm_connectlistbt01::before {
+    left: 0; top: 1px; width: 1px; height: 21px; background: #0f428b; box-shadow: 1px 2px #419eef;
+}
+.comm_connectlistbt01 .col, .comm_connectlistbt02 .col, .comm_connectlistbt03 .col,
+.comm_connectlistbt04 .col { color: #0a2985;
+}
+.comm_connectlistbt01:hover:not(:active) .col, .comm_connectlistbt02:hover:not(:active) .col,
+.comm_connectlistbt03:hover:not(:active) .col, .comm_connectlistbt04:hover:not(:active) .col {
+    color: #ffffff;
+}
+.comm_connectlistbt01:hover:not(:active)::after, .comm_connectlistbt02:hover:not(:active)::after,
+.comm_connectlistbt03:hover:not(:active)::after, .comm_connectlistbt04:hover:not(:active)::after {
+    left: 15px; top: 5px; width: 65px; height: 14px;
+    background: linear-gradient(to right, #40e0ff00, #40e0ff90 40%, #40e0ff90 60%, #40e0ff00);
+}
+.comm_connectlistbt02:hover:not(:active)::after { left: 4px; width: 34px; }
+.comm_connectlistbt03:hover:not(:active)::after { left: 4px; width: 22px; }
+.comm_connectlistbt04:hover:not(:active)::after { left: 4px; width: 35px; }
+
+/* A row of the list */
+
+/* 숨기기, 채팅: hide, chat */
+.btnhide, .btnchat {
+    border: 1px solid #002a6880; border-radius: 5px;
+    box-shadow: inset 1px 0 #0effff29, inset -1px 0 #0effff29;
+    background:
+        linear-gradient(#389fe6 1px, #2c75b6 1.5px, #206ca6 2.5px, #1e6da8 3.5px, #1674ba 6.5px, #1377c2 7.5px, #048bf3 13.5px, #028ef9 14.5px, #0090fe 15.5px, #0090ff 19px, #00a3ff 19px) padding-box;
+}
+
+/* The chat button has no lower rim, except under the mouse */
+.btnchat { border-bottom-color: #0000; }
+.btnchat:hover:not(:active) { border-bottom-color: #002a6880; }
+.btnhide:hover:not(:active), .btnchat:hover:not(:active) {
+    background:
+        linear-gradient(#4daff3 1px, #3786cb 1.5px, #267bbb 2.5px, #247bbd 3.5px, #1c82cf 7.5px, #1b85d6 8.5px, #1493f4 13.5px, #1395f9 14.5px, #1297fd 16.5px, #1297fd 19px, #12a9fd 19px) padding-box;
+}
+.btnhide:active, .btnchat:active {
+    background:
+        linear-gradient(#389fe6 1px, #2b77ba 1.5px, #206ca5 2.5px, #1f6ca5 3.5px, #186caa 7.5px, #166cac 8.5px, #0d70bc 14.5px, #0c70be 19px, #0c89c9 19px) padding-box;
+}
+.btnhide:disabled, .btnchat:disabled {
+    background: linear-gradient(#226ee8 1px, #225ee5 1px 19px, #226ee8 19px) padding-box;
+}
+.btnhide span, .btnchat span { color: #b8d4ff;
+}
+.btnhide:active span, .btnchat:active span { translate: 0 1px; }
+.btnhide:disabled span, .btnchat:disabled span { color: #4f9bf8; }
+
+/* 호칭, 엠블럼, 미션: my title, emblem, mission */
+.btnmyinfoname, .btnmyinfoemblem, .btnmyinfomission {
+    border: 1px solid #17385c4d; border-radius: 1px;
+}
+.btnmyinfoname::before, .btnmyinfoemblem::before, .btnmyinfomission::before {
+    inset: 0; border-radius: 2px;
+    background: linear-gradient(#1dbaedca 9px, #00a2dbca 9px, #06aae5ca);
+}
+.btnmyinfoname:hover:not(:active)::before, .btnmyinfoemblem:hover:not(:active)::before,
+.btnmyinfomission:hover:not(:active)::before {
+    background: linear-gradient(#1ee1feca 9px, #01c9ecca 9px, #07d1f6ca);
+}
+.btnmyinfoname:disabled::before, .btnmyinfoemblem:disabled::before,
+.btnmyinfomission:disabled::before {
+    background: linear-gradient(#1d6795ca 9px, #004e82ca 9px, #06578cca);
+}
+.btnmyinfoname span, .btnmyinfoemblem span, .btnmyinfomission span { color: #ffffff;
+}
+.btnmyinfoname:disabled span, .btnmyinfoemblem:disabled span, .btnmyinfomission:disabled span {
+    color: #6a90ac;
+}
+
+/* 내정보 더보기: more about me, a line of pixel letters, a bar and an arrow */
+.btnmoreinfo span { color: #c5d700; }
+.btnmoreinfo .bar { scale: none; }
+.btnmoreinfo:hover:not(:active) span { color: #dfff48; }
+.btnmoreinfo:disabled span { color: #c5d70066; }
+.btnmoreinfo .bar { width: 1px; height: 10px; background: currentColor; }
+
+/* My experience bar */
+
+/* A yellow cross: where a friend is; soft shadow around, light ends */
+
+/* The arm across, fading into the upright one */
+
+/* 접속자, 길드, 친구: the three lists; dark while another one is shown */
+.btnconnectmember, .btnguild, .btnfriend { background: #3065dc; }
+.btnconnectmember::before, .btnguild::before, .btnfriend::before {
+    inset: 0; border: 1px solid #0f428b; border-radius: 4px;
+    box-shadow: inset 0 1px #ffffff26, inset 1px 1px #ffffff21;
+    background:
+        linear-gradient(#396ee4 1.5px, #3165d8 10.5px, #3063d6 11.5px, #2758c7 21.5px, #2658c6 22.5px);
+}
+.btnconnectmember:hover:not(:active)::before, .btnguild:hover:not(:active)::before,
+.btnfriend:hover:not(:active)::before {
+    background: linear-gradient(#469de8 1.5px, #3891dc 11.5px, #368fda 12.5px, #2982ce 22.5px);
+}
+.btnconnectmember.checked::before, .btnguild.checked::before, .btnfriend.checked::before,
+.btnconnectmember.checked:hover:not(:active)::before, .btnguild.checked:hover:not(:active)::before,
+.btnfriend.checked:hover:not(:active)::before {
+    background: linear-gradient(#3793e0 1.5px, #469de7 11.5px, #489ee8 12.5px, #56a9ef 22.5px);
+}
+.btnconnectmember span, .btnguild span, .btnfriend span { color: #e8eaf9;
+}
+.btnconnectmember:disabled span, .btnguild:disabled span, .btnfriend:disabled span {
+    color: #7b9bdc;
+}
+.btnconnectmember.checked span, .btnguild.checked span, .btnfriend.checked span {
+    color: #0a2985;
+}
+.btnconnectmember.checked:disabled span, .btnguild.checked:disabled span,
+.btnfriend.checked:disabled span {
+    color: #1478c0;
+}
+
+/* Their arrows: to the right, down when chosen */
+
+/* The orange "new" mark of friends */
+
+/* 온라인, 오프라인, 귓말거부: tabs of the friends' list, on the head line of the list; under the mouse
+   they stand up, pressed they sink */
+.comm_tap_online, .comm_tap_offline, .comm_tap_cut {
+    background: linear-gradient(#3065dc 19px, #0f428b 19px 20px, #67b2f2 20px);
+}
+.comm_tap_online::before, .comm_tap_offline::before, .comm_tap_cut::before {
+    top: 1px; bottom: 2px; left: 0; right: 0; border: 1px solid #06449d; border-bottom: 0;
+    border-radius: 6px 6px 0 0; box-shadow: inset 1px 0 #dee7fb4d, inset -1px 0 #dee7fb4d;
+    background:
+        linear-gradient(#6c98fc 1px, #3b76fb 1.5px, #316cef 14.5px, #2f68eb 15.5px, #2c65e7 16.5px);
+}
+.comm_tap_online:hover:not(:active)::before, .comm_tap_offline:hover:not(:active)::before,
+.comm_tap_cut:hover:not(:active)::before {
+    top: 0;
+}
+
+/* Only 온라인 sinks when pressed, with the line below it */
+.comm_tap_online:active { background: linear-gradient(#3065dc 20px, #0f428b 20px); }
+.comm_tap_online:active::before { top: 2px; bottom: 1px; }
+.comm_tap_online.checked, .comm_tap_offline.checked, .comm_tap_cut.checked { background: #3065dc; }
+.comm_tap_online.checked::before, .comm_tap_offline.checked::before, .comm_tap_cut.checked::before,
+.comm_tap_online.checked:hover:not(:active)::before,
+.comm_tap_offline.checked:hover:not(:active)::before,
+.comm_tap_cut.checked:hover:not(:active)::before {
+    top: 0; bottom: 0; border-color: #0f428b;
+    box-shadow: inset 0 1px #ffffff47, inset 1px 0 #ffffff24, inset -1px 0 #ffffff24;
+    background: linear-gradient(#3793e0 1.5px, #55a8ee 18.5px);
+}
+.comm_tap_online span, .comm_tap_offline span, .comm_tap_cut span { color: #c2e69b;
+}
+.comm_tap_online:hover:not(:active) span, .comm_tap_offline:hover:not(:active) span,
+.comm_tap_cut:hover:not(:active) span {
+    translate: 0 -1px;
+}
+.comm_tap_online:active span { translate: 0 1px; }
+.comm_tap_online:disabled span, .comm_tap_offline:disabled span, .comm_tap_cut:disabled span {
+    color: #2456c6;
+}
+.comm_tap_online.checked span, .comm_tap_offline.checked span, .comm_tap_cut.checked span,
+.comm_tap_online.checked:hover:not(:active) span, .comm_tap_offline.checked:hover:not(:active) span,
+.comm_tap_cut.checked:hover:not(:active) span {
+    color: #ffffff; translate: none;
+}
+
+/* 도움말, 귓말설정, 친구추가: the buttons on the foot of the friends' list; a sunken blue box under the
+   mouse, with a light rim */
+.comm_underbtn_help, .comm_underbtn_whisper, .comm_underbtn_add {
+    border: 1px solid #0000; background: linear-gradient(#3770f0 6px, #2966ef 6px) border-box;
+}
+.comm_underbtn_help:hover:not(:active)::before, .comm_underbtn_whisper:hover:not(:active)::before,
+.comm_underbtn_add:hover:not(:active)::before {
+    inset: -1px; border: 1px solid #0000; border-radius: 3px;
+    background:
+        linear-gradient(#2655c1 1.5px, #2553c1, #2757c4 2.5px, #2a5bcb 4.5px, #2156cf 5.5px, #265edd 8.5px, #2b65ea 11.5px, #2e69f1 13.5px) padding-box,
+        linear-gradient(#3887f5 6px, #2e80f4 6px) border-box;
+}
+.comm_underbtn_help:active::before, .comm_underbtn_whisper:active::before,
+.comm_underbtn_add:active::before {
+    inset: -1px 0 0; border-radius: 3px;
+    background:
+        linear-gradient(#336df0 1px, #2650ae 1px 2px, #2652b3 2px 3px, #2654bd 3px 4px, #2656c2 4px 6px, #1d4fc2 6px, #2054cd 8.5px, #255fe3 11.5px, #2967f4 14px, #2966ef 14px);
+}
+.comm_underbtn_help span, .comm_underbtn_whisper span, .comm_underbtn_add span { color: #b8d4ff;
+}
+.comm_underbtn_help:hover:not(:active) span, .comm_underbtn_whisper:hover:not(:active) span,
+.comm_underbtn_add:hover:not(:active) span {
+    color: #ffffff;
+}
+.comm_underbtn_help:disabled span, .comm_underbtn_whisper:disabled span,
+.comm_underbtn_add:disabled span {
+    color: #2456c6;
+}
+
+/* 채팅서버 점검: the chat server is down; words only */
+.comm_sorry span { color: #f9ffba;
+}
+.comm_sorry .blue { color: #72cfff; }
+
+/* 친구 없음: how to add a friend and how to whisper */
+.comm_nofriend span { color: #a2bdff; }
+.comm_nofriend .yellow { color: #ecff81; }
+.comm_nofriend .strong { color: #ecff81; }
+.comm_nofriend .big { color: #c4ff5d;
+}
+.comm_nofriend .more { color: #c4ff5d;
+}
+.comm_nofriend .head { color: #0a2985;
+}
+
+/* The scroll bar: parts 0-3 button up, 4-7 the empty track, 8-11 the thumb, 12-15 button down,
+   each in four states */
+
+/* Its arrow: a soft shadow below, the shape above */
+
+/* The thumb: light upper edge, gloss down to the middle */

@@ -1,0 +1,21 @@
+/* Touch play has no visible controls: the whole screen is one multi-touch pad.
+   The active classes are added only while touch controls are shown during a game. */
+html.tet4-touch-active,
+body.tet4-touch-active {
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+}
+body.tet4-touch-active,
+body.tet4-touch-active *:not(input):not(textarea) {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -webkit-touch-callout: none !important;
+    -webkit-user-drag: none !important;
+}
+body.tet4-touch-active ::selection { background: transparent; }
+body.tet4-touch-active #game,
+body.tet4-touch-active #game *:not(input):not(textarea):not(select):not(dialog):not(.room-range) {
+    touch-action: none;
+    overscroll-behavior: none;
+}

@@ -1,0 +1,200 @@
+/* 대기실 아래 버튼: the raised blue buttons under the room */
+.tet_underbtn_invite, .tet_underbtn_map, .tet_underbtn_out, .tet_underbtn_spectator, .tet_underbtn_stop, .tet_underbtn_outreservation, .tet_underbtn_outreservation_delete { box-shadow: inset 0 0 0 1px #ffffff33; border-radius: 5px; }
+.tet_underbtn_invite::before, .tet_underbtn_map::before, .tet_underbtn_out::before, .tet_underbtn_spectator::before, .tet_underbtn_stop::before, .tet_underbtn_outreservation::before, .tet_underbtn_outreservation_delete::before { inset: 1px; border-radius: 3.5px; background: #00117833; }
+.tet_underbtn_invite::after, .tet_underbtn_map::after, .tet_underbtn_out::after, .tet_underbtn_spectator::after, .tet_underbtn_stop::after, .tet_underbtn_outreservation::after, .tet_underbtn_outreservation_delete::after { inset: 3px; border: 1.5px solid #021461; border-radius: 3.5px; box-shadow: inset 0 0 0 1px #f6f9ff48, inset 0 0 0 1px #0c4bf02c;
+  background: linear-gradient(#205ae9 2.5px, #235ce8 3px, #4677e0 12.5px, #0d4adb 13.5px, #316ded 23.5px) padding-box; }
+.tet_underbtn_invite:disabled::after, .tet_underbtn_map:disabled::after, .tet_underbtn_out:disabled::after, .tet_underbtn_spectator:disabled::after, .tet_underbtn_stop:disabled::after, .tet_underbtn_outreservation:disabled::after, .tet_underbtn_outreservation_delete:disabled::after { background: linear-gradient(#0864a6 1.5px, #1165b7 2.5px, #458bbe 12.5px, #0664a7 13px, #2f7eb6 24px) padding-box; }
+.tet_underbtn_invite:hover::after, .tet_underbtn_map:hover::after, .tet_underbtn_out:hover::after, .tet_underbtn_spectator:hover::after, .tet_underbtn_stop:hover::after, .tet_underbtn_outreservation:hover::after, .tet_underbtn_outreservation_delete:hover::after { background: linear-gradient(#5a40f8 2px, #574cf8 13.5px, #472ef7 13px, #4349f5 17px, #3769f0 23px) padding-box; }
+.tet_underbtn_invite:hover:not(:active)::after, .tet_underbtn_map:hover:not(:active)::after, .tet_underbtn_out:hover:not(:active)::after, .tet_underbtn_spectator:hover:not(:active)::after, .tet_underbtn_stop:hover:not(:active)::after, .tet_underbtn_outreservation:hover:not(:active)::after, .tet_underbtn_outreservation_delete:hover:not(:active)::after { translate: 0 -1px; }
+.tet_underbtn_invite span, .tet_underbtn_map span, .tet_underbtn_out span, .tet_underbtn_spectator span, .tet_underbtn_stop span, .tet_underbtn_outreservation span, .tet_underbtn_outreservation_delete span { color: #e8eaf9; }
+.tet_underbtn_invite:disabled span, .tet_underbtn_map:disabled span, .tet_underbtn_out:disabled span, .tet_underbtn_spectator:disabled span, .tet_underbtn_stop:disabled span, .tet_underbtn_outreservation:disabled span, .tet_underbtn_outreservation_delete:disabled span { color: #7b9bdc; }
+.tet_underbtn_invite:hover span, .tet_underbtn_map:hover span, .tet_underbtn_out:hover span, .tet_underbtn_spectator:hover span, .tet_underbtn_stop:hover span, .tet_underbtn_outreservation:hover span, .tet_underbtn_outreservation_delete:hover span { color: #dfff48; }
+.tet_underbtn_invite:hover:not(:active) span, .tet_underbtn_map:hover:not(:active) span, .tet_underbtn_out:hover:not(:active) span, .tet_underbtn_spectator:hover:not(:active) span, .tet_underbtn_stop:hover:not(:active) span, .tet_underbtn_outreservation:hover:not(:active) span, .tet_underbtn_outreservation_delete:hover:not(:active) span { translate: 0 -1px; }
+
+/* 게임시작, 혼자연습: the big buttons in a silver frame */
+.btn_start, .btn_self, .sg_btn_start { box-shadow: inset 0 0 0 2px #9fa09f59; border-radius: 8px; }
+.btn_start::before, .btn_self::before, .sg_btn_start::before { inset: 2px; border-radius: 6px; background: #13161f59; }
+.btn_start::after, .btn_self::after, .sg_btn_start::after { left: 6px; top: 5px; width: 135px; height: 49.5px; border: 1.5px solid #000000; border-radius: 7px;
+  box-shadow: inset 0 0 0 1px #dededd; background: linear-gradient(#b4b4b8 1px, #bebeb9 4px, #bcbcc0 45.5px, #b9b9b2 49px); }
+.r1-face { left: 13px; top: 11px; width: 122px; height: 38px; border: 1px solid #5b7b85; border-radius: 5px; z-index: -1;
+  background: linear-gradient(#299bc5 22px, #2da1c9 22px, #37b0d4 31px, #43c1e1 38px); }
+.r1-face::before { content: ""; position: absolute; left: 2px; right: 2px; top: 2px; height: 20px; border-radius: 4px; background: #ffffff33; }
+.btn_start:disabled .r1-face, .sg_btn_start:disabled .r1-face { border-color: #777; background: #a2a4a6; }
+.btn_start:hover .r1-face, .btn_self:hover .r1-face, .sg_btn_start:hover .r1-face { background: linear-gradient(#41abd2 22px, #44add2 22px, #4eb3d3 31px, #5cbbd4 38px); }
+.btn_start:active span, .btn_self:active span, .sg_btn_start:active span { translate: 0 1px; }
+.btn_self .r1-face { background: linear-gradient(#2b5dbc 22px, #2959bb 22px, #5383c6 37.5px); }
+.btn_start span.r1-go, .btn_self span.r1-go, .sg_btn_start span.r1-go { color: #fcd265; }
+.btn_start span.r1-key, .sg_btn_start span.r1-key { color: #d0d6cb; }
+.btn_start:disabled span, .btn_self:disabled span, .sg_btn_start:disabled span { color: #e8eaf9; }
+.btn_start::before, .btn_self::before, .sg_btn_start::before { z-index: -3; }
+.btn_start::after, .btn_self::after, .sg_btn_start::after { z-index: -2; }
+.btn_self:disabled .r1-face { border-color: #777; background: #a2a4a6; }
+.btn_self:hover:not(:disabled) .r1-face { background: linear-gradient(#468fd2 22px, #4a92d3 22px, #8cc4d8 38px); }
+
+/* 팀 고르기: team letters, a sunk box under the mouse */
+.tet_btn_personal:hover { background: #04265e33; box-shadow: inset 0 0 0 1px #d8f4f48c, inset 0 0 4px #031c4650; }
+.tet_btn_personal:active { box-shadow: inset 0 0 0 1px #ffffff30, inset 0 0 4px #031c4650; }
+.tet_btn_personal span { color: #4be4ff; }
+.tet_btn_personal:disabled span { color: #389fcc; }
+.tet_btn_personal:hover span { color: #4be4ff; }
+
+/* 창의 탭: the blue tabs of a window, with a light left edge and a dark right one */
+.tap_keysetting, .tap_map, .tap_myinfor, .tap_option {
+    background:
+        linear-gradient(#0000 0 1px, #102d7a 1px 2px, #6185be 2px 3px, #4e75bc 3px 14px, #3f69b7 14px 29px, #4d75bb 29px 30px, #153580 30px 31px, #2d549f 31px) right 1px top / 1px 32px no-repeat,
+        linear-gradient(#0000 0 1px, #102c7a 1px 2px, #547abd 2px 3px, #3c66b9 3px 13px, #2a56ae 13px 14px, #2b59b3 14px 29px, #3f6ab8 29px 30px, #153580 30px 31px, #2b509b 31px);
+}
+.tap_keysetting::before, .tap_map::before, .tap_myinfor::before, .tap_option::before {
+    left: 0; top: 0; width: 1px; height: 31px;
+    background: linear-gradient(#0000 0 1px, #102d79 1px 2px, #6496c8 2px 3px, #558ac7 3px 13px, #487ebf 13px 14px, #487fc0 14px 17px, #4980c3 17px 29px, #548ac5 29px 30px, #153580 30px 31px);
+}
+.tap_keysetting::after, .tap_map::after, .tap_myinfor::after, .tap_option::after {
+    right: 0; top: 0; width: 1px; height: 31px;
+    background: linear-gradient(#0000 0 1px, #12307b 1px 2px, #1f3d86 2px 3px, #183885 3px 4px, #183785 4px 13px, #193886 13px 17px, #193989 17px 29px, #1a3c8b 29px 30px, #173984 30px 31px);
+}
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option):disabled {
+    background:
+        linear-gradient(#0000 0 1px, #14327c 1px 2px, #4769aa 2px 3px, #3b5ea9 3px 14px, #2a50a3 14px 29px, #2e55a5 29px 30px, #153580 30px 31px, #2d549f 31px) right 1px top / 1px 32px no-repeat,
+        linear-gradient(#0000 0 1px, #14317c 1px 2px, #4365a9 2px 3px, #355aa8 3px 13px, #234a9c 13px 14px, #244ca1 14px 29px, #2a51a3 29px 30px, #153580 30px 31px, #2b509b 31px);
+}
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option):disabled::before {
+    background: linear-gradient(#0000 0 1px, #14327b 1px 2px, #4f80b8 2px 3px, #4577b8 3px 13px, #376aaf 13px 14px, #386bb0 14px 17px, #386cb2 17px 29px, #3c70b4 29px 30px, #153580 30px 31px);
+}
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option):disabled::after {
+    background: linear-gradient(#0000 0 1px, #14337c 1px 2px, #24458d 2px 3px, #1d3f8c 3px 13px, #1e3f8d 13px 17px, #1e408f 17px 29px, #1e4391 29px 30px, #173984 30px 31px);
+}
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option):hover:not(:active) {
+    background:
+        linear-gradient(#102d7a 0 1px, #6185be 1px 2px, #4e75bc 2px 12px, #3e67b3 12px 13px, #3f69b7 13px 29px, #4d75bb 29px 30px, #153580 30px 31px, #2d549f 31px) right 1px top / 1px 32px no-repeat,
+        linear-gradient(#102c7a 0 1px, #547abd 1px 2px, #3c66b9 2px 12px, #2a56ae 12px 13px, #2b59b3 13px 29px, #3f6ab8 29px 30px, #153580 30px 31px, #2b509b 31px);
+}
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option):hover:not(:active)::before {
+    background: linear-gradient(#102d79 0 1px, #6496c8 1px 2px, #558ac7 2px 12px, #487ebf 12px 13px, #487fc0 13px 16px, #4980c3 16px 28px, #548ac5 28px 29px, #153580 29px 30px);
+}
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option):hover:not(:active)::after {
+    background: linear-gradient(#12307b 0 1px, #1f3d86 1px 2px, #183885 2px 3px, #183785 3px 4px, #183784 4px 12px, #193886 12px 16px, #193989 16px 29px, #1a3c8b 29px 30px, #173984 30px 31px);
+}
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option).checked,
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option).checked:is(:hover, :disabled, :active) {
+    background: linear-gradient(#0000 0 1px, #15337d 1px 2px, #3c5da2 2px 3px, #3255a2 3px 13px, #204495 13px 14px, #204596 14px 15px, #214598 15px 16px, #214699 16px 17px, #21469a 17px 24px, #21469b 24px 27px, #21479b 27px 31px, #21479c 31px);
+}
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option).checked::before,
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option).checked:is(:hover, :disabled, :active)::before {
+    background: linear-gradient(#0000 0 1px, #15347c 1px 2px, #4676b1 2px 3px, #3e70b1 3px 13px, #3062a8 13px 14px, #3163aa 14px 17px, #3164ac 17px 30px, #224b9e 30px 31px);
+}
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option).checked::after,
+:is(.tap_keysetting, .tap_map, .tap_myinfor, .tap_option).checked:is(:hover, :disabled, :active)::after {
+    background: linear-gradient(#0000 0 1px, #15347d 1px 2px, #26498f 2px 3px, #1e418e 3px 13px, #1f418f 13px 17px, #1f4291 17px 29px, #204695 29px 30px, #21479c 30px 31px);
+}
+.tap_keysetting span, .tap_map span, .tap_myinfor span, .tap_option span { color: #ffffff; }
+.tap_keysetting:disabled span, .tap_map:disabled span, .tap_myinfor:disabled span, .tap_option:disabled span { color: #1d4484; }
+.tap_keysetting:hover:not(:active) span, .tap_map:hover:not(:active) span, .tap_myinfor:hover:not(:active) span, .tap_option:hover:not(:active) span { translate: 0 -1px; }
+.tap_keysetting.checked:hover span, .tap_map.checked:hover span, .tap_myinfor.checked:hover span, .tap_option.checked:hover span { translate: none; }
+.tap_keysetting.checked:disabled span, .tap_map.checked:disabled span, .tap_myinfor.checked:disabled span, .tap_option.checked:disabled span { color: #ffffff; }
+
+/* 팁 tab: dark outer edges and a light line just inside them */
+.tap_tip {
+    background:
+        linear-gradient(#0000 0 1px, #122f78 1px 2px, #1f3d84 2px 3px, #183781 3px 13px, #183883 13px 14px, #193986 14px 29px, #183986 29px 30px, #173983 30px 31px) right top / 1px 32px no-repeat,
+        linear-gradient(#0000 0 1px, #102d77 1px 2px, #6184bd 2px 3px, #4e75ba 3px 13px, #3e66b0 13px 14px, #3f69b5 14px 29px, #4d75b7 29px 30px, #153580 30px 31px, #2d549e 31px) right 1px top / 1px 32px no-repeat,
+        linear-gradient(#0000 0 1px, #102c77 1px 2px, #5479ba 2px 3px, #3b66b7 3px 13px, #2956ab 13px 14px, #2a58ae 14px 17px, #2a59b1 17px 29px, #3e69b5 29px 30px, #153580 30px 31px, #2b509b 31px);
+}
+.tap_tip::before {
+    left: 0; top: 0; width: 1px; height: 32px;
+    background: linear-gradient(#0000 0 1px, #123074 1px 2px, #102c74 2px 30px, #112e73 30px 31px, #143273 31px);
+}
+.tap_tip::after {
+    right: auto; left: 1px; top: 0; width: 1px; height: 32px;
+    background: linear-gradient(#0000 0 1px, #102c73 1px 2px, #6688ba 2px 3px, #5478b7 3px 13px, #446bae 13px 14px, #456db1 14px 29px, #547ab4 29px 30px, #15347c 30px 31px, #2d549b 31px);
+}
+.tap_tip:disabled {
+    background:
+        linear-gradient(#0000 0 1px, #143279 1px 2px, #244589 2px 3px, #1d3e87 3px 13px, #1d3f89 13px 14px, #1d408c 14px 29px, #1d408c 29px 30px, #173983 30px 31px, #2b509b 31px) right top / 1px 32px no-repeat,
+        linear-gradient(#0000 0 1px, #143178 1px 2px, #4768a7 2px 3px, #3b5da7 3px 13px, #294e9b 13px 14px, #2950a0 14px 29px, #2d54a0 29px 30px, #153580 30px 31px, #2d549e 31px) right 1px top / 1px 32px no-repeat,
+        linear-gradient(#0000 0 1px, #143078 1px 2px, #4364a7 2px 3px, #345aa6 3px 13px, #224a99 13px 14px, #234b9b 14px 17px, #234c9e 17px 29px, #2950a0 29px 30px, #153580 30px 31px, #2b509b 31px);
+}
+.tap_tip:disabled::before { background: linear-gradient(#0000 0 1px, #143375 1px 2px, #133075 2px 30px, #133275 30px 31px, #143375 31px); }
+.tap_tip:disabled::after { background: linear-gradient(#0000 0 1px, #133074 1px 2px, #4d6ca3 2px 3px, #4363a2 3px 13px, #325597 13px 14px, #33569a 14px 29px, #375b9b 29px 30px, #15347c 30px 31px, #2d549b 31px); }
+.tap_tip:hover:not(:active) {
+    background:
+        linear-gradient(#122f78 0 1px, #1f3d84 1px 2px, #183781 2px 12px, #183883 12px 13px, #193986 13px 29px, #183986 29px 30px, #173983 30px 31px, #2b509b 31px) right top / 1px 32px no-repeat,
+        linear-gradient(#102d77 0 1px, #6184bd 1px 2px, #4e75ba 2px 12px, #3e66b0 12px 13px, #3f69b5 13px 29px, #4d75b7 29px 30px, #153580 30px 31px, #2d549e 31px) right 1px top / 1px 32px no-repeat,
+        linear-gradient(#102c77 0 1px, #5479ba 1px 2px, #3b65b7 2px 12px, #2956ab 12px 13px, #2a58ae 13px 16px, #2a59b1 16px 29px, #3e69b5 29px 30px, #153580 30px 31px, #2b509b 31px);
+}
+.tap_tip:hover:not(:active)::before { background: linear-gradient(#123074 0 1px, #102c74 1px 30px, #112e73 30px 31px, #143273 31px); }
+.tap_tip:hover:not(:active)::after { background: linear-gradient(#102c73 0 1px, #6688ba 1px 2px, #5478b7 2px 12px, #446bae 12px 13px, #456db1 13px 29px, #547ab4 29px 30px, #15347c 30px 31px, #2d549b 31px); }
+.tap_tip.checked, .tap_tip.checked:is(:hover, :disabled, :active) {
+    background:
+        linear-gradient(#0000 0 1px, #15337a 1px 2px, #26488c 2px 3px, #1e4089 3px 13px, #1e418a 13px 14px, #1f428e 14px 30px, #204697 30px 31px, #204698 31px) right top / 1px 32px no-repeat,
+        linear-gradient(#0000 0 1px, #153379 1px 2px, #3c5c9e 2px 3px, #32559e 3px 13px, #204492 13px 14px, #204697 14px 31px, #204698 31px) right 1px top / 1px 32px no-repeat,
+        linear-gradient(#0000 0 1px, #153279 1px 2px, #3c5c9e 2px 3px, #31549e 3px 13px, #1f4491 13px 14px, #204593 14px 17px, #204696 17px 31px, #204698 31px);
+}
+.tap_tip.checked::before, .tap_tip.checked:is(:hover, :disabled, :active)::before { background: linear-gradient(#0000 0 1px, #153475 1px 2px, #143275 2px 30px, #143376 30px 31px, #143376 31px); }
+.tap_tip.checked::after, .tap_tip.checked:is(:hover, :disabled, :active)::after { background: linear-gradient(#0000 0 1px, #143274 1px 2px, #43619a 2px 3px, #3c5b9a 3px 13px, #2a4c8f 13px 14px, #2b4d91 14px 29px, #2b4e91 29px 30px, #2b4e92 30px 31px); }
+.tap_tip span { color: #ffffff; }
+.tap_tip:disabled span { color: #1d4484; }
+.tap_tip:hover:not(:active) span { translate: 0 -1px; }
+.tap_tip.checked:hover span { translate: none; }
+.tap_tip.checked:disabled span { color: #ffffff; }
+
+/* 창 단추: the pale window buttons */
+.btnaccuse { box-shadow: inset 1px 0 #00000126, inset -1px 0 #00000126; }
+.btnaccuse::before { inset: 0 1px; border-radius: 3px; background: linear-gradient(#00000126 1px, #c2cde464 1px 2px, #91a6d356 2px 3px, #879ecf53 3px 13px, #8ca6d653 17px, #8da7d853 20px, #00000126 20px); }
+.btnaccuse:hover:not(:active)::before { background: linear-gradient(#00000126 1px, #c5d1f06f 1px 2px, #9fb3e867 2px 3px, #97ade765 3px 13px, #99b1eb65 18px, #98b1e964 20px, #00000126 20px); }
+.btnaccuse:disabled { opacity: .4; }
+.btnaccuse span { color: #7b9bdc; }
+.btnaccuse:hover span { color: #a2bdff; }
+.btnaccuse:active span { translate: 0 1px; }
+/* TP, 해피큐브: the dark ones */
+.btnquehc { box-shadow: inset 1px 0 #01123855, inset -1px 0 #01123855; }
+.btnquehc::before { inset: 0 1px; border-radius: 3px; background: linear-gradient(#01123855 1px, #367c933b 1px 2px, #213d392a 2px 3px, #1f332c29 3px 13px, #304f4529 17px, #3a655d2a 19px, #4795a83b 19px 20px, #01123855 20px); }
+.btnquehc:hover::before { background: linear-gradient(#01123864 1px, #1a455759 1px 2px, #060c0d54 2px 3px, #04070654 3px 13px, #080d0b54 18px, #1d4b5c59 19px 20px, #01123864 20px); }
+.btnquehc span { color: #7b9bdc; }
+.btnquehc:disabled span { color: #6a90ac; }
+.btnquehc:active span { translate: 0 1px; }
+/* 위의 작은 단추: icon and words on nothing, a box under the mouse */
+:is(.tet_topbtn_alarm, .tet_topbtn_capture, .tet_topbtn_option):hover:not(:active)::before,
+:is(.tet_topbtn_alarm, .tet_topbtn_capture, .tet_topbtn_option):active::before {
+    inset: 0 1px 1px 0; border: 1px solid; border-image: linear-gradient(#78c4f070, #65a6cb16 90%, #0000) 1;
+    background: radial-gradient(closest-side, #00000038, #0000000a);
+}
+:is(.tet_topbtn_alarm, .tet_topbtn_capture, .tet_topbtn_option):active::before { translate: 1px 1px; }
+.drawn.tet_topbtn_alarm:hover:not(:active)::before, .drawn.tet_topbtn_alarm:active::before { border-image: linear-gradient(#78c4f04b, #65a6cb16 92%, #0000) 1; background: radial-gradient(closest-side, #00000022, #00000009); }
+.tet_topbtn_alarm span, .tet_topbtn_capture span, .tet_topbtn_option span { color: #4f9bf8; }
+.tet_topbtn_alarm:hover span, .tet_topbtn_capture:hover span, .tet_topbtn_option:hover span { color: #ffffff; }
+.tet_topbtn_alarm:disabled span, .tet_topbtn_capture:disabled span, .tet_topbtn_option:disabled span { color: #1d4484; }
+.tet_topbtn_alarm:active span, .tet_topbtn_capture:active span, .tet_topbtn_option:active span { translate: 1px 1px; }
+/* 신호: signs drawn in the colour of their words */
+span.r1-cross { width: 11px; height: 11px; background: currentColor; clip-path: polygon(0 18%, 18% 0, 50% 31%, 82% 0, 100% 18%, 69% 50%, 100% 82%, 82% 100%, 50% 69%, 18% 100%, 0 82%, 31% 50%); }
+span.r1-bar { width: 11px; height: 2.5px; background: currentColor; }
+span.r1-box { width: 11px; height: 11px; box-sizing: border-box; border: solid currentColor; border-width: 3px 2px 2px; }
+span.r1-two { width: 10px; height: 10px; }
+span.r1-two::before, span.r1-two::after { content: ""; position: absolute; width: 4px; height: 3px; border: solid currentColor; border-width: 2px 1px 1px; }
+span.r1-two::before { left: 4px; top: 0; }
+span.r1-two::after { left: 0; top: 4px; }
+span.r1-help { width: 12px; height: 13px; border-radius: 2px; background: #14285c; text-align: center; color: #7b9bdc; }
+
+/* 닫기 x: the little close boxes */
+
+/* 팁 넘기기: green arrows on a blue square */
+
+/* 맵 넘기기: big blue arrows with a green heart */
+
+/* 초대하기: invite, glossy blue */
+.btn_invite { border-radius: 5px; background: linear-gradient(#152556cc 1px, #044e9acc 1px 2px, #4186cdd6 2px, #3f82c8d7 6px, #366ca9de 13px, #396090e0 16px, #0c4a91d7 16px, #0467bbcf 20px, #01a1e7cc 27px, #0089c1cc 28px 29px, #152556cc 29px); box-shadow: inset 1px 0 #152556cc, inset -1px 0 #152556cc, inset 2px 0 #044e9a99, inset -2px 0 #044e9a99; }
+.btn_invite:hover:not(:active) { background: linear-gradient(#152556cc 1px, #0b75c6cc 1px 2px, #47aaf6d6 2px, #43a2edd8 7px, #3b87cbde 13px, #3d79aee0 16px, #136db9d7 16px, #138fe5cf 20px, #29bcfccc 27px, #249ecfcc 28px 29px, #152556cc 29px); }
+.btn_invite:disabled { background: linear-gradient(#152556cc 1px, #093b8ecc 1px 2px, #0b49afcc 2px 28px, #093b8dcc 28px 29px, #152556cc 29px); }
+.btn_invite span { color: #ffffff; }
+.btn_invite:active span { translate: 0 1px; }
+
+/* 닉네임바꾸기: change the nickname, yellow under the mouse */
+.btn_nick_option { border-radius: 3px; background: linear-gradient(#002a58 1px, #80cefb 1px 2px, #537ab3 2px, #4474ad 8px, #4979a9 9px, #054793 10px, #0754a4 13px, #025dae 18px, #247fc1 19px 20px, #002a58 20px); box-shadow: inset 1px 0 #002a58, inset -1px 0 #002a58, inset 2px 0 #2c6faf, inset -2px 0 #2c6faf; }
+.btn_nick_option:disabled { background: linear-gradient(#002a58 1px, #1d3372 1px 2px, #172963 2px, #192c65 9px, #182b64 10px, #233c8a 19px, #294798 19px 20px, #002a58 20px); }
+.btn_nick_option:hover { background: linear-gradient(#002a58 1px, #e2e446 1px 2px, #a4ab73 3px, #b8ba73 9px, #768000 10px, #a4a902 13px, #d4d306 18px, #dee036 19px 20px, #002a58 20px); }
+.btn_nick_option:active { background: linear-gradient(#002a58 1px, #e2e443 1px 2px, #586601 2px, #747e00 8px, #7d8500 11px, #c4c503 16px, #dee036 19px 20px, #002a58 20px); }
+.btn_nick_option span { color: #ffffff; }
+.btn_nick_option:disabled span { color: #2464a5; }
+
+/* 길드홈: a little flag */
+.btn_invite:disabled span { color: #4a78c8; }
+.btnquehc:disabled::before { opacity: .35; }
