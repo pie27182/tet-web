@@ -13,7 +13,7 @@ export function t(text) {
     const known = ENGLISH[text] ?? ENGLISH[text.trim()];
     if (known !== undefined) return known;
     for (const [pattern, english] of PATTERNS) {
-        const values = pattern.exec(text)?.slice(1).map((value) => ENGLISH[value] ?? value);
+        const values = pattern.exec(text)?.slice(1).map(t);
         if (values) return english.replace(/%[ds]/g, () => values.shift());
     }
     if (text.includes("\n")) {

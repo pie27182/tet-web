@@ -874,8 +874,9 @@ export class Social {
         screen.show("ch_buddy_poptitle", true);
         screen.show("ch_buddy_pop_idbox", true);
         screen.show("ch_buddy_edit_id", true);
-        screen.show("ch_buddy_pop_idadd", false);
-        screen.show("ch_buddy_pop_text_notice", true);
+        screen.text("ch_buddy_pop_idadd", "아이디를 입력해 주세요.");
+        screen.show("ch_buddy_pop_idadd", true);
+        screen.show("ch_buddy_pop_text_notice", false);     // it lies where the box is
         const edit = screen.get("ch_buddy_edit_id");
         edit.value = "";
         edit.focus();
@@ -1118,11 +1119,11 @@ export class Social {
             const info = screen.items.list_basicinfo.window;
             info.clear();
             info.addLine({
-                text: `${view.title} ${view.member} ${view.ageSex}`,
+                text: `${view.title} ${view.member} ${t(view.ageSex)}`,
                 parts: [
                     { text: view.title, color: "#f26522", bold: true },
                     { text: ` ${view.member}`, color: "#555555", bold: true },
-                    { text: ` ${view.ageSex}`, color: "#555555", bold: false },
+                    { text: ` ${t(view.ageSex)}`, color: "#555555", bold: false },
                 ],
             }, 0);
         }
@@ -1131,7 +1132,7 @@ export class Social {
         screen.text("text_level", view.gradeName);
         screen.tile("image_bestlevel", view.bestGrade);
         screen.text("text_bestlevel", view.bestGradeName);
-        screen.text("text_rating", `${view.rating}(${view.gradeName})`);
+        screen.text("text_rating", `${view.rating}(${t(view.gradeName)})`);
         screen.text("text_matchrecord", view.matchRecord);
         screen.text("text_percentwin", view.percentWin);
         screen.text("text_averagespeed", view.averageSpeed);

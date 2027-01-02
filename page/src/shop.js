@@ -632,7 +632,7 @@ export class Shop {
             const list = this.club.items.withdraw_reserveresult_txt_checklist.window;
             list.clear();
             for (const line of [
-                `· 이용 상품: ${view.club?.name || action.name || ""}`,
+                `· 이용 상품: ${t(view.club?.name || action.name || "")}`,
                 `· 이용 만료일: ${view.endText || action.endText || ""}`,
                 "· 남은 기간 동안 해지 예약을 취소할 수 있습니다.",
             ]) list.add(line);
@@ -1045,7 +1045,7 @@ export class Shop {
     productLabel() {
         const { group, product, quantity } = this.state;
         const name = productName(group, product, this.meta);
-        return product.per_piece ? `${name} * ${quantity}${t("개")}` : name;
+        return product.per_piece ? `${t(name)} * ${quantity}${t("개")}` : name;
     }
 
     /** A name that the server knows is bold until it is changed. */
@@ -1077,7 +1077,7 @@ export class Shop {
         if (!["T10021", "T10022"].includes(parseProductCode(this.state.product?.code).item)) return;
         const allowed = Number(info.grade) < SUPERMAN;
         if (!allowed) this.state.receiver = null;
-        this.refuse(`※${PLAIN}${info.member}${SMALL}님께서는${PLAIN}${info.grade_name}${SMALL}${allowed
+        this.refuse(`※${PLAIN}${info.member}${SMALL}님께서는${PLAIN}${t(info.grade_name)}${SMALL}${allowed
             ? "등급으로 선물하기가 가능하지만 초인이 되기전에 사용을 하셔야 합니다." : "등급으로 선물이 불가능합니다."}`, this.nickEdit);
     }
 
@@ -1379,7 +1379,7 @@ export class Shop {
         this.screen.text("shop_myinfo_txt_mission", `${counts.done}회`);
         this.screen.text("shop_myinfo_txt_happycube", String(lobby.cubes ?? 0));
         this.screen.text("myitem_myinfo_txt_level",
-            own.grade_name ? `${own.grade_name}(${Number(own.rating) || 0})` : "");
+            own.grade_name ? `${t(own.grade_name)}(${Number(own.rating) || 0})` : "");
         this.screen.text("myitem_myinfo_txt_playertitle", title);
         this.screen.text("myitem_myinfo_txt_nickname", lobby.name || own.member || "");
         this.screen.text("myitem_myinfo_txt_hammer", String(hammerCount(inv, now)));

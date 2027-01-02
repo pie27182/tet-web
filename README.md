@@ -13,7 +13,8 @@ browser gets.
 
     git clone https://github.com/pie27182/tet-web
     git clone https://github.com/pie27182/tet-art
-    python3 tet-art/convert.py GAME_FOLDER tet-web/page [SEASON]
+    git clone https://github.com/pie27182/tet-launch
+    PYTHONPATH=tet-launch python3 tet-art/convert.py GAME_FOLDER tet-web/page [SEASON]
 
 makes `page/game/`, which Git ignores. Then [tet-gate] serves the page, and the game through it, at one address:
 
@@ -40,7 +41,7 @@ straight in the lobby. Without it the page is at `/` and has a sign-in of its ow
 | `src/play.js`, `src/rules.js`, `src/items.js`, `src/modes.js` | the player's own game |
 | `src/keys.js`, `src/keys-window.js`, `src/settings-window.js` | what each key does, and the window to change it |
 | `src/screen.js`, `src/controls.js`, `src/animation.js`, `src/board.js` | the original's layouts, animations and fields |
-| `src/english.js`, `src/words.js`, `src/draw.js`, `look/` | English, and the pictures that are drawn for it |
+| `src/english.js`, `src/words.js`, `src/draw.js`, `look/` | English, and the pictures that are drawn for it if the packs have no English one |
 
 The `…-logic.js` files have what needs no page. [ITEMS.md](ITEMS.md) has what was read of the items in the original.
 
