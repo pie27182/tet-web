@@ -583,6 +583,7 @@ export class Room {
         if (!this.members[seat]) return;
         this.members[seat].team = team;
         this.drawPlates();
+        this.drawButtons();     // only now the host may be able to start
         if (this.idle) {        // 0x577fc0: the lobby shows a room in which everybody has a team
             const teams = this.members.filter(Boolean).map((member) => member.team);
             this.alterOption(2, teams.length > 1 && teams.every(Boolean) ? "1" : "0");
@@ -2621,14 +2622,15 @@ export class Room {
         if (member === this.me) this.send("Room_OrderTypeRankOfMeTetris", { rank });
     }
 
-    /** The last one in, or the last team, has won. */
+    /** The last one in, or the last team, has won. Who is out has the place after all who still play, mates
+     *  among them (0x571e50); in Race a team has its place only once all of it is out. */
     judge() {
         const { me, playing } = this;
         if (!this.inGame || !this.participants) return;
-        const sides = new Set(playing.map((one) => one.team || one));
+        const race = this.modeLetter === "R", sides = new Set(playing.map((one) => one.team || one));
         for (const one of this.participants) {
-            if (one.state !== OUT || one.rank !== undefined || sides.has(one.team)) continue;
-            if (this.members[one.seat] === one) this.rank(one, sides.size);
+            if (one.state !== OUT || one.rank !== undefined || race && sides.has(one.team)) continue;
+            if (this.members[one.seat] === one) this.rank(one, race ? sides.size : playing.length);
         }
         if (!playing.length && this.isHost && this.participants.every((one) => one.team)) {
             const lines = this.participants.reduce((sum, one) => sum + (one.figures?.lines ?? 0), 0);
@@ -3265,7 +3267,8 @@ export class Room {
         const ui = this.itemUI[at];
         if (!ui) return;
         const playing = this.isPlayingMember(member);
-        const show = this.withItems && playing && (this.inGame || this.practising);
+        // While one watches, others have these places; the viewer shows the items of the large field itself.
+        const show = this.withItems && playing && (this.inGame || this.practising) && !this.viewer?.shown;
         if (member === this.me && "my_item_decr" in this.screen.items) {
             // Under the field: what the first item does, or the item keys (0x41d320).
             this.screen.show("my_item_decr", show);
@@ -3496,15 +3499,16 @@ export class Room {
             if (this.practising) this.itemChat(this.seat, seat, item, false, seat === this.seat);
             further = 1;
         }
-        const sameTeamTarget = teamMode && target.team === me.team;
+        // 0x574ec0: one thrown at a mate is for the mate alone, unless a triple throws it at the whole team.
+        const ownToo = targets.includes(this.seat);
         if (item === 7 && targetSeat !== this.seat && target.mirror <= 0) {
             this.startSwitch(targetSeat);
         }
-        if (targetSeat === this.seat || sameTeamTarget) {
+        if (ownToo) {
             this.report("Room_OrderTypeItemApplyTetris", { _1: item, _2: amplified });
             this.applyItemTo(me, item, !!amplified);
         }
-        // 0x574ec0 plays item_use at the tail, after a local self/team apply.
+        // 0x574ec0 plays item_use at the tail, after a local apply.
         sound("item_use");
     }
 
