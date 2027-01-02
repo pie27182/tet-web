@@ -48,6 +48,7 @@ export class Watch {
         case OWN:
             this.own = !!value;
             if (this.own && room.practising) room.finish();
+            room.viewer.update();
             break;
         case WATCHING: this.watching = seat; break;
         case WAITING:

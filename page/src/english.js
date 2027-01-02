@@ -164,6 +164,8 @@ export const ENGLISH = {
     "남았습니다.": "points",
     "남음": "pts",
     "관전중": "Watching",
+    "관전 중 · 숫자 1~6 화면 선택": "Watching · Keys 1-6 choose",
+    "%s · 탈락": "%s · out",
     "내 현재 순위": "My place",
     "달성일": "Date",
     "배경음악": "Music",

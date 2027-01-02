@@ -36,6 +36,7 @@ import { sidesPlaying, teamForNewcomer, teamsCanPlay } from "./teams.js";
 import { PAINTING, ROOM, Tips } from "./tips.js";
 import { TouchControls, touchCapable } from "./touch.js";
 import { Vote } from "./vote.js";
+import { Viewer } from "./viewer.js";
 import { Watch, snapshot } from "./watch.js";
 import { seenCells } from "./watched.js";
 
@@ -126,6 +127,7 @@ export class Room {
         this.keys = new Keys((action) => this.act(action), options);
         this.keys.onSoftDrop = () => this.softDropSound();
         this.watch = new Watch(this);
+        this.viewer = new Viewer(this);
         this.vote = new Vote(this);
         this.complaint = new Report(lobby, "Room_ComplaintSvcKorToS");
         this.musicOverride = true;          // set by CTetGameWnd::DoExActive
@@ -192,6 +194,7 @@ export class Room {
         warn(false);
         this.channel.close();
         this.watch?.reset();
+        this.viewer?.hide();
         this.tips?.stop();
         clearTimeout(this.resultTimer);
         clearTimeout(this.startTimer);
@@ -870,6 +873,7 @@ export class Room {
         }
         if (target.matches("input")) return;
         if (code === "Enter") return this.screen.get("chat_edit").focus();
+        this.viewer.press(code);
         if (code === "Space" && !this.play) {
             if (this.screen.get("button_practice").hidden) this.askToStart();
             else this.practise();
@@ -3236,7 +3240,7 @@ export class Room {
                 ? [0, 1, 2, 3, 4, 5] : [0, 5, 1, 2, 3, 4];
             ordered.forEach((member, n) => assigned.set(member, order[n]));
         } else {
-            for (const member of playing) {
+            for (const member of this.members) if (member) {
                 assigned.set(member, member.seat === this.seat ? 0
                     : member.seat + (member.seat < this.seat ? 1 : 0));
             }

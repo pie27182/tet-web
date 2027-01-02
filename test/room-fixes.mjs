@@ -703,3 +703,13 @@ test("who came during the game waits, and the space bar is for practice (0x576c4
     watch.draw();
     assert.equal(shown.standby1, false);
 });
+
+test("with items who sits the game out keeps the own place, and so do the others (0x57aec0)", () => {
+    const places = [0, 1, 2, 3, 4, 5], room = own(Object.create(Room.prototype), {
+        seat: 2, rules: "Y000MNN", boards: places.map((at) => ({ at, draw() {} })), plates: places,
+        members: [0, 1, 2, 3].map((seat) => ({ seat, team: 0, state: seat % 2 ? 3 : 1 })).concat(null, null),
+        drawPlates() {}, updateAllItemUI() {},
+    });
+    room.arrangeFields();
+    assert.deepEqual(room.members.slice(0, 4).map(({ plate }) => plate), [1, 2, 0, 3]);
+});
