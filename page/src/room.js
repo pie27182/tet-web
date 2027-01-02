@@ -7,7 +7,7 @@ import { canvasOf, drawBlock } from "./blocks.js";
 import { Board, GREY } from "./board.js";
 import { capture } from "./capture.js";
 import { Keys, hasItsKey } from "./keys.js";
-import { format, write } from "./language.js";
+import { format, t, write } from "./language.js";
 import { MapList, RANDOM_NAMES, randomPlaces } from "./maps.js";
 import {
     SHADOW_DELAY, SHADOW_PRACTICE_LIMIT, SHADOW_TIME_LIMIT, SurvivalPatterns, SurvivalTimer,
@@ -2823,7 +2823,7 @@ export class Room {
     drawLevelUpReward(own) {
         const { screen } = this;
         if (!own || Number(own.reward_tp) < 1) return;
-        const view = levelupRewardView(own.rewards, own.reward_tp);
+        const view = levelupRewardView(own.rewards?.map(t), own.reward_tp);
         screen.show("group_levelup_reward", true);
         screen.show("levelup_reward_bg", true);
         for (const name of ["levelup_reward_txt_basic", "levelup_reward_txt_tp",
@@ -3531,9 +3531,9 @@ export class Room {
 
     itemChat(from, to, item, reflected = false, related = false) {
         const { texts } = this.lobby.pack;
-        const name = texts?.[ITEM_TEXT + item] ?? String(item);
+        const name = t(texts?.[ITEM_TEXT + item] ?? String(item));
         const text = reflected
-            ? `${from + 1}P → ${to + 1}P : ${name} ${texts?.[REFLECT_TEXT] ?? "(반사)"}`
+            ? `${from + 1}P → ${to + 1}P : ${name} ${t(texts?.[REFLECT_TEXT] ?? "(반사)")}`
             : `${from + 1}P → ${to + 1}P : ${name}`;
         const kind = ITEM_RULES[item]?.[0] ?? 0;
         const font = related ? (kind ? 1 : 10) : 9;

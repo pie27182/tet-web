@@ -5,7 +5,7 @@ import { Dialogs, PLAYABLE, quickJoin } from "./dialogs.js";
 import { GRADES } from "./grades.js";
 import { levelupPopupView, pcRoomActive, roomCreationAllowed } from "./day-logic.js";
 import { HappyCubeDialog } from "./happycube.js";
-import { relabel, write } from "./language.js";
+import { relabel, t, write } from "./language.js";
 import { RANDOM_NAMES, randomPlaces } from "./maps.js";
 import { choose, options } from "./options.js";
 import {
@@ -270,7 +270,7 @@ export class Lobby {
             Channel_CheckCharacterIdExistToC: (info) => this.shop?.onCheckReceiver(info),
             Channel_LevelUpRewardToC: ({ items = [], tp = 0 } = {}) => {
                 const view = levelupPopupView(items, tp,
-                    (code) => this.shopMeta?.items?.[code]?.name || code);
+                    (code) => t(this.shopMeta?.items?.[code]?.name || code));
                 this.dialogs.messagePopup(view.markup);
             },
             Channel_GaeaPrizeDataSvcKorToC: ({ event, name, value, _5 }) => {
@@ -479,11 +479,11 @@ export class Lobby {
             window.clear();
             screen.show(`ch_RoomInfo_Icon${seat}`, !!player);
             screen.text(`ch_RoomInfo_Level${seat}`,
-                player ? `${player.grade_name ?? ""}/${player.rating ?? 0}` : "");
+                player ? `${t(player.grade_name ?? "")}/${player.rating ?? 0}` : "");
             screen.text(`ch_RoomInfo_Record${seat}`, "");
             if (!player) continue;
             const { member, gender, grade, plays, wins, losses } = player;
-            window.add(`${roomNickname(member)}(${gender === "F" ? "여" : "남"})`);
+            window.add(`${roomNickname(member)}(${t(gender === "F" ? "여" : "남")})`);
             screen.tile(`ch_RoomInfo_Icon${seat}`, grade);
             screen.text(`ch_RoomInfo_Record${seat}`, `${plays}전 ${wins}승 ${losses}패 ${
                 plays && Math.floor(100 * wins / plays)}%`);

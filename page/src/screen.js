@@ -11,6 +11,7 @@ import { ScrollBar, SlideBar, TextWindow, setFont } from "./controls.js";
 import { applyPicture, paintPart } from "./draw.js";
 import { ParticleEffect } from "./hef.js";
 import { write } from "./language.js";
+import { options } from "./options.js";
 
 /** What convert.py has put into a file: the screens, animations and pictures. */
 export async function loadPack(name) {
@@ -18,12 +19,13 @@ export async function loadPack(name) {
     const size = new DataView(await file.slice(0, 4).arrayBuffer()).getUint32(0);
     const head = file.slice(4, 4 + size).stream().pipeThrough(new DecompressionStream("deflate"));
     const pack = await new Response(head).json();
+    const addresses = {};                   // of a picture with words there is an English one, too
+    const own = (name) => options.english && `english/${name}` in pack.files ? `english/${name}` : name;
     pack.file = (name) => {                 // as a Blob
-        const [from, to] = pack.files[name];
+        const [from, to] = pack.files[own(name)];
         return file.slice(4 + size + from, 4 + size + to);
     };
-    const addresses = {};
-    pack.address = (name) => addresses[name] ??= URL.createObjectURL(pack.file(name));
+    pack.address = (name) => addresses[own(name)] ??= URL.createObjectURL(pack.file(name));
     return pack;
 }
 
@@ -195,6 +197,7 @@ const KINDS = {
     MakeHgsProject(item, element) {
         if (!(item.picture in this.pack.animations)) return;
         item.animation = new Animation(this.pack, item.picture, element);
+        element.relabel = () => item.animation.pictures = null;         // some have words
     },
     Effect(item, element) {
         if (!(item.picture in this.pack.files)) return;

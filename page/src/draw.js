@@ -1,6 +1,7 @@
 // Pictures that the original draws as one bitmap, and the browser may draw again from HTML and
 // CSS in English so their captions can be translated. In the original language the exact bitmap
-// is used: it is faster, scales identically and keeps every bevel, gloss and baked caption.
+// is used: it is faster, scales identically and keeps every bevel, gloss and baked caption. So is
+// the English bitmap, if convert.py has put one into the pack.
 //
 // A picture with no entry in words.js is always shown as it is, and so is one of a season. look/ of
 // tet-art describes how the HTML and CSS version is made and compared.
@@ -29,7 +30,7 @@ export function applyPicture(pack, picture, element, item = {}, strip = null) {
 function paintPicture(element) {
     const { picturePack: pack, pictureSource: picture, pictureItem: item, pictureStrip: strip } = element;
     const name = drawing(picture);
-    const known = !!name && options.english && !pack.season?.includes(picture);
+    const known = !!name && options.english && !pack.season?.includes(picture) && !(`english/${picture}` in pack.files);
     const [from, to] = pack.files[picture] ?? [0, 0], hasBytes = to > from;
 
     for (const span of element.querySelectorAll(":scope > .word")) span.remove();
