@@ -39,6 +39,7 @@ straight in the lobby. Without it the page is at `/` and has a sign-in of its ow
 | `src/watch.js`, `src/watched.js`, `src/viewer.js` | watching a game, and showing one's own field to those who do |
 | `src/play.js`, `src/rules.js`, `src/items.js`, `src/modes.js` | the player's own game |
 | `src/keys.js`, `src/keys-window.js`, `src/settings-window.js` | what each key does, and the window to change it |
+| `src/gesture.js`, `src/touch.js` | playing with fingers on a phone: what a swipe means, and how it gets to the game |
 | `src/screen.js`, `src/controls.js`, `src/animation.js`, `src/board.js` | the original's layouts, animations and fields |
 | `src/english.js`, `src/words.js`, `src/draw.js`, `look/` | English, and the pictures that are drawn for it |
 

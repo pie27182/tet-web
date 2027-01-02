@@ -1317,6 +1317,7 @@ export class Room {
             this.drawTime();
             return;
         }
+        this.touch?.update(now);
         this.keys.update(time);
         const softDrop = this.keys.softDrop();
         // 0x580bd0/0x580c37: the matrix clock only runs when it is spawning, active,
