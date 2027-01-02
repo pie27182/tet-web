@@ -23,5 +23,9 @@ test("somebody new comes into the smallest team (0x574050)", () => {
     assert.equal(teamForNewcomer(team(1, 1), 1), 2);
     assert.equal(teamForNewcomer(team(3), 3), 1);
     assert.equal(teamForNewcomer(team(1, 1, 2), 1), 2);
-    assert.equal(teamForNewcomer(team(1, 2), 2), 2);
+    // Of equal ones not the host's own.
+    assert.equal(teamForNewcomer(team(1, 2), 1), 2);
+    assert.equal(teamForNewcomer(team(1, 2), 2), 1);
+    assert.equal(teamForNewcomer(team(1, 2, 3), 1), 2);
+    assert.equal(teamForNewcomer(team(1, 1, 2, 3), 2), 3);
 });

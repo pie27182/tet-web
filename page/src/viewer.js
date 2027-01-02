@@ -105,6 +105,7 @@ export class Viewer {
         for (const name of COVERED) {
             if (name in screen.items) screen.get(name).classList.toggle("covered", shown);
         }
+        this.room.updateAllItemUI();
         screen.text("observe_title", shown ? TITLE : "");
         if (!shown) for (let at = 0; at < SEATS; at++) this.clear(at);
     }

@@ -482,6 +482,51 @@ test("non-team self-target triple sends only to the caster (0x57512b)", () => {
     ]);
 });
 
+test("an item for a mate is for the mate alone; a triple has the whole team (0x574ec0)", () => {
+    const use = (target, triple) => {
+        const member = (seat, team) => ({ seat, state: 1, team, field: new Field() });
+        const me = { ...member(0, 1), items: [10], turns: 0, amplify: 0, triple };
+        const sent = [], applied = [];
+        const room = own(Object.create(Room.prototype), {
+            play: {}, me, members: [me, member(1, 2), member(2, 1), member(3, 2)], seat: 0, withItems: true,
+            practising: false, drawMemberItems() {}, animateItem() {},
+            report(name, values) { if (name.includes("ItemUse")) sent.push(values._1); else applied.push(values._1); },
+            applyItemTo(who) { assert.equal(who, me); },
+        });
+        room.useFirstItem(target);
+        return [sent, applied];
+    };
+    assert.deepEqual(use(2, 0), [[2], []]);
+    assert.deepEqual(use(0, 0), [[0], [10]]);
+    assert.deepEqual(use(2, 3000), [[0, 2], [10]]);
+    assert.deepEqual(use(1, 3000), [[3, 1], []]);
+});
+
+test("who is out has a place at once, also while a mate plays on (0x571e50)", () => {
+    const places = (modeLetter) => {
+        const all = [1, 2, 1, 2].map((team, seat) => ({ seat, team, state: 1 }));
+        const shown = [];
+        const room = own(Object.create(Room.prototype), {
+            modeLetter, inGame: true, members: all, participants: all, seat: 9, host: "", lobby: { name: "me" },
+            rank(one, rank) { one.rank = rank; shown.push([one.seat, rank + 1]); },
+        });
+        for (const seat of [1, 0, 3]) { all[seat].state = 2; room.judge(); }
+        return shown;
+    };
+    assert.deepEqual(places("N"), [[1, 4], [0, 3], [3, 2]]);
+    assert.deepEqual(places("R"), [[1, 2], [3, 2]]);        // once the whole team is out
+});
+
+test("a change of teams shows or hides the host's start button", () => {
+    const seen = [];
+    const room = own(Object.create(Room.prototype), {
+        members: [{ team: 1 }, { team: 1 }], idle: false, drawPlates() {},
+        drawButtons() { seen.push(this.members.map(({ team }) => team)); },
+    });
+    room.setTeam(1, 2);
+    assert.deepEqual(seen, [[1, 2]]);
+});
+
 test("attack tally counts opposing participants like FUN_00572900", () => {
     const at = (members, me) => {
         const room = own(Object.create(Room.prototype), {
