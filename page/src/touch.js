@@ -3,14 +3,10 @@
 // never touches this: pointer listeners are only created on coarse-pointer
 // devices (or with ?touch=1 for testing).
 //
-// Gesture mapping (see gesture.js):
-//   drag sideways        move the piece; a diagonal drag also soft drops
-//   drag down and hold   soft drop
-//   aggressive flick down hard drop on release (pure drop: sideways drift ignored)
-//   flick up             hold (sideways drift ignored)
-//   tap left/right side  rotate CCW/CW on fixed halves (usable while another finger drags)
+// What the gestures are is at the top of gesture.js.
 
 import { TouchGesture, gestureMetrics } from "./gesture.js";
+import { choose, options } from "./options.js";
 
 export { TouchGesture, gestureMetrics } from "./gesture.js";
 
@@ -39,6 +35,7 @@ export class TouchControls {
     active = false;
     buttonPointers = new Set();
     suppressClickUntil = 0;
+    waiting = [];                       // what was done between two pieces
     onDown = (event) => this.pointerDown(event);
     onMove = (event) => this.pointerMove(event);
     onUp = (event) => this.pointerUp(event, false);
@@ -79,7 +76,7 @@ export class TouchControls {
         this.gesture = new TouchGesture({
             action: (action) => this.gestureAction(action),
             soft: (down) => this.gestureSoft(down),
-        });
+        }, undefined, { ...options.lean });
         addEventListener("pointerdown", this.onDown, { capture: true, passive: false });
         addEventListener("pointermove", this.onMove, { capture: true, passive: false });
         addEventListener("pointerup", this.onUp, { capture: true, passive: false });
@@ -97,14 +94,14 @@ export class TouchControls {
 
     show() {
         this.active = true;
-        this.gesture.cancelAll();
-        this.gesture.pieceChanged();
+        this.cancelAll();
         document.documentElement.classList.add("tet4-touch-active");
         document.body.classList.add("tet4-touch-active");
     }
 
     hide() {
         this.cancelAll();
+        if (this.active) choose({ lean: this.gesture.lean });
         this.active = false;
         document.documentElement.classList.remove("tet4-touch-active");
         document.body.classList.remove("tet4-touch-active");
@@ -132,6 +129,11 @@ export class TouchControls {
 
     pieceChanged() {
         this.gesture.pieceChanged();
+        for (const action of this.waiting.splice(0)) this.room.act(action);
+    }
+
+    update(now) {
+        this.gesture.update(now);
     }
 
     pointerDown(event) {
@@ -148,8 +150,8 @@ export class TouchControls {
         const height = window.visualViewport?.height ?? innerHeight;
         this.gesture.setMetrics(gestureMetrics(width, height));
         const id = event.pointerId;
-        if (!this.gesture.down(id, event.clientX, event.clientY, performance.now(), rect,
-                                { taps: !fromButton })) return;
+        if (!this.gesture.down(id, event.clientX, event.clientY, event.timeStamp, rect,
+                                { taps: !fromButton, hand: event.clientX < width / 2 ? "left" : "right" })) return;
         if (fromButton) {
             // Let the button receive focus/click for a tap; a swipe is swallowed on release.
             this.buttonPointers.add(id);
@@ -162,16 +164,19 @@ export class TouchControls {
     pointerMove(event) {
         if (!this.gesture.has(event.pointerId)) return;
         event.preventDefault();
-        this.gesture.move(event.pointerId, event.clientX, event.clientY, performance.now());
+        // A frame can have several movements, and a flick is over in a few frames.
+        const all = event.getCoalescedEvents?.() ?? [];
+        for (const { clientX, clientY, timeStamp } of all.length ? all : [event]) {
+            this.gesture.move(event.pointerId, clientX, clientY, timeStamp);
+        }
     }
 
     pointerUp(event, cancelled) {
         const fromButton = this.buttonPointers.delete(event.pointerId);
         if (!this.gesture.has(event.pointerId)) return;
-        const now = performance.now();
-        const consumed = this.gesture.up(event.pointerId, event.clientX, event.clientY, now, cancelled);
+        const consumed = this.gesture.up(event.pointerId, event.clientX, event.clientY, event.timeStamp, cancelled);
         if (consumed) {
-            if (fromButton) this.suppressClickUntil = now + 400;
+            if (fromButton) this.suppressClickUntil = performance.now() + 400;
             if (!cancelled) event.preventDefault();
         }
     }
@@ -191,8 +196,11 @@ export class TouchControls {
     }
 
     gestureAction(action) {
-        if (!this.room.play) return;
-        this.room.act(action);
+        const { play, countdown, frozen } = this.room;
+        if (!play) return;
+        // The next piece comes a moment after the last one landed: turns and columns are kept for it.
+        if (!play.piece && !(countdown > 0) && !frozen && action !== "drop" && action !== "hold") this.waiting.push(action);
+        else this.room.act(action);
     }
 
     gestureSoft(down) {
@@ -207,6 +215,7 @@ export class TouchControls {
     cancelAll() {
         this.buttonPointers.clear();
         this.suppressClickUntil = 0;
+        this.waiting.length = 0;
         this.gesture.cancelAll();
         this.gestureSoft(false);
     }
