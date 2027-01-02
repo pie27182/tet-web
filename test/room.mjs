@@ -182,7 +182,9 @@ test("instant soft drop reaches the floor and still waits for the lock delay", (
 
 test("watching changes on the server's reply, with the matching sequence", (t) => {
     t.mock.timers.enable({ apis: ["setInterval"] });
-    const sent = [], room = { me: {}, drawButtons() {}, send: (_, fields) => sent.push(fields) };
+    const sent = [], room = {
+        me: {}, drawButtons() {}, send: (_, fields) => sent.push(fields), viewer: { update() {} },
+    };
     const watch = new Watch(room);
     watch.toggle();
     watch.toggle();

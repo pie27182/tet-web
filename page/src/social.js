@@ -266,7 +266,10 @@ export class Social {
     }
 
     receiveFriendEvent(event) {
-        if (this.watched.hears(event, performance.now())) return;
+        if (this.watched.hears(event, performance.now())) {
+            if (event.event === "field") this.lobby.room?.viewer.update();
+            return;
+        }
         const result = this.state.applyEvent(event);
         if (!result) return;
         if (result.kind === "whisper") this.showLine(result.line, "whisper");

@@ -39,7 +39,7 @@ test("in a game items, the ghost and the piece follow the player's keys", () => 
     const done = [], event = (code, more = {}) => ({ code, target: { closest: () => null, matches: () => false },
                                                      preventDefault() { done.push("kept"); }, ...more });
     const room = Object.assign(Object.create(Room.prototype), {
-        play: {}, countdown: 0, seat: 2, isPlayingMember: () => true,
+        play: {}, countdown: 0, seat: 2, isPlayingMember: () => true, viewer: { press() {} },
         keys: new Keys((action) => done.push(action), { keys: { left: ["KeyA"], drop: ["KeyS"], auto: ["ControlLeft"], ghost: ["KeyH"], counterclockwise: ["KeyG"] } }),
         useFirstItem: (seat) => done.push(seat), choose: (changes) => done.push(Object.keys(changes)[0]),
         useKey(...key) { key[0] === "auto" ? done.push("auto") : Room.prototype.useKey.apply(this, key); },
